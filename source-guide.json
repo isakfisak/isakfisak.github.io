@@ -1,0 +1,101 @@
+{
+  "reviewed_at": "2026-11-28",
+  "sources": [
+    {
+      "name": "Kolada / RKA",
+      "topic": "Kommuner, regioner, skola, vård, ekonomi, klimat",
+      "url": "https://kolada.se/om-oss/api/",
+      "access": "Integrerad statistik",
+      "description": "Sökbara nyckeltalsdefinitioner och valbara tidsserier för kommuner, regioner och riket. Underliggande statistikproducent anges i respektive definition.",
+      "limit": "Katalogens storlek är inte antalet importerade värden. Nullvärden, källflaggor och rader som markerats raderade behålls. Tjänsten är inget officiellt samarbete med RKA."
+    },
+    {
+      "name": "Sveriges riksdag",
+      "topic": "Demokrati, lagstiftning, budget, granskning, EU",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/",
+      "access": "Integrerad dokumentsökning",
+      "description": "Primärkällor för motioner, propositioner, betänkanden, frågor, svar, protokoll, utredningar och granskningsrapporter. Vissa dokumenttyper sträcker sig tillbaka till 1961.",
+      "limit": "Dokumenttypen avgör vad som är belagt. Förslag är inte beslut, KU-anmälningar är inte avgöranden och metadata är inte hela handlingen."
+    },
+    {
+      "name": "Statistikmyndigheten SCB",
+      "topic": "Befolkning, ekonomi, arbete, välfärd, val, miljö",
+      "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/",
+      "access": "Extern statistikdatabas",
+      "description": "Officiella statistiktabeller med mått, perioder, geografier och kvalitetsuppgifter. Flera Kolada-definitioner hänvisar också till SCB.",
+      "limit": "Den fullständiga Statistikdatabasen importeras inte här. Jämför samma definition, enhet och population; månads- och årsserier är inte utbytbara."
+    },
+    {
+      "name": "Socialstyrelsen",
+      "topic": "Vård, omsorg, hälsa, dödsorsaker, socialtjänst",
+      "url": "https://www.socialstyrelsen.se/statistik-och-data/statistik/",
+      "access": "Extern statistikportal",
+      "description": "Registerbaserad statistik och publikationer om hälso- och sjukvård och socialtjänst. Portalen skiljer officiell statistik från annan statistik.",
+      "limit": "Portalen är en fördjupningslänk, inte en komplett lokal import. Registertäckning, bortfall och rapporteringsår behöver kontrolleras per tabell."
+    },
+    {
+      "name": "Naturvårdsverket",
+      "topic": "Klimat, utsläpp, transporter, industri, energi",
+      "url": "https://www.naturvardsverket.se/data-och-statistik/klimat/",
+      "access": "Extern statistikportal",
+      "description": "Sveriges utsläpp av växthusgaser och sektorsvisa underlag, bland annat transporter, industri, uppvärmning och avfall.",
+      "limit": "Territoriella utsläpp, konsumtionsutsläpp och upptag svarar på olika frågor. Ingen enskild regerings effekt kan läsas direkt ur en totalsiffra."
+    },
+    {
+      "name": "Regeringskansliet · statens budget",
+      "topic": "Ekonomi, budget, skatter, utgifter, prognoser",
+      "url": "https://www.regeringen.se/sveriges-regering/finansdepartementet/statens-budget/",
+      "access": "Extern budgetportal",
+      "description": "Budgetförslag, historiska budgetar, tabeller, Excel-underlag och ekonomiska prognoser. Propositioner kan även sökas i dokumentarkivet.",
+      "limit": "Regeringens förslag och prognoser är inte samma sak som riksdagens beslut eller faktiskt utfall."
+    },
+    {
+      "name": "Riksrevisionen",
+      "topic": "Granskning, effektivitet, myndigheter, offentliga pengar",
+      "url": "https://www.riksrevisionen.se/granskningar.html",
+      "access": "Extern granskningskatalog",
+      "description": "Rapporter om statens effektivitet och revision av myndigheters årsredovisningar, med filter för år, ämne och organisation. Riksdagens rapportkopior finns i dokumentarkivet.",
+      "limit": "Granskningskritik är inte en brottmålsdom eller ett partibetyg. Kontrollera avgränsning, svar och eventuell uppföljning i originalrapporten."
+    },
+    {
+      "name": "Brottsförebyggande rådet · Brå",
+      "topic": "Brott, trygghet, rättsväsende, lagföring",
+      "url": "https://bra.se/statistik",
+      "access": "Extern statistikportal",
+      "description": "Kriminalstatistik från rättsväsendet samt undersökningar om brott och utsatthet. Portalen skiljer anmälda brott, handläggning och lagföring.",
+      "limit": "Anmälda brott är inte alla begångna brott och inte antal dömda personer. Anmälningsbenägenhet och registrering påverkar måtten."
+    },
+    {
+      "name": "Sveriges riksbank",
+      "topic": "Ekonomi, räntor, valutakurser, betalningar",
+      "url": "https://www.riksbank.se/sv/statistik/",
+      "access": "Extern statistikportal",
+      "description": "Styrränta, marknadsräntor, valutakurser och betalningsstatistik. Viss statistik publiceras av SCB på Riksbankens uppdrag.",
+      "limit": "Penningpolitik och finanspolitik är olika ansvarsområden. Här importeras inte Riksbankens hela tidsseriearkiv."
+    },
+    {
+      "name": "Justitieombudsmannen · JO",
+      "topic": "Granskning, offentlig förvaltning, rättssäkerhet",
+      "url": "https://www.jo.se/jo-beslut/sokresultat/",
+      "access": "Extern beslutssökning",
+      "description": "Sök i JO:s publicerade beslut för att kontrollera myndighetsutövning och dokumenterad tillsyn.",
+      "limit": "Sökportalen är inte ett importerat ärenderegister. En anmälan, ett tillsynsbeslut och en dom måste hållas åtskilda."
+    },
+    {
+      "name": "Eurostat",
+      "topic": "Europa, internationella jämförelser, ekonomi, befolkning",
+      "url": "https://ec.europa.eu/eurostat/databrowser/",
+      "access": "Extern databrowser",
+      "description": "EU:s statistikgränssnitt för fördjupning och europeiska jämförelser i originaltjänsten.",
+      "limit": "Gränssnittet är länkat, men dess tabeller och värden är inte importerade i kunskapsbanken."
+    },
+    {
+      "name": "World Bank · Indicators API",
+      "topic": "Omvärlden, internationella tidsserier, ekonomi, hälsa",
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+      "access": "Extern API-dokumentation",
+      "description": "Dokumentation för globala indikatorserier och ett API som inte kräver nyckel.",
+      "limit": "Ingen World Bank-serie har importerats här. Provhämtning gav transportfel vid granskningen; dokumentation är inte verifierade observationsvärden."
+    }
+  ]
+}

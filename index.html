@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="sv" data-hosting="snapshot" data-published-at="2026-11-30T22:03:27.771038+00:00">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://www.socialdemokraterna.se https://www.mp.se https://www.sd.se; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; connect-src &#x27;self&#x27;">
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Politix · svensk politik — mandat, opinion och förändring</title>
+  <meta name="application-name" content="Politix">
+  <script src="theme.js"></script>
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+  <script src="updates.js" defer></script>
+  <script src="dissent-history.js" defer></script>
+  <script src="party-policy.js" defer></script>
+  <script src="section-insights.js" defer></script>
+  <script src="knowledge.js" defer></script>
+  <script src="analysis.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Hoppa till innehåll</a>
+  <header class="shell masthead">
+    <div class="masthead-layout"><div class="masthead-copy">
+    <div class="eyebrow">Politix / ett öppet underlag</div>
+    <h1>Makten. Opinionen.<br>Förändringen.</h1>
+    <p class="intro">Se var partierna står, hur opinionen rör sig och vilka röster som avgör. Olika underlag, tydligt åtskilda — utan påhittade betyg.</p>
+    </div><figure class="masthead-photo">
+      <img src="assets/photos/riksdag-2025.jpg" width="1280" height="720" alt="Riksdagshusets östra fasad på Helgeandsholmen, fotograferad i juli 2025." decoding="async">
+      <figcaption>Riksdagshuset · juli 2025 · <a href="#image-sources">Foto: ArildV / CC BY-SA 4.0</a></figcaption>
+    </figure></div>
+    <aside id="publication-notice" class="tone-callout" data-tone="context" hidden>
+      <p class="tone-callout-title">Publicerad ögonblicksbild · <time id="publication-time"></time></p>
+      <p class="meta">Ingen liveinsamling på webbplatsen. Nya uppgifter visas när en ny publicering görs. Filter, diagram och analyser använder det publicerade underlaget; statistik- och dokumentsökning omfattar bara det publicerade urvalet, inte hela originalarkiven.</p>
+    </aside>
+    <div class="refresh-block"><button id="refresh" type="button">Uppdatera källor</button><button id="auto-refresh-toggle" type="button" aria-controls="status">Pausa automatisk uppdatering</button><p id="status" role="status">Ansluter till lokal insamlare…</p></div>
+  </header>
+  <nav class="section-nav" aria-label="Sidans innehåll">
+    <div class="nav-brand"><strong><button class="brand-flag-wrap" type="button" aria-label="Bränn flaggan"><svg class="brand-flag" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g class="brand-flag-art"><rect class="brand-flag-field" width="16" height="10" fill="#006aa7"/><path class="brand-flag-cross" d="M5 0h2v10H5zM0 4h16v2H0z" fill="#fecc02"/></g><g class="brand-burn"></g></svg></button><span aria-hidden="true">Politix.</span></strong><span aria-hidden="true">Fakta. Perspektiv. Sammanhang.</span></div>
+    <div id="sidebar-tools">
+      <form id="site-search-form" role="search" aria-label="Sök i sidans innehåll">
+        <label for="site-search">Sök på sidan</label>
+        <div class="nav-search-field"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 6 6"></path></svg><input id="site-search" type="search" placeholder="Person, fråga, rubrik…" autocomplete="off" aria-describedby="site-search-help"></div>
+        <span id="site-search-help" class="sr-only">Söker i laddat innehåll inom aktuella filter, även stängda fördjupningar. Enter öppnar första träffen. Escape tömmer sökningen.</span>
+      </form>
+      <details id="global-party-filter"><summary id="global-party-summary">Partier · alla</summary>
+        <fieldset class="quick-party-filter"><legend>Partier · hela sidan</legend><label class="compare-parties"><input id="compare-parties" type="checkbox"> Jämför partier</label><div id="quick-parties"></div></fieldset>
+        <p class="sidebar-scope">Gäller hela sidan. Partiknappar inne i ett avsnitt filtrerar bara det avsnittet. Aktivera jämförelse för att välja flera.</p>
+      </details>
+    </div>
+    <div class="shell nav-inner" id="section-links"><a href="#overview">Läget</a><a href="#opinion">Opinion</a><a href="#voters">Vilka röstar?</a><a href="#spectrum">Spektrum</a><a href="#party-policy">Partierna</a><a href="#policy-research">Forskning & förslag</a><a href="#power">Maktskiftet</a><a href="#wildcards">Jokrar</a><a href="#talman">Talmannen</a><a href="#history">Historik & ledarskap</a><a href="#economy">Pengar & påverkan</a><a href="#integrity">Korruption & ansvar</a><a href="#news">Nyhetsbild</a><a href="#comparison-summary">Analys & slutsatser</a><a href="#knowledge">Data & källor</a><a href="#method">Metod</a></div>
+    <div id="site-search-results" hidden><p id="site-search-status" role="status"></p><ol id="site-search-list" aria-label="Sökträffar"></ol></div>
+    <div class="shell nav-tools">
+      <details id="section-contents"><summary><span class="contents-caption">Innehåll</span><span id="current-section">Läget</span></summary><div id="contents-links"></div></details>
+      <div id="theme-controls" class="theme-controls" role="group" aria-label="Färgtema">
+        <button id="theme-light" type="button" data-theme-choice="light" aria-label="Ljust tema" aria-pressed="false" title="Ljust tema" disabled><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M5 19l1.5-1.5 M17.5 6.5 19 5"></path></svg><span class="theme-label">Ljust</span></button>
+        <button id="theme-dark" type="button" data-theme-choice="dark" aria-label="Mörkt tema" aria-pressed="false" title="Mörkt tema" disabled><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"></path></svg><span class="theme-label">Mörkt</span></button>
+        <button id="theme-system" type="button" data-theme-choice="system" aria-label="Auto — följ enhetens tema" aria-pressed="true" title="Auto — följ enhetens tema" disabled><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3z M8 21h8 M12 17v4"></path></svg><span class="theme-label">Auto</span></button>
+      </div>
+      <div class="selection-bar"><span id="selection-status" role="status">Hela sidan: alla partier</span><button id="clear-party" type="button" aria-label="Rensa partival för hela sidan" title="Rensa partival · Esc" disabled>Rensa</button></div>
+      <p id="theme-status" role="status"></p>
+    </div>
+  </nav>
+  <main class="shell" id="main">
+    <section id="overview" aria-labelledby="overview-title">
+      <header class="section-heading"><div class="eyebrow">Det parlamentariska läget</div><h2 id="overview-title">Läget just nu</h2><p class="section-lead">Mandaten, regeringsläget och vad som har förändrats i underlaget.</p></header>
+      <div class="overview-dashboard"><div class="overview-context">
+      <div id="government" class="government"><p class="empty">Verifierad regeringskontext läses…</p></div>
+      <details id="overview-rules"><summary>Så fungerar regeringsbildningen</summary><div id="rule"></div></details>
+      </div><div class="overview-parties">
+      <div id="overview-hero" class="chart"></div>
+      <div id="party-strip" class="party-strip"></div>
+      <div id="overview-source" class="meta"></div>
+      <p id="visit-status" role="status" class="meta">Besökshistorik lagras bara i din webbläsare.</p>
+      <h3 id="latest-title" tabindex="-1">Senaste nytt i underlaget</h3><div id="latest-info" class="latest-grid"></div>
+      </div></div>
+      <div class="subheading"><h3 id="conclusions-title" tabindex="-1">Slutsatser som underlaget stöder</h3><span class="meta">Observationer — inte prognoser</span></div>
+      <div id="conclusions" class="conclusion-grid"><p class="empty">Regelbaserade slutsatser läses…</p></div>
+      <div id="previous-conclusions"></div>
+    </section>
+    <section id="opinion" aria-labelledby="polling-title">
+      <header class="section-heading"><div class="eyebrow">Väljarstöd / inte en prognos</div><h2 id="polling-title">Opinion över tid</h2><p class="section-lead">Följ väljarstödet över tid och jämför med valresultat och enskilda mätningar.</p></header>
+      <div class="controls"><label for="opinion-range">Visa sedan</label><select id="opinion-range"><option value="2022" selected>Valet 2022</option><option value="2026">Valet 2026</option><option value="2018">Valet 2018</option><option value="all">Hela underlaget</option></select><button id="range-value" type="button" title="Återställ till valet 2022">Valet 2022</button></div>
+      <p id="poll-method" class="meta">Opinionsunderlag saknas ännu.</p>
+      <details id="poll-method-disclosure"><summary>Metod för opinion och diagram</summary><p id="poll-method-body" class="meta"></p></details>
+      <figure aria-labelledby="poll-figure-title"><h3 id="poll-figure-title" class="sr-only">Partiernas stöd på en kalenderaxel</h3><div id="poll-chart" class="chart poll-chart"></div><div id="poll-legend" class="legend"></div></figure>
+      <div class="controls date-controls"><button id="date-prev" type="button" aria-label="Föregående observerade trenddatum">←</button><label for="poll-date">Läs datum</label><input id="poll-date" type="range" min="0" max="0" value="0" disabled><button id="date-next" type="button" aria-label="Nästa observerade trenddatum">→</button><button id="date-value" type="button" aria-label="Återställ till senaste trenddatum">Senaste datum</button></div>
+      <div id="poll-readout" aria-live="polite" aria-atomic="true"></div>
+      <div id="opinion-change"></div>
+      <div id="poll-curated"></div>
+      <details><summary>Visa som tabell · valt trenddatum</summary><div id="selected-date-table"></div></details>
+      <details><summary>Visa som tabell · trend och valresultat</summary><div id="poll-table"></div></details>
+      <details><summary>Senaste 12 mätningar · institut, fältperiod och förändring</summary><div id="latest-polls"></div></details>
+      <div id="poll-source"></div>
+    </section>
+    <section id="voters" aria-labelledby="voters-title">
+      <header class="section-heading"><div class="eyebrow">Aggregerad undersökning / livsvillkor / rätt nämnare</div><h2 id="voters-title" tabindex="-1">Vilka röstar?</h2><p class="section-lead">Jämför partisympati inom olika grupper — inte vilka som utgör ett partis väljare.</p></header>
+      <div class="controls voter-controls"><label for="voter-dimension">Jämför partisympati efter</label><select id="voter-dimension"><option value="income">Inkomst</option><option value="education">Utbildning</option><option value="occupation">Yrkesgrupp</option><option value="employment">Sysselsättning</option></select><button id="voter-dimension-reset" type="button" aria-label="Återställ till inkomst">Återställ</button></div>
+      <div id="voter-economics"></div>
+      <p id="voter-status" class="meta" role="status" aria-live="polite"></p>
+    </section>
+    <section id="spectrum" aria-labelledby="spectrum-title">
+      <header class="section-heading"><div class="eyebrow">Expertbedömningar / CHES</div><h2 id="spectrum-title">Ett spektrum, flera dimensioner</h2><p class="section-lead">Jämför partiernas ideologiska positioner mellan undersökningar — inte dagens väljarstöd.</p></header>
+      <p class="notice">Svenskt expertfältarbete (CHES West): 10 oktober–20 november 2024; europeiskt fältarbete oktober–december 2024. <strong>Före valet 2026.</strong> Positionerna är expertbedömningar — inte dagens opinion eller en mätning av väljare.</p>
+      <div class="controls">
+        <label for="wave-range">Undersökningsvåg</label><input id="wave-range" type="range" min="0" max="6" value="6" step="1" aria-describedby="wave-help">
+        <button id="wave-value" type="button" title="Återställ till senaste vågen">2024</button>
+        <button id="play-waves" type="button" aria-pressed="false">Spela vågorna</button>
+        <label class="check"><input id="trails" type="checkbox" checked> Visa historiska spår</label>
+      </div>
+      <p id="wave-help" class="meta">Sju observerade vågor, ingen årlig interpolation. Dubbelklick, Backsteg/Delete eller långtryck på reglage/värde återställer till senaste vågen.</p>
+      <div class="two-col">
+        <figure aria-labelledby="lr-title"><h3 id="lr-title">Vänster → höger</h3><p class="meta">Övergripande ideologi · 0–10. Symbolernas area motsvarar dagens mandat; vertikala banor separerar överlapp.</p><div id="lr-chart" class="chart"></div></figure>
+        <figure id="ideology" aria-labelledby="map-title"><h3 id="map-title">Ekonomi × samhällsvärderingar</h3><p class="meta">Ekonomisk vänster/höger och libertär/postmaterialistisk–traditionell/auktoritär · 0–10.</p><div id="map-chart" class="chart"></div></figure>
+      </div>
+      <div id="spectrum-source"></div>
+    </section>
+    <section id="party-policy" aria-labelledby="party-policy-title">
+      <header class="section-heading"><div class="eyebrow">Publicerade ståndpunkter / dokumenterade handlingar</div><h2 id="party-policy-title" tabindex="-1">Partierna — säger och gör</h2><p class="section-lead">Besked, motioner, röster och expertpositioner är skilda underlag — inte betyg på inflytande eller uppfyllda löften.</p></header>
+      <div id="policy-party-selection" class="legend" aria-label="Välj parti för sakfrågor"></div>
+      <details id="policy-dossier"><summary id="policy-dossier-summary">Partidossier · välj ett parti ovan</summary>
+        <div id="policy-motion-status"></div>
+        <div id="party-policy-view" class="info-card"></div>
+      </details>
+      <div id="policy-ches-strip" class="chart"></div>
+      <details><summary>Jämför sju källgranskade CHES-sakfrågor · 2024</summary><div id="policy-expert-comparison"></div></details>
+      <div id="policy-priorities-chart"></div>
+      <details><summary>Tre agendor · väljare, rubriker och motioner</summary><div id="policy-agenda" class="info-card"></div></details>
+    </section>
+    <section id="policy-research" aria-labelledby="research-title"></section>
+    <section id="power" aria-labelledby="power-title">
+      <header class="section-heading"><div class="eyebrow">Primärkällor / mandatmatematik</div><h2 id="power-title">Vägen till nästa regering</h2><p class="section-lead">Följ regeringsbildningen och pröva hur riksdagens mandat påverkar en statsministeromröstning.</p></header>
+      <div class="two-col power-grid">
+        <div><h3>Daterade händelser</h3><ol id="timeline" class="timeline"></ol></div>
+        <div id="parliament"><figure aria-labelledby="seats-title"><h3 id="seats-title">Riksdagens 349 platser</h3><div id="seat-chart" class="chart"></div><figcaption class="meta">Schematisk halvcirkel, inte fysisk sittordning. Partier i samma ordning som senaste observerade CHES vänster–höger.</figcaption></figure>
+          <div id="seats-source"></div>
+          <h3 id="vote-title" tabindex="-1">Pröva en statsministeromröstning</h3><p>Välj varje partis röst. Förslaget förkastas med minst <strong>175 nej</strong> — det krävs inte 175 ja. Det här är ett räkneverktyg, inte ett påstående om partiernas avsikter.</p>
+          <div id="vote-controls" class="vote-controls"></div><p class="meta">Reglagen följer partifiltret, men beräkningen omfattar alltid alla 349 mandat. Välj Alla för övriga röster. Partier antas rösta enhetligt. Dubbelklick, Backsteg/Delete eller långtryck återställer ett reglage till ”Ej valt”.</p><div class="controls"><button id="load-declared-votes" type="button" disabled>Läs in källbelagda besked</button><button id="reset-votes" type="button">Återställ alla röster</button></div><output id="vote-result" aria-live="polite"></output>
+          <div id="wildcard-scenarios"></div>
+          <details><summary>Visa som tabell · mandat</summary><div id="seat-table"></div></details>
+        </div>
+      </div>
+    </section>
+    <section id="wildcards" aria-labelledby="wildcards-title">
+      <header class="section-heading"><div class="eyebrow">Verifierade röster / partilösa / rapporterade besked</div><h2 id="wildcards-title">Jokrar och politiska vildar</h2><p class="section-lead">Se registrerade röstavvikelser och partilösa ledamöter. Nyhetssignaler visas separat, inte som bevis för konflikt.</p></header>
+      <nav class="legend history-jumps" aria-label="Jokrarnas underlag"><a href="#verified-wildcards-title">Verifierade personer</a><a href="#dissent-history-title">Årsöversikt</a></nav>
+      <div id="dissent-history"></div>
+      <div id="independents" class="knowledge-part"></div>
+      <div id="cohesion-age"></div>
+      <div id="cohesion-cards" class="cohesion-grid"></div>
+      <h3>Signaler i nyhetsflödet · inte verifierade sprickor</h3><p class="meta">En rubrik måste innehålla både en identifierad partibeteckning och ett signalord. Detta är obekräftade textträffar i insamlingsordning, inte en rangordning av partiernas sammanhållning.</p>
+      <div id="split-signals"></div>
+    </section>
+    <section id="talman" aria-labelledby="talman-title">
+      <header class="section-heading"><div class="eyebrow">Formell roll / dokumenterade beslut / olika bedömningar</div><h2 id="talman-title" tabindex="-1">Talmannen — roll, beslut och bedömningar</h2><p class="section-lead">Lär känna uppdraget och jämför dokumenterad praxis, uppmätt förtroende och olika bedömningar.</p></header>
+      <div id="talman-identity"></div><div id="talman-role"></div>
+      <p class="meta">Talmansåtgärder markeras i <a href="#timeline">regeringsbildningens befintliga tidslinje</a>; en ny parallell tidslinje skapas inte.</p>
+      <h3>Jämför dokumenterad praxis över tid</h3><div id="talman-precedents"></div>
+      <h3>Vad tycker allmänheten?</h3><div id="talman-polls"></div>
+      <h3>Rapportering och kritik</h3><div id="talman-statements"></div>
+      <h3>Synlighet i insamlade rubriker</h3><div id="talman-visibility"></div>
+      <h3>Så kan du bedöma neutraliteten</h3><div id="talman-indicators"></div>
+    </section>
+    <section id="history" aria-labelledby="history-title">
+      <header class="section-heading"><div class="eyebrow">Historiska roller / samhällsutfall / uppmätt förtroende</div><h2 id="history-title" tabindex="-1">Historik & ledarskap</h2><p class="section-lead">Ledare och beslut över tid. Samhällsutfall och förtroende visas separat.</p></header>
+      <nav class="legend history-jumps" aria-label="Historikens delar"><a href="#history-profiles-title">Ledare</a><a href="#history-records-title">Beslut</a><a href="#history-indicators-title">Samhällsdata</a><a href="#history-perception-title">Förtroende</a><a href="#history-heritage-title">Arkiv</a></nav>
+      <div class="controls history-toolbar">
+      <div id="history-party-selection" class="legend" aria-label="Välj parti för historik"></div>
+      <details id="history-filters" data-focus-key="history:filters">
+      <summary id="history-filter-summary" data-focus-key="history:filters:summary">Avgränsa ledare, sakområde och nivå</summary>
+      <div class="integrity-filters" role="group" aria-label="Avgränsa historiskt underlag">
+        <label for="history-leader">Ledare i historiken<select id="history-leader"><option value="all">Alla redovisade ledare</option></select></label>
+        <label for="history-domain">Sakområde<select id="history-domain"><option value="all">Alla sakområden</option><option value="economy">Ekonomi & arbete</option><option value="climate">Klimat & miljö</option><option value="health">Vård & omsorg</option><option value="education">Skola & utbildning</option><option value="democracy">Demokrati & ansvar</option><option value="international">Internationellt samarbete</option></select></label>
+        <label for="history-level">Geografisk nivå<select id="history-level"><option value="all">Alla nivåer</option><option value="national">Riksnivå</option><option value="regional">Regionnivå</option><option value="local">Kommun / lokal tillämpning</option><option value="international">Internationell nivå</option></select></label>
+      </div>
+      <div class="controls"><button id="history-reset" type="button">Återställ historikfilter</button><span class="meta">Behåller partivalet. Menyer återställs också med dubbelklick, Backsteg/Delete eller långtryck.</span></div>
+      </details>
+      </div>
+      <p id="history-status" role="status" aria-live="polite"></p>
+      <h3 id="history-profiles-title" tabindex="-1">Partier & ledare · sedan 1991</h3><div id="history-lanes"></div><div id="history-profiles"></div>
+      <h3 id="history-records-title" tabindex="-1">Beslut, resultat och målkonflikter</h3>
+      <p class="history-records-intro">Vad beslutades, vad blev följden och vad går faktiskt att belägga? Läs vinster och målkonflikter sida vid sida, med ansvar och källornas begränsningar kvar.</p>
+      <div id="history-records"></div>
+      <h3 id="history-indicators-title" tabindex="-1">Sverige & omvärlden · gemensam samhällsbild</h3>
+      <a class="history-link" href="#knowledge">Fler kommun- och regiondata, tidsserier och sökbara originaldokument →</a>
+      <div id="history-indicators"></div>
+      <h3 id="history-perception-title" tabindex="-1">Förtroende & perspektiv · inte personbetyg</h3><div id="history-perception"></div>
+      <h3 id="history-heritage-title" tabindex="-1">Arkiv & fotografier · se originalkällorna</h3>
+      <p id="heritage-status" class="meta" role="status">Historiska källexempel läses…</p>
+      <div id="heritage-gallery" class="heritage-grid"></div>
+      <details id="heritage-access"><summary>Källportaler, API-åtkomst och vad som faktiskt hämtas</summary><div id="heritage-sources" class="status-grid"></div><p class="meta">Detta är ett lokalt, granskat provurval. Uppdateringsknappen läser om det lokala paketet, men gör ingen ny museumsökning eller masshämtning. Metadataåtkomst är inte tillstånd att återanvända varje fotografi. Arkivexemplen ingår inte i bedömningarna av dagens partier.</p></details>
+      <details id="history-method"><summary>Urval, ansvar och vad underlaget inte kan visa</summary><div id="history-method-body"></div></details>
+    </section>
+    <section id="economy" aria-labelledby="economy-title">
+      <header class="section-heading"><div class="eyebrow">Partiernas resurser / ersättningar / dokumenterade kopplingar</div><h2 id="economy-title" tabindex="-1">Pengar & påverkan</h2><p class="section-lead">Jämför partiernas redovisade resurser, offentliga ersättningar och belagda kopplingar.</p></header>
+      <nav class="legend history-jumps" aria-label="Pengar och påverkansvägar"><a href="#equity-title">Partikapital</a><a href="#economy-pay" aria-label="Löner och arvoden">Löner</a><a href="#leader-finances-title" aria-label="Ledarnas privatekonomi">Privatekonomi</a><a href="#influence-people-title">Maktpersoner</a><a href="#media-spending-title">Kampanjer</a></nav>
+      <h3 id="equity-title">Bokfört eget kapital · koncern och riksorganisation · <span id="equity-year">år ej verifierat</span></h3>
+      <div id="economy-wealth"></div>
+      <h3>Vad tjänar företrädarna?</h3>
+      <p>Bruttoersättning för ett offentligt uppdrag är inte automatiskt partiledarens totala lön. Partitillägg redovisas separat när de är belagda; okänt är inte noll. Vanligt partimedlemskap ger inte i sig en lön. Kommunala och regionala arvoden bestäms lokalt.</p>
+      <div id="economy-pay"></div>
+      <div class="knowledge-part">
+        <h3 id="leader-finances-title" tabindex="-1">Ledarnas tillgångar, förmåner & sidouppdrag</h3>
+        <p>Personliga intressen är inte partiets kapital. Läs daterade ägaruppgifter, styrelseuppdrag och andra roller — utan att göra dem till en förmögenhets- eller korruptionsranking.</p>
+        <div id="leader-finances-coverage" hidden>
+          <h4 id="leader-finances-coverage-title">Källornas täckning · hela underlaget</h4>
+          <div id="leader-finances-coverage-metrics" class="knowledge-metrics" role="group" aria-labelledby="leader-finances-coverage-title"></div>
+          <p id="leader-finances-coverage-limits" class="notice"></p>
+          <p class="meta">Originalkällor: <a href="#leader-finance-records-title" class="history-link" data-focus-key="economy:finance:coverage:profiles">personprofilerna</a> · <a href="#leader-benefit-rules" class="history-link" data-focus-key="economy:finance:coverage:rules">förmånsreglerna</a>.</p>
+        </div>
+        <div id="leader-finances-controls" class="knowledge-controls leader-finance-controls">
+          <label for="leader-finance-search">Sök ledare eller intresseposter<input id="leader-finance-search" type="search" placeholder="Namn, period, källa eller text" autocomplete="off" aria-describedby="leader-finance-search-help" data-focus-key="economy:finance:search"></label>
+          <span id="leader-finance-search-help" class="sr-only">Sök i ledarnamn, posternas titel, period, text och källnamn eller källstöd. Tryck Escape för att tömma sökningen utan att ändra övriga filter.</span>
+          <label for="leader-finance-kind">Typ av post<select id="leader-finance-kind" data-focus-key="economy:finance:kind"><option value="all">Alla typer</option><option value="holding">Ägaruppgift</option><option value="board">Styrelse / organ</option><option value="employment">Tidigare yrkesroll</option><option value="fee">Redovisat arvode</option></select></label>
+        </div>
+        <p id="leader-finance-status" class="meta" role="status" aria-live="polite"></p>
+        <div id="leader-finances"></div>
+      </div>
+      <h3>Påverkan genom pengar och organisationer</h3>
+      <p>Ägande, finansiering, organisatoriska band och dokumenterade kommunikationskampanjer är olika kopplingar. Ideologisk närhet bevisar inte att ett parti äger eller styr en tankesmedja. Ord som ”trollfabrik” återges med avsändare och bemötande, inte som en generell etikett för politisk kommunikation.</p>
+      <div class="controls"><button id="economy-clear-party" type="button">Visa alla partier i avsnittet</button><span id="influence-selection" class="meta">Alla partiers belagda kopplingar visas. Fristående aktörer hålls åtskilda.</span></div>
+      <div id="economy-influence"></div>
+      <details id="economy-independent"><summary>Fristående aktörer · inte tillskrivna ett partis förmögenhet</summary><div id="economy-independent-records"></div></details>
+      <div id="influence-people" class="knowledge-part">
+        <h3 id="influence-people-title" tabindex="-1">Maktpersoner & opinionsbildare</h3>
+        <p>Partiledningar, organisationsledare och politiska opinionsbildare. En belagd roll eller stor synlighet är inte samma sak som bevisad påverkan på väljare eller beslut.</p>
+        <div class="knowledge-controls">
+          <label for="influence-person-role">Påverkansväg<select id="influence-person-role"><option value="all">Alla roller</option><option value="party">Partiledning</option><option value="organisation">Organisationsledning</option><option value="opinion">Opinionsbildning</option></select></label>
+          <label for="influence-person-search">Namn eller organisation<input id="influence-person-search" type="search" placeholder="Namn, organisation, roll…" autocomplete="off"></label>
+          <button id="influence-person-reset" type="button">Återställ roll och sökning</button>
+        </div>
+        <p id="influence-people-status" class="meta" role="status"></p>
+        <p class="notice">Ett avgränsat urval, inte en maktranking. Partiurvalet filtrerar partiledningar. Övriga personer visas separat utan antagen personlig partitillhörighet; organisationers band är inte automatiskt personliga partifunktioner.</p>
+        <div id="influence-people-cards"></div>
+        <div class="legend history-jumps"><a href="#media-history-title">Publicerade mediemätningar →</a><a href="#talman-title">Talmannens formella roll →</a></div>
+      </div>
+    </section>
+    <section id="integrity" aria-labelledby="integrity-title">
+      <header class="section-heading"><div class="eyebrow">Offentligt ansvar / daterade källor</div><h2 id="integrity-title" tabindex="-1">Korruption & ansvar</h2><p class="section-lead">Ärenden hos partier och myndigheter. Rättsliga utfall och etisk kritik hålls isär.</p></header>
+      <nav class="legend history-jumps" aria-label="Granska offentligt ansvar"><a href="#integrity-cases-title">Ärenden</a><a href="#integrity-summary">Översikt</a><a href="#authorities-title">Myndigheter</a></nav>
+      <div class="integrity-entry">
+      <div id="integrity-source-state" class="meta"></div>
+      <p class="evidence-boundary">Kurerat urval, inte korruptionsgrad. Anklagelse ≠ dom. Rättsläge vid källdatum, inte idag.</p>
+      <label class="integrity-search" for="integrity-search">Sök ort, person eller ärende<input id="integrity-search" type="search" placeholder="Kommun, region, person eller ärende" autocomplete="off"></label>
+      <div class="integrity-filter-tools">
+      <details id="integrity-filters"><summary id="integrity-filter-summary">Fler filter</summary>
+      <div class="integrity-filters" role="group" aria-label="Filtrera ansvarsärenden">
+        <label for="integrity-level">Politisk nivå<select id="integrity-level"><option value="all">Alla nivåer</option><option value="national">Riksnivå</option><option value="regional">Regionnivå</option><option value="local">Kommunnivå</option></select></label>
+        <label for="integrity-category">Ansvarsfråga<select id="integrity-category"><option value="all">Alla ansvarsfrågor</option><option value="resources">Pengar & förmåner</option><option value="interests">Jäv & intressekonflikter</option><option value="transparency">Insyn & finansiering</option><option value="commitments">Löften & ändrade besked</option><option value="conduct">Ämbetsutövning & ansvar</option></select></label>
+        <label for="integrity-legal">Rättsligt läge enligt källan<select id="integrity-legal"><option value="all">Alla rättsliga lägen</option><option value="convicted">Fällande dom</option><option value="acquitted">Friande dom</option><option value="closed">Nedlagt / inte vidare prövat</option><option value="investigating">Utredning enligt källan</option><option value="charged">Åtal enligt källan</option><option value="oversight">Tillsyns- / granskningskritik</option><option value="not_established">Inte rättsligt fastställt här</option><option value="reviewed_clear">Granskat utan kritik i dessa delar</option></select></label>
+      </div>
+      <p class="meta">Partivalet gäller det här avsnittet. Dubbelklick, Backsteg/Delete eller långtryck återställer ett menyfilter.</p>
+      </details>
+      <button id="integrity-reset" type="button" aria-label="Rensa urval · alla partier">Rensa urval</button>
+      </div>
+      </div>
+      <div class="integrity-register"><div class="integrity-register-layout">
+      <div class="integrity-register-list">
+      <h3 id="integrity-cases-title" tabindex="-1">Ärenderegistret</h3>
+      <p id="integrity-count" class="meta" role="status" aria-live="polite" aria-atomic="true">Granskat underlag läses…</p>
+      <div id="integrity-cases"></div>
+      </div>
+      <div id="integrity-summary"></div>
+      </div></div>
+      <details id="integrity-comparisons"><summary>Jämförelser · topplistor och partitabell</summary>
+      <h3 id="integrity-toplist-title" tabindex="-1">Topplista · dokumenterade ansvarsutfall</h3>
+      <p class="notice">Även granskningar och misstankar räknas i ärendelistan; fällande domar och formell kritik har egna listor. Upprepade ärenden kan motivera närmare granskning, men detta ofullständiga urval mäter inte sannolikheten för korruption. Partistorlek, tid vid makten och granskningens omfattning skiljer sig. Läs alltid utfallet, även frianden och nedläggningar.</p>
+      <div id="integrity-toplist" class="comparison-grid"></div>
+      <h3>Alla redovisade rättslägen och ansvarsfrågor</h3>
+      <p class="meta">Ett flerpartiärende räknas en gång per berört parti. Saknat ärende betyder inte problemfritt; fler registrerade ärenden betyder inte högre korruptionsgrad.</p>
+      <div class="controls"><label for="integrity-view">Jämför</label><select id="integrity-view"><option value="legal">Rättsliga utfall</option><option value="ethical">Etiska ansvarsfrågor</option></select><span class="meta">Etikvyn räknar ärenden per huvudfråga, inte fastställd moralisk skuld.</span></div>
+      <div id="integrity-overview"></div>
+      </details>
+      <details id="integrity-method"><summary>Urval, källor och luckor i granskningen</summary><div id="integrity-coverage"></div>
+        <p>Vem gynnas, hur används gemensamma resurser och vilket ansvar har utkrävts? Här kan du granska dokumenterade ärenden, bemötanden och följder på riks-, region- och kommunnivå.</p>
+        <p class="notice"><strong>Ett ärenderegister, inte ett moraliskt betyg.</strong> En anklagelse är inte en dom. Tillsynskritik är inte en brottmålsdom, och ändrad politik eller ett brutet löfte är inte i sig korruption. Registret kan inte avgöra dolda motiv eller vem som ”arbetar för sig själv”.</p>
+        <p>Rättsligt läge gäller det angivna källdatumet, inte automatiskt idag. En nedlagd utredning bevisar inte att en handling är laglig; frånvaro av dom är inte en friande dom. Överklaganden och senare rättelser kan saknas. Ärendena sorteras efter senast belagda källdatum, inte allvarlighetsgrad.</p>
+        <p>Etiska frågor återges med avsändare och bemötande. Kopplingen gäller dokumenterad roll och partitillhörighet vid händelsen, inte kollektiv skuld. Inga person- eller partipoäng viktas fram ur nyhetsvolym.</p>
+        <p>Detta är ett manuellt granskat historiskt urval, inte en automatisk inventering av Sveriges kommuner och regioner. Se även <a href="#party-policy">partiernas besked, motioner och registrerade röster</a> för andra underlag om deras arbete.</p>
+      </details>
+      <div id="authorities" aria-labelledby="authorities-title">
+        <h3 id="authorities-title" tabindex="-1">Myndigheter & integritet</h3>
+        <p>Brott, granskningskritik och risker — var för sig. Myndighetsvyn är oberoende av alla partifilter.</p>
+        <div class="integrity-filters" role="group" aria-label="Välj myndighetsområde">
+          <label for="authority-branch">Område<select id="authority-branch"><option value="all">Alla områden</option></select></label>
+          <label for="authority-agency">Myndighet<select id="authority-agency"><option value="all">Alla myndigheter</option></select></label>
+        </div>
+        <details id="authority-filters">
+          <summary id="authority-filter-summary">Fler filter · underlagstyp och söktext</summary>
+          <div class="integrity-filters">
+            <label for="authority-kind">Underlagstyp<select id="authority-kind"><option value="all">Alla underlagstyper</option><option value="legal">Rättsliga ärenden</option><option value="oversight">Tillsyn & revision</option></select></label>
+            <label for="authority-search">Sök i underlagen<input id="authority-search" type="search" placeholder="Jäv, inköp, yttrandefrihet…" autocomplete="off"></label>
+          </div>
+        </details>
+        <div class="controls"><button id="authority-reset" type="button">Återställ myndighetsurval</button></div>
+        <p id="authority-status" role="status" aria-live="polite" aria-atomic="true" class="meta">Myndighetsunderlag läses…</p>
+        <div id="authority-profiles" class="comparison-grid"></div>
+        <details id="authority-method">
+          <summary>Hur underlaget ska läsas · urval, ansvar och källor</summary>
+          <div id="authority-method-body"></div>
+        </details>
+      </div>
+    </section>
+    <section id="news" aria-labelledby="visibility-title">
+      <header class="section-heading"><div class="eyebrow">Nyhetsflöden / reklam / sociala medier</div><h2 id="visibility-title">Nyhetsbilden</h2><p class="section-lead news-intro">Nyheter, kampanjpengar och social synlighet — med källor och tydliga gränser.</p></header>
+      <details id="news-reading"><summary>Originalartiklar och förhandsvisning</summary><p>Rubriken är en direktlänk till redaktionens artikel i en ny flik. Här visas flödets rubrik, texttyp och publiceringstid, inte kopierad artikeltext eller en bild av en oläst artikel.</p><p>Högst 25 rubriker per redaktion i valt partiurval, i källans ordning — inte rangordnade efter vikt. De fem första syns direkt, resten under ”Visa … rubriker till”. Texttyp (ledare, debatt, krönika, insändare) anges bara när källan själv märker texten. Partival filtrerar faktiska partitaggar. Ett omnämnande är inte ett tonläge eller ett biasbetyg.</p><p class="meta">De kontrollerade artikeladresserna hos SVT, Sveriges Radio och DN (2026-11-28) samt SvD, Aftonbladet, Expressen och Sydsvenskan (2026-11-30) tillät inte inbäddning från appens adress 127.0.0.1. Altinget angav inget ramskydd, men appen bäddar inte in någon redaktion. Inga ramskydd eller betalväggar kringgås. Hela artikeln och eventuella bilder, ljud eller videor läses hos originalkällan; DN, SvD, Sydsvenskan och plusartiklar hos Aftonbladet och Expressen kan kräva prenumeration.</p></details>
+      <details id="news-analysis"><summary>Analysera synlighet · rubrikandelar och insamlingsarkiv</summary>
+      <p>Andelen observerade politikrubriker som nämner ett parti jämförs med senaste tillgängliga 30-dagarstrend i opinionen. <strong>Det är olika mått, inte en förväntad likhet.</strong> En rubrik kan nämna flera partier; andelarna kan därför summera till mer än 100 %. Även oklassificerade politikrubriker ingår i nämnaren.</p>
+      <figure aria-labelledby="mentions-title"><h3 id="mentions-title">Rubrikomnämnanden och väljarstöd</h3><div id="mentions-chart" class="chart"></div><figcaption class="meta">Varje ruta anger andel i procent och antal rubriker. Partiknapparna i tabellhuvudet väljer parti.</figcaption></figure>
+      <details><summary>Visa som tabell · rubrikandel per redaktion</summary><div id="mentions-table"></div></details>
+      <figure aria-labelledby="daily-title"><h3 id="daily-title">Arkivet växer dag för dag</h3><div id="daily-chart" class="chart"></div><figcaption id="archive-note" class="meta"></figcaption></figure>
+      <details><summary>Visa som tabell · dagliga observationer</summary><div id="daily-table"></div></details>
+      </details>
+      <div class="subheading news-heading"><h3>Senaste rubrikerna</h3><a class="history-link" href="#media-history-title" aria-label="Till mediehistorik och sociala medier">Mediehistorik →</a></div><p class="meta">Synlighet är inte ton eller partiskhet.</p>
+      <div id="news-data" class="news-grid"></div>
+      <div id="media-history" class="knowledge-part">
+        <h3 id="media-history-title" tabindex="-1">Medier över tid</h3>
+        <p>Annonsestimat, valbudgetar och mediesynlighet — skilda mått, egna perioder.</p>
+        <p class="notice">Pengar är inte räckvidd, och synlighet är inte stöd, ton eller korruption. Måtten slås inte ihop till ett påverkansbetyg.</p>
+        <div id="media-spending" class="comparison-grid">
+          <div>
+            <h4 id="media-spending-title" tabindex="-1">Reklam & kampanjpengar</h4>
+            <div class="knowledge-controls">
+              <label for="media-spending-period">Mått och period<select id="media-spending-period" aria-controls="media-spending-view" title="Dubbelklick, Backsteg/Delete eller långtryck: annonsestimat"></select></label>
+              <button type="button" id="media-spending-reset">Återställ mått</button>
+            </div>
+            <p id="media-spending-status" class="meta" role="status" aria-atomic="true">Källunderlag laddas…</p>
+            <div id="media-spending-view" aria-labelledby="media-spending-title"></div>
+          </div>
+          <aside aria-labelledby="media-paths-title">
+            <h4 id="media-paths-title">Olika vägar till opinionen</h4>
+            <p class="meta">Ingen gemensam annonsserie för 2026 är verifierad här. Försök att nå ut är inte bevis för ändrade åsikter.</p>
+            <ul class="media-paths">
+              <li><strong>Reklam och valkampanj</strong><p>Annonsestimat visar en avgränsad betald satsning. Valbudgetar avser planer och kan även omfatta annat än annonser.</p></li>
+              <li><a class="history-link" href="#media-social-title">Sociala kanaler →</a><p>Indexplaceringar finns nedan. Inläggsfrekvens, unik räckvidd och uppdelning mellan köpt och organisk synlighet är inte verifierade här.</p></li>
+              <li><a class="history-link" href="#media-editorial-title">Nyhetsutrymme →</a><p>Rapporterad nyhetssynlighet är inte annonsköp eller en mätning av partiernas eget arbete. Även kritik ger exponering.</p></li>
+              <li><a class="history-link" href="#equity-title">Kapital och finansiella resurser →</a><p>Bokfört kapital är inte en förbrukad budget. Koncern och central organisation hålls isär.</p></li>
+              <li><a class="history-link" href="#economy-influence">Organisationer, PR och andra kopplingar →</a><p>Dokumenterade kopplingar är inte en heltäckande kostnadsinventering av influencers, medlemsarbete eller fältkampanjer.</p></li>
+            </ul>
+            <details id="media-platform-rules"><summary>Plattformsregler och arkiv efter 2025</summary><div id="media-platforms"></div></details>
+          </aside>
+        </div>
+        <div class="comparison-grid">
+          <div class="category-comparison">
+            <h4 id="media-editorial-title">Nyhetsmedier · historiska mätningar</h4>
+            <div class="knowledge-controls">
+              <label for="media-editorial-period">Mätperiod<select id="media-editorial-period" aria-controls="media-editorial-view" title="Dubbelklick, Backsteg/Delete eller långtryck: senaste rapporten"></select></label>
+              <label for="media-editorial-actors">Visa<select id="media-editorial-actors" aria-controls="media-editorial-view" title="Dubbelklick, Backsteg/Delete eller långtryck: partier"><option value="parties">Partier</option><option value="leaders">Partiledare</option></select></label>
+            </div>
+            <button type="button" id="media-editorial-reset">Senaste nyhetsmätningen</button>
+            <p id="media-editorial-status" class="meta" role="status" aria-atomic="true">Rapporter laddas…</p>
+            <div id="media-editorial-view" aria-labelledby="media-editorial-title"></div>
+          </div>
+          <div class="category-comparison">
+            <h4 id="media-social-title">Sociala medier · publicerade index</h4>
+            <div class="knowledge-controls">
+              <label for="media-social-period">Rapport och aktörer<select id="media-social-period" aria-controls="media-social-view" title="Dubbelklick, Backsteg/Delete eller långtryck: senaste rapporten"></select></label>
+            </div>
+            <button type="button" id="media-social-reset">Senaste sociala indexet</button>
+            <p id="media-social-status" class="meta" role="status" aria-atomic="true">Rapporter laddas…</p>
+            <div id="media-social-view" aria-labelledby="media-social-title"></div>
+          </div>
+        </div>
+        <a class="history-link" href="#news-analysis">Jämför med det lokala rubrikarkivet →</a>
+      </div>
+    </section>
+    <section id="comparison-summary" aria-labelledby="comparison-summary-title">
+      <header class="section-heading"><div class="eyebrow">Fråga / underlag / prövbar slutsats</div><h2 id="comparison-summary-title" tabindex="-1">Analys & slutsatser</h2><p class="section-lead">Vad vet vi, vad saknas och vilka värden står mot varandra? Följ resonemanget till källan — och se vad som skulle ändra svaret.</p></header>
+      <div id="analysis-lab" aria-labelledby="analysis-title">
+        <div class="analysis-entry"><h3 id="analysis-title" tabindex="-1">Pröva en sakfråga</h3><a class="history-link" href="#category-title">Jämför partier →</a></div>
+        <div class="knowledge-controls">
+          <label for="analysis-topic">Välj fråga<select id="analysis-topic" aria-controls="analysis-body" title="Återställ med dubbelklick, Backsteg/Delete eller långtryck" disabled></select></label>
+          <div class="controls"><button id="analysis-reset" type="button" disabled>Återställ frågan</button><button id="analysis-export" type="button" title="Hämta vald fråga med premisser, källor och metod" disabled>Hämta JSON</button></div>
+        </div>
+        <p id="analysis-status" class="meta" role="status" aria-atomic="true">Det källbundna analysunderlaget laddas…</p>
+        <div id="analysis-body"></div>
+      </div>
+      <div class="knowledge-part" aria-labelledby="category-title">
+      <h3 id="category-title" tabindex="-1">Jämför partier · ett mått i taget</h3>
+      <p class="meta">Daterade mått, inte ett gemensamt nuläge eller ett samlat partibetyg. Granskningar är signaler att läsa vidare, inte bevis på korruption.</p>
+      <label class="knowledge-featured category-measure-label" for="category-measure">Välj mått · 11 separata jämförelser<select id="category-measure" aria-controls="category-conclusions" title="Återställ till mandat med dubbelklick, Backsteg/Delete eller långtryck" disabled></select></label>
+      <div id="category-parties" class="legend" role="group" aria-label="Partier i slutsatser och rankningar"></div>
+      <p id="category-selection" class="selection-scope" role="status">Källunderlag läses…</p>
+      <div id="category-conclusions" class="comparison-grid"></div>
+      </div>
+    </section>
+    <section id="knowledge" aria-labelledby="knowledge-title">
+      <header class="section-heading"><div class="eyebrow">Kunskapsbanken / från riksdagen till din kommun</div><h2 id="knowledge-title" tabindex="-1">Mer underlag. Egna jämförelser.</h2><p class="section-lead">Utforska samhällsdata över tid och sök i originalhandlingarna. Siffror, dokument och externa källportaler hålls isär.</p></header>
+      <div id="knowledge-summary" class="knowledge-metrics"></div>
+      <p id="knowledge-status" role="status" class="meta">Läser den lokala kunskapsbanken…</p>
+      <nav class="legend history-jumps" aria-label="Kunskapsbankens delar"><a href="#statistics-title">Kommuner & regioner</a><a href="#documents-title">Dokumentarkivet</a><a href="#source-guide-title">Källguiden</a></nav>
+      <div class="knowledge-part" id="knowledge-statistics">
+        <h3 id="statistics-title" tabindex="-1">Samhället i siffror</h3>
+        <p class="meta">Gemensam samhällskontext, oberoende av partifiltret. Skillnader visar inte vilken politiker som orsakat ett utfall.</p>
+        <label class="knowledge-featured" for="stat-featured">Börja med ett nyckeltal<select id="stat-featured"><option value="N01951">Läser nyckeltal…</option></select></label>
+        <div class="knowledge-controls">
+          <label for="stat-geography">Kommun, region eller riket<select id="stat-geography"><option value="0180">Stockholm</option></select></label>
+          <label for="stat-compare">Jämför med<select id="stat-compare"><option value="">Ingen jämförelse</option></select></label>
+          <label for="stat-gender">Källans könsindelning<select id="stat-gender"><option value="T">Totalt</option></select></label>
+          <label for="stat-year">Referensår<select id="stat-year"><option value="">Läser år…</option></select></label>
+        </div>
+        <p id="stat-status" class="meta" role="status">Hämtade serier läses…</p>
+        <button id="stat-retry" type="button" hidden>Försök hämta igen</button>
+        <h4 id="stat-title" tabindex="-1"></h4>
+        <div id="stat-readout" class="knowledge-metrics" aria-live="polite" aria-atomic="true"></div>
+        <figure aria-labelledby="stat-title"><div id="stat-chart" class="chart knowledge-chart"></div><figcaption id="stat-chart-caption"></figcaption></figure>
+        <div class="controls"><button id="stat-reset" type="button">Återställ jämförelsen</button><button id="stat-export" type="button" disabled>Exportera urvalet · CSV</button></div>
+        <details id="stat-definition"><summary>Definition, ursprung och källstatus</summary><div id="stat-definition-body"></div></details>
+        <details id="stat-table"><summary>Visa valda tidsserier som tabell</summary><div id="stat-table-body"></div></details>
+        <details id="stat-comparison"><summary>Jämför alla platser · samma år och nyckeltal</summary>
+          <div class="knowledge-controls">
+            <label for="stat-place-search">Sök plats<input id="stat-place-search" type="search" placeholder="Kommun eller region…" autocomplete="off"></label>
+            <label for="stat-place-type">Geografisk nivå<select id="stat-place-type"><option value="K">Kommuner</option><option value="L">Regioner</option></select></label>
+            <label for="stat-sort">Sortera<select id="stat-sort"><option value="name">Namn A–Ö</option><option value="high">Högst värde först</option><option value="low">Lägst värde först</option></select></label>
+          </div>
+          <p class="meta">Numerisk ordning, inte en kvalitetsranking. Riket är en separat källserie, aldrig ett oviktat genomsnitt av kommunerna.</p>
+          <p id="stat-comparison-status" role="status" class="meta"></p>
+          <div id="stat-comparison-body"></div>
+          <div class="controls knowledge-pagination"><button id="stat-place-prev" type="button" disabled>Föregående platser</button><button id="stat-place-next" type="button" disabled>Nästa platser</button></div>
+        </details>
+        <details id="stat-catalogue">
+          <summary id="stat-catalogue-summary">Hitta fler nyckeltal i hela katalogen</summary>
+          <p id="stat-catalogue-help" class="meta">Sök i namn, definitioner och ursprung. Katalogposter är inte importerade mätvärden; en ny serie hämtas när du väljer den.</p>
+          <form id="stat-search-form" class="knowledge-controls" role="search" aria-label="Sök statistiska nyckeltal">
+            <label for="stat-search">Sök nyckeltal<input id="stat-search" type="search" maxlength="200" placeholder="Vårdkö, skola, utsläpp…" autocomplete="off"></label>
+            <label for="stat-area">Verksamhetsområde<select id="stat-area"><option value="">Alla områden</option></select></label>
+            <button type="submit">Sök i katalogen</button>
+          </form>
+          <p id="stat-search-status" role="status" class="meta"></p>
+          <div id="stat-search-results" class="knowledge-results"></div>
+          <div class="controls knowledge-pagination"><button id="stat-search-prev" type="button">Föregående nyckeltal</button><button id="stat-search-next" type="button">Nästa nyckeltal</button></div>
+        </details>
+      </div>
+      <div class="knowledge-part" id="knowledge-documents">
+        <h3 id="documents-title" tabindex="-1">Dokumentarkivet · fråga originalkällan</h3>
+        <p id="document-intro">Sök bland motioner, propositioner, utredningar, granskningsrapporter och riksdagens frågor och svar. Dokumentdag och riksmöte visas separat.</p>
+        <form id="document-search-form" class="knowledge-controls" role="search" aria-label="Sök i Riksdagens dokumentarkiv">
+          <label for="document-search">Sökord<input id="document-search" type="search" maxlength="200" placeholder="Sjukvård, klimat, jäv…" autocomplete="off"></label>
+          <label for="document-type">Dokumenttyp<select id="document-type">
+            <option value="mot">Motioner</option><option value="prop">Propositioner</option><option value="bet">Betänkanden</option>
+            <option value="ip">Interpellationer</option><option value="fr">Skriftliga frågor</option><option value="frs">Svar på skriftliga frågor</option>
+            <option value="prot">Kammarprotokoll</option><option value="sou">Statens offentliga utredningar</option><option value="ds">Departementsserien</option>
+            <option value="dir">Kommittédirektiv</option><option value="rir">Riksrevisionens rapporter</option><option value="ku-anm">KU-anmälningar</option>
+            <option value="rskr">Riksdagsskrivelser</option><option value="fpm">Fakta-PM om EU-förslag</option><option value="kom">EU-förslag</option>
+          </select></label>
+          <label for="document-term">År / riksmöte<select id="document-term"><option value="">Alla tillgängliga sedan 1961</option></select></label>
+          <button id="document-submit" type="submit">Sök hos Riksdagen</button>
+        </form>
+        <p id="document-scope" class="meta"></p>
+        <p class="meta">Partifiltret gäller källans dokumentanknutna personer, inte regeringstillhörighet. En motion är ett förslag; en KU-anmälan är en anmälan, inte ett fastställt fel.</p>
+        <p id="document-status" role="status"></p>
+        <div id="document-results" class="knowledge-results"></div>
+        <div class="controls knowledge-pagination"><button id="document-prev" type="button" disabled>Föregående dokument</button><span id="document-page" class="meta"></span><button id="document-next" type="button" disabled>Nästa dokument</button></div>
+        <div id="document-source"></div>
+        <p id="document-method" class="meta">Sökningen görs hos Sveriges riksdag. Här visas högst 20 metadata­poster med källans korta utdrag per sida, inte kopior av hela handlingarna. Senaste lyckade söksida sparas lokalt; träffantalet är källans, inte ett antal nedladdade fulltexter. Olika dokumenttyper har olika historisk täckning.</p>
+      </div>
+      <div class="knowledge-part" id="knowledge-sources">
+        <h3 id="source-guide-title" tabindex="-1">Källguiden · gå vidare med rätt underlag</h3>
+        <p>Primärkällor för den som vill kontrollera, fördjupa och ställa fler frågor. En länkad portal betyder inte att hela dess databas har importerats.</p>
+        <label class="knowledge-featured" for="source-guide-search">Hitta källa eller ämne<input id="source-guide-search" type="search" placeholder="Vård, klimat, ekonomi, granskning…" autocomplete="off"></label>
+        <p id="source-guide-status" role="status" class="meta"></p>
+        <div id="source-guide-list" class="research-coverage-grid"></div>
+      </div>
+    </section>
+    <section id="method" aria-labelledby="method-title">
+      <header class="section-heading"><div class="eyebrow">Källor / metod / begränsningar</div><h2 id="method-title">Metod, källor och begränsningar</h2><p class="section-lead">Fyra separata mått: expertpositioner, tjänstgörande mandat, uppmätt väljarstöd och observerade rubrikomnämnanden. Ingen av dem är ett gemensamt politiskt betyg.</p></header>
+      <div class="method-sources" aria-labelledby="source-status-title"><h3 id="source-status-title" tabindex="-1">Källornas status</h3><div id="source-list"></div></div>
+      <details id="method-measures" class="method-reference"><summary>Mått och slutsatser</summary>
+      <p>Slutsatser använder uttryckliga regler och färskt, felfritt underlag. Regel, exakta observationer, källor och giltighetstid visas per kort. Trösklarna är beskrivande, inte test av statistisk säkerhet. Inga motiv, orsaker eller prognoser härleds.</p>
+      <p>I Analys & slutsatser skiljs registrerade uppgifter, forskningsresultat, källors bedömningar och Politix egna avgränsade synteser åt. Varje syntes pekar på sina premisser, sina begränsningar och ett villkor för omprövning. Etiska frågor redovisar målkonflikter, inte ett numeriskt moralbetyg. Urvalet är kurerat och historiska studier blir inte aktuella effektbevis genom ett nytt granskningsdatum. Källtäckning mäter inte sannolikhet, oberoende bekräftelse eller orsakssamband.</p>
+      <h3>Daterade jämförelser</h3>
+      <p>Samma avsnitt behåller en separat överblick över daterade jämförelser, även historiska bokslut, ersättningar och mätningar. Varje mått behåller sin period och sina källgränser. Placering gäller exakt jämförbart värde; lika värden delar plats. Saknade värden får ingen placering. Ideologiska positioner, forskningsstöd, nyhetsvolym och politiska prestationer summeras inte till ett gemensamt betyg.</p>
+      <details><summary>Daterade sakfrågereferat · sekundärt underlag</summary><div id="policy-data"></div></details>
+      </details>
+      <details id="method-calculations" class="method-reference"><summary>Beräkningar och luckor</summary>
+      <p>30-dagarstrenden är ett likaviktat medel av institutens egna efterföljande 30-dagarsmedel. Minst två institut krävs per parti och dag, annars är värdet en lucka. Vallokalsundersökningar ingår inte. Förändring i partistripen jämför den uttryckligen märkta trenden med faktiskt valresultat 2026, i procentenheter — inte två identiska mätmetoder.</p>
+      <p>Arkivdagar avser första insamlingsdag, inte historisk publiceringsbevakning. En dag utan observation är inte noll rubriker. Urvalet av politikrubriker bygger på nyckelord och kan ha felträffar; flera partier kan matchas. Inga sentiment- eller mediebiaspoäng används. DN kan kräva prenumeration.</p>
+      <h3>Diagram och avläsning</h3>
+      <p class="meta">Alla diagram har datatabeller. Välj parti med knapp, Enter eller mellanslag; Esc rensar. Diagrammens färger kompletteras av partibokstäver. Datumreglaget under opinionen går att läsa med tangentbord.</p>
+      </details>
+      <details id="method-storage" class="method-reference"><summary>Lokal lagring och uppdatering</summary>
+      <p>”NY” jämför tillgängliga dataposters identitet och slutsatsinnehåll med ditt föregående besök. Första besöket har ingen jämförelse. Besökstid, post-ID:n och tidigare slutsatser sparas bara i localStorage på denna lokala adress; inga besöksuppgifter skickas till insamlaren.</p>
+      <p>Lokala svar läses var 15:e sekund. Insamling sker bara när serverprocessen körs. Vid källfel behålls tidigare data med sin ursprungliga hämtningstid. Svar äldre än 30 minuter märks. Historiska CHES-vågor ändras inte av fel i levande källor.</p>
+      </details>
+      <details id="method-material" class="method-reference"><summary>Material och rättigheter</summary>
+      <p>Diagram använder partibokstäver och dokumenterade färger. Partikorten visar officiella symboler från kontextfilen. Fem symboler lagras lokalt; S, MP och SD kan hämtas direkt från tre officiella partivärdar. Det innebär att din webbläsare kontaktar dessa värdar utan referer. Ingen bildproxy eller logotypcache i projektet används. En blockerad bild ersätts av partibokstäver.</p>
+      <div id="licenses"></div>
+      <p class="meta">Typsnitt: IBM Plex Sans, Serif och Mono, lokalt levererade under <a href="assets/fonts/IBM-Plex-LICENSE.txt">SIL Open Font License 1.1</a>. Rubriker föredrar Sweden Sans om det redan finns installerat. Sweden Sans distribueras inte med appen; särskild användningsrätt behöver bekräftas. Detta är en fristående datavy, inte en myndighetspublikation.</p>
+      <h3 id="image-sources" tabindex="-1">Fotografier och bildrättigheter</h3>
+      <ul class="image-credits">
+        <li><a href="https://commons.wikimedia.org/wiki/File:Sveriges_riksdag_July_2025_01.jpg" target="_blank" rel="noopener noreferrer">Riksdagshusets östra fasad, 23 juli 2025</a> · ArildV · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Wikimedia Commons miniatyr lagras lokalt och kan visas som utsnitt.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Andreas_Norlen.jpg" target="_blank" rel="noopener noreferrer">Andreas Norlén på Bokmässan, 26 september 2019</a> · Bengt Oberger, ljusbearbetning DIFFswe · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Wikimedia Commons miniatyr lagras lokalt. Porträttet visas bara när det namngivna talmansunderlaget gäller Andreas Norlén.</li>
+      </ul>
+      <p class="meta">Bilderna är daterade illustrationer, inte belägg för aktuella politiska påståenden eller tecken på fotografens stöd. Bildlicenserna gäller även de visade utsnitten; de innebär inte att resten av appen eller nyhetsartiklarna har samma licens. Inga externa bildanrop behövs för dessa fotografier.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="shell">Lokalt, utan inloggning eller externa skript. Källänkar öppnar originalet i en ny flik.</footer>
+</body>
+</html>

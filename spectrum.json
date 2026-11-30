@@ -1,0 +1,524 @@
+{
+  "source": {
+    "url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-trend/1999-2024_CHES_dataset_meansV2.csv",
+    "codebook_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-trend/1999-2024_CHES_codebook.pdf",
+    "version": "1999-2024 meansV2",
+    "retrieved_at": "2026-11-27T14:13:10.182897+00:00",
+    "citation": "Rovny et al.2025 ElectoralStudies97 doi10.1016/j.electstud.2025.102981",
+    "license": "unknown — ingen uttrycklig datalicens verifierad i CSV eller codebook",
+    "issue_variables": {
+      "spendvtax": {
+        "label": "Offentlig service och skatter",
+        "zero": "Förbättra offentlig service",
+        "ten": "Sänka skatter"
+      },
+      "redistribution": {
+        "label": "Omfördelning",
+        "zero": "För omfördelning från rika till fattiga",
+        "ten": "Mot sådan omfördelning"
+      },
+      "deregulation": {
+        "label": "Marknadsreglering",
+        "zero": "Mot avreglering",
+        "ten": "För avreglering"
+      },
+      "immigrate_policy": {
+        "label": "Migration",
+        "zero": "Liberal migrationspolitik",
+        "ten": "Restriktiv migrationspolitik"
+      },
+      "civlib_laworder": {
+        "label": "Medborgerliga friheter och brottsbekämpning",
+        "zero": "Främjar medborgerliga friheter",
+        "ten": "Hårda åtgärder mot brott"
+      },
+      "environment": {
+        "label": "Miljö och tillväxt",
+        "zero": "Miljöskydd även till kostnad för tillväxt",
+        "ten": "Tillväxt även till kostnad för miljöskydd"
+      },
+      "climate_change": {
+        "label": "Klimat och tillväxt",
+        "zero": "Klimatåtgärder även till kostnad för tillväxt",
+        "ten": "Tillväxt även till kostnad för klimatåtgärder"
+      }
+    },
+    "issue_method": "CHES expertmedel för partiledningarna 2024, 0–10. Skalankare från trendkodboken; inte egna löften eller genomförande. Vissa sakfrågor slumpades mellan experter 2024; antal svar per parti/fråga anges inte i trendmedlen.",
+    "fieldwork": "oktober–november 2024 (Västeuropa); hela undersökningen oktober–december 2024; före 2026-valet"
+  },
+  "waves": [
+    1999,
+    2002,
+    2006,
+    2010,
+    2014,
+    2019,
+    2024
+  ],
+  "parties": [
+    {
+      "code": "V",
+      "party_id": 1601,
+      "name": "Vänsterpartiet",
+      "issues_2024": {
+        "spendvtax": 0.5,
+        "redistribution": 1.368421077728271,
+        "deregulation": 0.8666666746139526,
+        "immigrate_policy": 3.052631616592407,
+        "civlib_laworder": 2.099999904632568,
+        "environment": 1.4,
+        "climate_change": 2.2222223
+      },
+      "points": [
+        {
+          "year": 1999,
+          "lrgen": 1.555555582046509,
+          "lrecon": 1.444444417953491,
+          "galtan": 2.5
+        },
+        {
+          "year": 2002,
+          "lrgen": 1.67,
+          "lrecon": 1.63,
+          "galtan": 3.17
+        },
+        {
+          "year": 2006,
+          "lrgen": 1.67,
+          "lrecon": 1.38,
+          "galtan": 2.78
+        },
+        {
+          "year": 2010,
+          "lrgen": 1.428571462631226,
+          "lrecon": 1.214285612106323,
+          "galtan": 3.142857074737549
+        },
+        {
+          "year": 2014,
+          "lrgen": 1.714285731315613,
+          "lrecon": 1.38095235824585,
+          "galtan": 1.952380895614624
+        },
+        {
+          "year": 2019,
+          "lrgen": 1.70588231086731,
+          "lrecon": 1.764705896377563,
+          "galtan": 1.941176414489746
+        },
+        {
+          "year": 2024,
+          "lrgen": 1.578947424888611,
+          "lrecon": 1.894736886024475,
+          "galtan": 2.421052694320679
+        }
+      ]
+    },
+    {
+      "code": "S",
+      "party_id": 1602,
+      "name": "Socialdemokraterna",
+      "issues_2024": {
+        "spendvtax": 2.5,
+        "redistribution": 3.0,
+        "deregulation": 3.666666746139526,
+        "immigrate_policy": 6.947368621826172,
+        "civlib_laworder": 6.400000095367432,
+        "environment": 3.7,
+        "climate_change": 3.1111112
+      },
+      "points": [
+        {
+          "year": 1999,
+          "lrgen": 3.444444417953491,
+          "lrecon": 4.111111164093018,
+          "galtan": 5.5
+        },
+        {
+          "year": 2002,
+          "lrgen": 3.5,
+          "lrecon": 3.71,
+          "galtan": 4.83
+        },
+        {
+          "year": 2006,
+          "lrgen": 3.56,
+          "lrecon": 3.22,
+          "galtan": 4.22
+        },
+        {
+          "year": 2010,
+          "lrgen": 3.285714149475098,
+          "lrecon": 3.428571224212646,
+          "galtan": 4.214285850524902
+        },
+        {
+          "year": 2014,
+          "lrgen": 3.761904716491699,
+          "lrecon": 3.428571462631226,
+          "galtan": 3.61904764175415
+        },
+        {
+          "year": 2019,
+          "lrgen": 3.882352828979492,
+          "lrecon": 4.117647171020508,
+          "galtan": 4.411764621734619
+        },
+        {
+          "year": 2024,
+          "lrgen": 3.736842155456543,
+          "lrecon": 3.684210538864136,
+          "galtan": 4.736842155456543
+        }
+      ]
+    },
+    {
+      "code": "MP",
+      "party_id": 1607,
+      "name": "Miljöpartiet",
+      "issues_2024": {
+        "spendvtax": 2.75,
+        "redistribution": 2.894736766815186,
+        "deregulation": 3.466666698455811,
+        "immigrate_policy": 2.157894849777222,
+        "civlib_laworder": 1.600000023841858,
+        "environment": 0.1,
+        "climate_change": 0.375
+      },
+      "points": [
+        {
+          "year": 1999,
+          "lrgen": 3.222222328186035,
+          "lrecon": 3.222222328186035,
+          "galtan": 2.75
+        },
+        {
+          "year": 2002,
+          "lrgen": 3.33,
+          "lrecon": 3.75,
+          "galtan": 2.42
+        },
+        {
+          "year": 2006,
+          "lrgen": 3.33,
+          "lrecon": 3.33,
+          "galtan": 2.78
+        },
+        {
+          "year": 2010,
+          "lrgen": 3.5,
+          "lrecon": 3.642857074737549,
+          "galtan": 2.846153736114502
+        },
+        {
+          "year": 2014,
+          "lrgen": 3.285714387893677,
+          "lrecon": 3.523809432983398,
+          "galtan": 1.61904764175415
+        },
+        {
+          "year": 2019,
+          "lrgen": 3.29411768913269,
+          "lrecon": 3.941176414489746,
+          "galtan": 1.588235259056091
+        },
+        {
+          "year": 2024,
+          "lrgen": 2.736842155456543,
+          "lrecon": 3.157894849777222,
+          "galtan": 1.947368383407593
+        }
+      ]
+    },
+    {
+      "code": "C",
+      "party_id": 1603,
+      "name": "Centerpartiet",
+      "issues_2024": {
+        "spendvtax": 7.5,
+        "redistribution": 6.5789475440979,
+        "deregulation": 8.533333778381348,
+        "immigrate_policy": 3.421052694320679,
+        "civlib_laworder": 3.099999904632568,
+        "environment": 2.5,
+        "climate_change": 2.8888888
+      },
+      "points": [
+        {
+          "year": 1999,
+          "lrgen": 5.666666507720947,
+          "lrecon": 5.666666507720947,
+          "galtan": 7.0
+        },
+        {
+          "year": 2002,
+          "lrgen": 5.58,
+          "lrecon": 5.58,
+          "galtan": 6.25
+        },
+        {
+          "year": 2006,
+          "lrgen": 6.33,
+          "lrecon": 7.22,
+          "galtan": 5.38
+        },
+        {
+          "year": 2010,
+          "lrgen": 7.0,
+          "lrecon": 7.285714149475098,
+          "galtan": 5.0
+        },
+        {
+          "year": 2014,
+          "lrgen": 7.238095283508301,
+          "lrecon": 7.666666507720947,
+          "galtan": 3.047619104385376
+        },
+        {
+          "year": 2019,
+          "lrgen": 6.823529243469238,
+          "lrecon": 8.0,
+          "galtan": 2.235294103622437
+        },
+        {
+          "year": 2024,
+          "lrgen": 5.947368621826172,
+          "lrecon": 7.842105388641357,
+          "galtan": 2.947368383407593
+        }
+      ]
+    },
+    {
+      "code": "L",
+      "party_id": 1604,
+      "name": "Liberalerna",
+      "issues_2024": {
+        "spendvtax": 6.75,
+        "redistribution": 6.263157844543457,
+        "deregulation": 7.333333492279053,
+        "immigrate_policy": 6.789473533630371,
+        "civlib_laworder": 5.699999809265137,
+        "environment": 6.1999998,
+        "climate_change": 4.1111112
+      },
+      "points": [
+        {
+          "year": 1999,
+          "lrgen": 6.888888835906982,
+          "lrecon": 7.55555534362793,
+          "galtan": 3.125
+        },
+        {
+          "year": 2002,
+          "lrgen": 6.25,
+          "lrecon": 7.67,
+          "galtan": 2.82
+        },
+        {
+          "year": 2006,
+          "lrgen": 6.67,
+          "lrecon": 7.44,
+          "galtan": 3.56
+        },
+        {
+          "year": 2010,
+          "lrgen": 7.071428298950195,
+          "lrecon": 7.571428298950195,
+          "galtan": 3.692307472229004
+        },
+        {
+          "year": 2014,
+          "lrgen": 7.047618865966797,
+          "lrecon": 7.476190567016602,
+          "galtan": 3.142857074737549
+        },
+        {
+          "year": 2019,
+          "lrgen": 6.529411792755127,
+          "lrecon": 7.117647171020508,
+          "galtan": 3.235294103622437
+        },
+        {
+          "year": 2024,
+          "lrgen": 6.736842155456543,
+          "lrecon": 7.315789699554443,
+          "galtan": 4.473684310913086
+        }
+      ]
+    },
+    {
+      "code": "KD",
+      "party_id": 1606,
+      "name": "Kristdemokraterna",
+      "issues_2024": {
+        "spendvtax": 6.5,
+        "redistribution": 6.5789475440979,
+        "deregulation": 6.800000190734863,
+        "immigrate_policy": 8.263157844543457,
+        "civlib_laworder": 7.900000095367432,
+        "environment": 7.4000001,
+        "climate_change": 5.8888888
+      },
+      "points": [
+        {
+          "year": 1999,
+          "lrgen": 7.25,
+          "lrecon": 6.666666507720947,
+          "galtan": 8.125
+        },
+        {
+          "year": 2002,
+          "lrgen": 7.25,
+          "lrecon": 6.92,
+          "galtan": 7.5
+        },
+        {
+          "year": 2006,
+          "lrgen": 6.89,
+          "lrecon": 6.89,
+          "galtan": 7.56
+        },
+        {
+          "year": 2010,
+          "lrgen": 7.071428298950195,
+          "lrecon": 7.071428298950195,
+          "galtan": 7.0
+        },
+        {
+          "year": 2014,
+          "lrgen": 7.476190567016602,
+          "lrecon": 7.190476417541504,
+          "galtan": 6.952381134033203
+        },
+        {
+          "year": 2019,
+          "lrgen": 7.823529243469238,
+          "lrecon": 7.235294342041016,
+          "galtan": 7.058823585510254
+        },
+        {
+          "year": 2024,
+          "lrgen": 8.0,
+          "lrecon": 7.263157844543457,
+          "galtan": 7.789473533630371
+        }
+      ]
+    },
+    {
+      "code": "M",
+      "party_id": 1605,
+      "name": "Moderaterna",
+      "issues_2024": {
+        "spendvtax": 8.0,
+        "redistribution": 7.315789699554443,
+        "deregulation": 8.266666412353516,
+        "immigrate_policy": 8.473684310913086,
+        "civlib_laworder": 8.699999809265137,
+        "environment": 7.5999999,
+        "climate_change": 6.1111112
+      },
+      "points": [
+        {
+          "year": 1999,
+          "lrgen": 7.666666507720947,
+          "lrecon": 8.333333015441895,
+          "galtan": 6.0
+        },
+        {
+          "year": 2002,
+          "lrgen": 7.75,
+          "lrecon": 8.63,
+          "galtan": 4.64
+        },
+        {
+          "year": 2006,
+          "lrgen": 7.56,
+          "lrecon": 7.89,
+          "galtan": 6.0
+        },
+        {
+          "year": 2010,
+          "lrgen": 7.285714149475098,
+          "lrecon": 7.5,
+          "galtan": 5.214285850524902
+        },
+        {
+          "year": 2014,
+          "lrgen": 7.428571224212646,
+          "lrecon": 7.666666507720947,
+          "galtan": 4.666666507720947
+        },
+        {
+          "year": 2019,
+          "lrgen": 7.705882549285889,
+          "lrecon": 7.705882549285889,
+          "galtan": 5.941176414489746
+        },
+        {
+          "year": 2024,
+          "lrgen": 7.5789475440979,
+          "lrecon": 7.894736766815186,
+          "galtan": 6.473684310913086
+        }
+      ]
+    },
+    {
+      "code": "SD",
+      "party_id": 1610,
+      "name": "Sverigedemokraterna",
+      "issues_2024": {
+        "spendvtax": 5.5,
+        "redistribution": 5.368421077728271,
+        "deregulation": 4.571428775787354,
+        "immigrate_policy": 9.947368621826172,
+        "civlib_laworder": 9.300000190734863,
+        "environment": 9.0,
+        "climate_change": 8.1111107
+      },
+      "points": [
+        {
+          "year": 1999,
+          "lrgen": null,
+          "lrecon": null,
+          "galtan": null
+        },
+        {
+          "year": 2002,
+          "lrgen": null,
+          "lrecon": null,
+          "galtan": null
+        },
+        {
+          "year": 2006,
+          "lrgen": null,
+          "lrecon": null,
+          "galtan": null
+        },
+        {
+          "year": 2010,
+          "lrgen": 8.384614944458008,
+          "lrecon": 5.545454502105713,
+          "galtan": 8.25
+        },
+        {
+          "year": 2014,
+          "lrgen": 7.761904716491699,
+          "lrecon": 5.400000095367432,
+          "galtan": 9.2380952835083
+        },
+        {
+          "year": 2019,
+          "lrgen": 8.470588684082031,
+          "lrecon": 5.588235378265381,
+          "galtan": 8.764705657958984
+        },
+        {
+          "year": 2024,
+          "lrgen": 8.526315689086914,
+          "lrecon": 6.315789699554443,
+          "galtan": 9.0
+        }
+      ]
+    }
+  ]
+}

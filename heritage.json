@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-28",
+  "sources": [
+    {
+      "id": "digitaltmuseum",
+      "name": "DigitaltMuseum",
+      "url": "https://digitaltmuseum.se/",
+      "documentation_url": "https://dok.digitaltmuseum.org/en/api",
+      "access": "Direkt API kräver avtal och API-nyckel. Postmuseum-exemplet är hämtat genom den publika, institutionsanslutna tjänsten K-samsök, inte genom en egen DigitaltMuseum-nyckel."
+    },
+    {
+      "id": "riksarkivet",
+      "name": "Riksarkivet",
+      "url": "https://sok.riksarkivet.se/data-api/nedladdningsbara-datamangder",
+      "documentation_url": "https://sok.riksarkivet.se/data-api/api/anvandarvillkor-api",
+      "access": "Publikt sök-API utan nyckel gav arkivmetadata. Den länkade webbposten kan kräva CAPTCHA. Datamängdskatalogen är inte ett löpande flöde; inga stora EAD-arkiv har laddats ned. Ingen bildrättighet har verifierats för arkivkortet."
+    },
+    {
+      "id": "ksamsok",
+      "name": "Riksantikvarieämbetet / K-samsök",
+      "url": "https://www.raa.se/hitta-information/k-samsok/",
+      "documentation_url": "https://www.raa.se/hitta-information/k-samsok/att-anvanda-k-samsok/api/",
+      "access": "Publikt API utan nyckel för anslutna kulturarvsinstitutioner. Metadata är CC0; varje bild har en separat rättighetsuppgift. De två bildposterna nedan kontrollerades via fasta RDF-poster."
+    }
+  ],
+  "items": [
+    {
+      "id": "postmuseum-1924",
+      "title": "Världspostkongressen i Riksdagshuset",
+      "kind": "Fotografi",
+      "date_label": "1924",
+      "date_precision": "year",
+      "institution": "Postmuseum",
+      "collection": "Primus",
+      "identifier": "POST.021498",
+      "description": "Museets post heter ”Plenisammanträde i Riksdagshuset”. Sammanhanget är Världspostkongressen i Stockholm 1924, inte belägg för en riksdagsomröstning. Endast året är angivet.",
+      "source_url": "https://digitaltmuseum.se/011014717035/plenisammantrade-i-riksdagshuset",
+      "metadata_url": "https://kulturarvsdata.se/pm/photo/rdf/POST021498",
+      "metadata_rights": "CC0",
+      "image": {
+        "path": "/assets/photos/postmuseum-1924.jpg",
+        "width": 640,
+        "height": 467,
+        "alt": "Deltagare i Världspostkongressen sitter i en plenisal i Riksdagshuset, 1924.",
+        "credit": "Postmuseum, POST.021498. Fotograf ej angiven.",
+        "license": "Public Domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "original_url": "https://ems.dimu.org/image/012uK2kxa9dw?dimension=800x800",
+        "changes": "Lokal kopia av museets bildversion; visas med bibehållet bildförhållande.",
+        "rights_note": "Museiposten bekräftar Public Domain Mark. K-samsöks råvärde https://creativecommons.org/licenses/mark/1.0/ är en felbildad länk och används inte som licenslänk."
+      }
+    },
+    {
+      "id": "riksdag-1997",
+      "title": "Riksdagshuset från väster",
+      "kind": "Fotografi",
+      "date_label": "1997-06-05",
+      "date_precision": "day",
+      "institution": "Riksantikvarieämbetet",
+      "collection": "Arkivbilder / Kulturmiljöbild",
+      "identifier": "16000300022023",
+      "description": "Riksdagshusets västra del vid vattnet. Datumet gäller fotograferingen, inte den senare registreringen i arkivet. En byggnadsbild säger inget om partiernas politik vid tidpunkten.",
+      "source_url": "https://arkivsok.raa.se/resolve/9ca63f29-cc20-4099-a4a8-0e22c15bbe15",
+      "metadata_url": "https://kulturarvsdata.se/raa/dokumentation/rdf/9ca63f29-cc20-4099-a4a8-0e22c15bbe15",
+      "metadata_rights": "CC0",
+      "image": {
+        "path": "/assets/photos/riksdag-1997.jpg",
+        "width": 960,
+        "height": 640,
+        "alt": "Riksdagshusets västra del med den rundade kammarbyggnaden ovanför stenfasaden, 5 juni 1997.",
+        "credit": "Bengt A Lundberg / Riksantikvarieämbetet.",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "original_url": "https://pub.raa.se/dokumentation/9ca63f29-cc20-4099-a4a8-0e22c15bbe15/visning/1",
+        "changes": "Nedskalad från 3072 × 2048 till 960 × 640 bildpunkter. Ingen innehållsändring."
+      }
+    },
+    {
+      "id": "riksarkivet-two-chambers",
+      "title": "Riksdagen 1867–1970 — Kamrarna",
+      "kind": "Arkivförteckning",
+      "date_label": "1867–1970",
+      "date_precision": "year_range",
+      "institution": "Riksarkivet i Stockholm/Täby",
+      "collection": "Tvåkammarriksdagen · Första och Andra kammaren",
+      "identifier": "SE/RA/614/6141",
+      "description": "Bibliografisk arkivpost för Första och Andra kammaren inom Tvåkammarriksdagen. Åren beskriver arkivets tidsomfång, inte en enskild händelse eller en garanti om att allt material är digitaliserat.",
+      "source_url": "https://sok.riksarkivet.se/arkiv/i8dYFecRrH6d0G02H087k3",
+      "metadata_url": "https://data.riksarkivet.se/archive/i8dYFecRrH6d0G02H087k3.jsonld",
+      "metadata_rights": null,
+      "access_note": "API-metadata kunde läsas vid kontrollen; den mänskliga källsidan gav CAPTCHA. Endast bibliografiska fakta återges. Objektspecifik metadata- och bildlicens har inte verifierats."
+    }
+  ]
+}
