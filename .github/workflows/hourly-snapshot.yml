@@ -16,8 +16,8 @@ concurrency:
 jobs:
   update:
     # This workflow is authored with the private source, but must run from
-    # isakfisak/politix-site so GITHUB_TOKEN can write only to the public site.
-    if: github.repository == 'isakfisak/politix-site' && github.ref == 'refs/heads/main'
+    # isakfisak.github.io so GITHUB_TOKEN can write only to the public site.
+    if: github.repository == 'isakfisak/isakfisak.github.io' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -246,7 +246,7 @@ jobs:
           from urllib.request import Request, urlopen
 
           repository = os.environ.get("GITHUB_REPOSITORY")
-          if repository != "isakfisak/politix-site":
+          if repository != "isakfisak/isakfisak.github.io":
               raise SystemExit("Refusing to request a Pages build outside the public site repository.")
           token = os.environ.get("GH_TOKEN")
           if not token:
