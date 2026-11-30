@@ -980,27 +980,28 @@ function renderOverview() {
   $('government').replaceChildren();
   if (gov) {
     const latest = recordedPMVotes().at(-1);
-    const newer = latest && latest.date >= gov.source?.date;
-    const statuses = { proposed: 'Förslag — inte tillträdd regering', caretaker: 'Övergångsregering', appointed: 'Utnämnd regering', serving: 'Tillträdd regering' };
+    const newer = latest && latest.date > gov.source?.date;
+    const statuses = { proposed: 'Förslag — inte tillträdd regering', caretaker: 'Övergångsregering', appointed: 'Utnämnd regering', serving: 'Tillträdd regering', completed: 'Statsministerförslag godkänt — ny regering inväntas' };
     const background = el('details',undefined,'government-background');
     background.dataset.focusKey = 'overview:government-background';
-    const summary = el('summary',`Regeringsbakgrund · kontrollerad ${context.as_of || gov.source.date}`);
+    const governmentCheckedAt = gov.verified_at || context.as_of || gov.source.date;
+    const summary = el('summary',`Regeringsbakgrund · kontrollerad ${governmentCheckedAt}`);
     summary.dataset.focusKey = 'overview:government-background:summary';
     background.append(summary);
     const body = newer ? $('government') : background;
     $('government').append(el('span', newer ? 'Daterat bakgrundsförslag — senare prövning registrerad' : statuses[gov.status] || `Källans status: ${gov.status}`, 'status-label'), el('h3', newer ? `Bakgrund per ${gov.source.date}` : gov.title));
-    body.append(el('p', `Manuellt kontrollerat ${context.as_of || 'datum saknas'}; källinsamlingen uppdaterar inte regeringsbeslut.`, 'meta'));
+    body.append(el('p', `Manuellt kontrollerat ${governmentCheckedAt || 'datum saknas'}; källinsamlingen uppdaterar inte regeringsbeslut.`, 'meta'));
     body.append(el('p', gov.text));
     if (!newer && gov.scheduled_vote && Date.parse(gov.scheduled_vote) < Date.now()) $('government').prepend(el('p', 'Det planerade prövningsdatumet har passerat. Senare utfall är inte verifierat här; beskedet nedan får inte tolkas som dagens regeringsstatus.', 'error'));
-    if (gov.candidate) body.append(el('p', `Statsministerkandidat: ${gov.candidate}`));
-    if (gov.proposed_parties?.length) {
+    if (gov.candidate) body.append(el('p', `${gov.status === 'completed' ? 'Statsminister i övergångsregering' : 'Statsministerkandidat'}: ${gov.candidate}`));
+    if (gov.status === 'proposed' && gov.proposed_parties?.length) {
       const row = el('div', undefined, 'legend');
       parties().filter(c => gov.proposed_parties.includes(c) && isPartyVisible(c)).forEach(c => { const b = partyButton(c); b.append(el('span', brand(c).name)); row.append(b); });
       body.append(row);
     }
     if (gov.scheduled_vote) body.append(el('p', `Planerad prövning: ${stamp(gov.scheduled_vote)}. Planerad betyder inte genomförd.`, 'meta'));
     body.append(sourceChip(gov.source));
-    if(typeof curatedAge === 'function')body.append(curatedAge(context.as_of));
+    if(typeof curatedAge === 'function')body.append(curatedAge(governmentCheckedAt));
     if (gov.caretaker) body.append(el('p',gov.caretaker.text,'meta'),sourceChip(gov.caretaker.source,'Övergångsregeringens bakgrund'));
     const discovery = state?.sources?.votes?.data?.pm_discovery;
     if(newer) {
