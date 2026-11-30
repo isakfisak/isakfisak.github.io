@@ -1,0 +1,305 @@
+name: Update public Politix snapshot
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: politix-public-snapshot
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # This workflow is authored with the private source, but must run from
+    # isakfisak/politix-site so GITHUB_TOKEN can write only to the public site.
+    if: github.repository == 'isakfisak/politix-site' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Mask and require the source checkout key
+        env:
+          SOURCE_READONLY_KEY: ${{ secrets.POLITIX_SOURCE_READONLY_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+
+          key = os.environ.get("SOURCE_READONLY_KEY", "")
+          if not key:
+              sys.exit("Required repository secret POLITIX_SOURCE_READONLY_KEY is missing.")
+          encoded = key.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::add-mask::{encoded}")
+          PY
+
+      - name: Check out the public generated site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+          token: ${{ github.token }}
+
+      - name: Check out the private source (read-only deploy key)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: isakfisak/politix
+          ref: main
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          ssh-key: ${{ secrets.POLITIX_SOURCE_READONLY_KEY }}
+          ssh-known-hosts: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+          ssh-strict: true
+
+      - name: Collect, validate, and publish generated files
+        env:
+          GITHUB_WORKSPACE: ${{ github.workspace }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          workspace="$GITHUB_WORKSPACE"
+          source_dir="$workspace/source"
+          mkdir -p "$source_dir/.scratch"
+
+          cd "$source_dir"
+          PYTHONDONTWRITEBYTECODE=1 python3 collector.py --port 8766 &
+          collector_pid=$!
+          cleanup_collector() {
+            kill "$collector_pid" 2>/dev/null || true
+            wait "$collector_pid" 2>/dev/null || true
+          }
+          trap cleanup_collector EXIT
+
+          # Wait for the loopback server, one completed core round, idle
+          # auxiliary workers, and a complete featured-statistics collection.
+          # Background historical backfills remain honestly marked partial.
+          COLLECTOR_PID="$collector_pid" python3 - <<'PY'
+          import json
+          import os
+          import time
+          from urllib.request import urlopen
+
+          origin = "http://127.0.0.1:8766"
+          pid = int(os.environ["COLLECTOR_PID"])
+
+          def get_json(path):
+              with urlopen(origin + path, timeout=3) as response:
+                  if response.status != 200:
+                      raise RuntimeError(f"{path}: HTTP {response.status}")
+                  return json.load(response)
+
+          def wait_until(deadline, ready, label):
+              last_report = 0.0
+              while time.monotonic() < deadline:
+                  try:
+                      state, statistics = get_json("/api/state"), get_json("/api/statistics")
+                      if ready(state, statistics):
+                          print(f"Collector ready: {label}.", flush=True)
+                          return
+                      now = time.monotonic()
+                      if now - last_report >= 60:
+                          print(f"Waiting for initial collection: {label}.", flush=True)
+                          last_report = now
+                  except (OSError, ValueError, RuntimeError) as error:
+                      if time.monotonic() - last_report >= 60:
+                          print(f"Waiting for collector readiness: {type(error).__name__}.", flush=True)
+                          last_report = time.monotonic()
+                  try:
+                      os.kill(pid, 0)
+                  except OSError as error:
+                      raise RuntimeError("Collector process exited before collection completed.") from error
+                  time.sleep(5)
+              raise TimeoutError(f"Collector did not reach {label} before the bounded deadline.")
+
+          wait_until(
+              time.monotonic() + 90,
+              lambda state, statistics: isinstance(state, dict) and isinstance(statistics, dict),
+              "loopback API readiness",
+          )
+          wait_until(
+              time.monotonic() + 24 * 60,
+              lambda state, statistics: (
+                  bool(state.get("updated_at"))
+                  and not state.get("refreshing", True)
+                  and not state.get("motion_refreshing", False)
+                  and not state.get("policy_refreshing", False)
+                  and not state.get("dissent_history", {}).get("refreshing", False)
+                  and statistics.get("catalogue_complete") is True
+                  and statistics.get("refreshing") is False
+              ),
+              "initial collection and featured statistics",
+          )
+          PY
+
+          cd "$source_dir"
+          PYTHONDONTWRITEBYTECODE=1 python3 export_site.py \
+            --url http://127.0.0.1:8766 \
+            --output .scratch/politix-public-snapshot
+          cd "$workspace"
+
+          generated_paths_file="$RUNNER_TEMP/politix-generated-paths"
+          PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY' > "$generated_paths_file"
+          import json
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          workspace = Path(os.environ["GITHUB_WORKSPACE"])
+          source = workspace / "source"
+          snapshot = source / ".scratch" / "politix-public-snapshot"
+          sys.path.insert(0, str(source))
+          import collector
+          import statistics_data
+
+          expected = {value[0] for value in collector.STATIC.values()}
+          expected.update({
+              ".nojekyll",
+              "api/state.json",
+              "api/statistics.json",
+              "api/documents.json",
+              "api/indicators.json",
+          })
+          expected.update(f"api/series/{identifier}.json" for identifier in statistics_data.FEATURED_IDS)
+          actual = {
+              path.relative_to(snapshot).as_posix()
+              for path in snapshot.rglob("*")
+              if path.is_file()
+          }
+          if actual != expected:
+              sys.exit("Snapshot file set differs from the exporter's explicit public allowlist.")
+          for name in ("index.html", "api/state.json", "api/statistics.json", "api/documents.json"):
+              if not (snapshot / name).is_file() or (snapshot / name).stat().st_size == 0:
+                  sys.exit(f"Refusing an empty or incomplete snapshot file: {name}")
+          state = json.loads((snapshot / "api/state.json").read_text(encoding="utf-8"))
+          boot = json.loads((snapshot / "api/statistics.json").read_text(encoding="utf-8"))
+          if state.get("publication", {}).get("mode") != "snapshot" or not state["publication"].get("published_at"):
+              sys.exit("Snapshot publication metadata is missing.")
+          if not isinstance(boot.get("featured"), list) or not boot["featured"]:
+              sys.exit("Refusing to publish an empty featured-statistics snapshot.")
+
+          def checked_target(relative):
+              path = Path(relative)
+              if path.is_absolute() or ".." in path.parts or not path.parts:
+                  sys.exit("Unsafe generated path from exporter.")
+              current = workspace
+              for part in path.parts[:-1]:
+                  current = current / part
+                  if current.is_symlink():
+                      sys.exit(f"Refusing a symlink in generated target path: {relative}")
+                  current.mkdir(exist_ok=True)
+                  if not current.is_dir():
+                      sys.exit(f"Generated target parent is not a directory: {relative}")
+              target = workspace / path
+              if target.is_symlink():
+                  sys.exit(f"Refusing a symlink as generated target: {relative}")
+              return target
+
+          for name in sorted(expected):
+              target = checked_target(name)
+              target.write_bytes((snapshot / name).read_bytes())
+
+          # Remove only obsolete series files matching the exporter's ID scheme.
+          stale = []
+          series_dir = workspace / "api" / "series"
+          if series_dir.exists():
+              if series_dir.is_symlink() or not series_dir.is_dir():
+                  sys.exit("Refusing an unsafe api/series target.")
+              current_series = {name for name in expected if name.startswith("api/series/")}
+              for target in series_dir.iterdir():
+                  relative = target.relative_to(workspace).as_posix()
+                  if re.fullmatch(r"[NU][0-9]{5}\.json", target.name) and f"api/series/{target.name}" not in current_series:
+                      if target.is_symlink() or not target.is_file():
+                          sys.exit(f"Refusing an unsafe stale series target: {relative}")
+                      target.unlink()
+                      stale.append(relative)
+
+          # The shell stages exactly these exporter-allowlisted paths/deletions.
+          print("\n".join(sorted(expected | set(stale))))
+          PY
+          mapfile -t generated_paths < "$generated_paths_file"
+          if [[ "${#generated_paths[@]}" -eq 0 ]]; then
+            echo "No generated files were prepared; refusing to publish." >&2
+            exit 1
+          fi
+
+          git add -A -- "${generated_paths[@]}"
+          if git diff --cached --quiet; then
+            echo "The validated public snapshot is unchanged; nothing to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update public Politix snapshot"
+
+          request_pages_build() {
+            python3 - <<'PY'
+          import json
+          import os
+          from urllib.request import Request, urlopen
+
+          repository = os.environ.get("GITHUB_REPOSITORY")
+          if repository != "isakfisak/politix-site":
+              raise SystemExit("Refusing to request a Pages build outside the public site repository.")
+          token = os.environ.get("GH_TOKEN")
+          if not token:
+              raise SystemExit("GITHUB_TOKEN is unavailable; cannot request a Pages build.")
+          request = Request(
+              f"https://api.github.com/repos/{repository}/pages/builds",
+              data=b"",
+              method="POST",
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {token}",
+                  "X-GitHub-Api-Version": "2026-03-10",
+              },
+          )
+          with urlopen(request, timeout=30) as response:
+              if response.status != 201:
+                  raise SystemExit(f"GitHub Pages build request returned HTTP {response.status}.")
+              build = json.load(response)
+          print(f"GitHub Pages build requested: {build.get('status', 'queued')}.")
+          PY
+          }
+
+          # Rebase/retry non-fast-forward races; never force-push or discard a
+          # conflicting external change.
+          if git push origin HEAD:main; then
+            request_pages_build
+            exit 0
+          fi
+          for attempt in 1 2 3; do
+            git fetch --deepen=50 origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              if [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
+                git fetch --unshallow origin main
+                if git rebase origin/main; then
+                  :
+                else
+                  git rebase --abort || true
+                  echo "Snapshot rebase conflicted; refusing to overwrite the remote branch." >&2
+                  exit 1
+                fi
+              else
+                echo "Snapshot rebase conflicted; refusing to overwrite the remote branch." >&2
+                exit 1
+              fi
+            fi
+            if git push origin HEAD:main; then
+              request_pages_build
+              exit 0
+            fi
+            echo "Push attempt $attempt did not fast-forward; fetching and retrying." >&2
+          done
+          echo "Could not publish after three non-fast-forward retries." >&2
+          exit 1
+        shell: bash
+        timeout-minutes: 45

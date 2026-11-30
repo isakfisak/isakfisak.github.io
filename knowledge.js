@@ -10,6 +10,7 @@ const knowledge = {
   documents: null, documentQuery: null, partyKey: null, guide: null,
   overview: new Map()
 };
+let snapshotUpdatePending = false;
 const knowledgeNumber = new Intl.NumberFormat('sv-SE', {maximumSignificantDigits: 21});
 
 function knowledgeUsable(row) {
@@ -215,7 +216,13 @@ async function loadKnowledge(refreshSeries = false) {
       knowledgeOptions($('stat-featured'), [['', 'Inga nyckeltal hämtade']]);
       knowledgeStatisticsUnavailable('Statistiken är inte tillgänglig');
     }
-  } finally { knowledge.bootBusy = false; }
+  } finally {
+    knowledge.bootBusy = false;
+    if (snapshotUpdatePending && snapshotSite) {
+      snapshotUpdatePending = false;
+      queueMicrotask(() => loadKnowledge(true));
+    }
+  }
 }
 
 async function loadStatistics(id, jump = false, refresh = false) {
@@ -798,6 +805,14 @@ if (snapshotSite) {
 documentTerms();
 syncKnowledgeParty();
 loadKnowledge();
+document.addEventListener('politix:snapshot-updated', () => {
+  if (!snapshotSite) return;
+  if (knowledge.bootBusy) {
+    snapshotUpdatePending = true;
+    return;
+  }
+  loadKnowledge(true);
+});
 fetchJSON('/source-guide.json').then(data => {
   if (!Array.isArray(data.sources) || !data.sources.every(row =>
     ['name', 'url', 'topic', 'access', 'description', 'limit'].every(key => typeof row[key] === 'string')))

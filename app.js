@@ -20,6 +20,7 @@ let revision = '', loading = false, pollView = null, autoRefreshPaused = snapsho
 let initialLoadComplete = false;
 let initialNavigation = true;
 let selectionNotice = '';
+let snapshotCheckBusy = false;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function el(tag, text, cls) {
@@ -2562,6 +2563,24 @@ async function load() {
 function refreshAutomatically() {
   if (!snapshotSite && !autoRefreshPaused) load();
 }
+async function checkSnapshotPublication() {
+  if (!snapshotSite || document.hidden || loading || snapshotCheckBusy) return;
+  snapshotCheckBusy = true;
+  try {
+    const response = await fetch(`index.html?publication-check=${Date.now()}`, {method:'HEAD',cache:'no-store'});
+    if (!response.ok || new URL(response.url).origin !== location.origin) return;
+    const incoming = response.headers.get('last-modified');
+    const current = state?.publication?.published_at || document.documentElement.dataset.publishedAt;
+    if (!incoming || !current || !Number.isFinite(Date.parse(incoming)) ||
+        !Number.isFinite(Date.parse(current)) || Date.parse(incoming) <= Date.parse(current)) return;
+    await load();
+    const loaded = state?.publication?.published_at || document.documentElement.dataset.publishedAt;
+    if (loaded && Date.parse(loaded) > Date.parse(current))
+      document.dispatchEvent(new Event('politix:snapshot-updated'));
+  } catch (_) {
+    // Keep the current validated snapshot if a background version check fails.
+  } finally { snapshotCheckBusy = false; }
+}
 $('auto-refresh-toggle').addEventListener('click', () => {
   autoRefreshPaused = !autoRefreshPaused;
   $('auto-refresh-toggle').textContent = autoRefreshPaused ? 'Återuppta automatisk uppdatering' : 'Pausa automatisk uppdatering';
@@ -2600,3 +2619,10 @@ if (snapshotSite) {
 $('main').setAttribute('aria-busy','true');
 load();
 if (!snapshotSite) setInterval(refreshAutomatically, 15000);
+if (snapshotSite) {
+  setTimeout(checkSnapshotPublication, 1000);
+  setInterval(checkSnapshotPublication, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) checkSnapshotPublication();
+  });
+}
