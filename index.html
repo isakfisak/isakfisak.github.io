@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-01T07:27:35.928640+00:00">
+<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-01T07:38:19.717713+00:00">
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://www.socialdemokraterna.se https://www.mp.se https://www.sd.se; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; connect-src &#x27;self&#x27;">
   <meta name="referrer" content="no-referrer">
@@ -68,7 +68,13 @@
       <header class="section-heading"><div class="eyebrow">Det parlamentariska läget</div><h2 id="overview-title">Läget just nu</h2><p class="section-lead">Mandaten, regeringsläget och vad som har förändrats i underlaget.</p></header>
       <div class="overview-dashboard"><div class="overview-context">
       <div id="government" class="government"><p class="empty">Verifierad regeringskontext läses…</p></div>
-      <details id="overview-rules"><summary>Så fungerar regeringsbildningen</summary><div id="rule"></div></details>
+      <details id="overview-rules"><summary>Avstår är inte ja · så räknas rösterna</summary>
+        <p><strong>Avstår är varken ja eller nej.</strong> Ledamoten bidrar inte till att stoppa statsministerförslaget, men rösten redovisas aldrig som ja. Frånvarande är också en egen kategori, inte en ja-röst.</p>
+        <p><strong>Varför?</strong> Sverige har negativ parlamentarism: frågan är om en absolut majoritet är emot kandidaten, inte om en majoritet röstar för. Minst <strong>175 av riksdagens samtliga 349 ledamöter</strong> måste rösta nej för att förkasta talmannens förslag. Gränsen sänks inte när någon avstår eller är frånvarande. Det gör minoritetsregeringar möjliga.</p>
+        <p><strong>Räkneexempel:</strong> 127 ja, 158 nej, 63 avstår och 1 frånvarande ger ett godkänt förslag: 158 är färre än 175. Ja-rösterna är fortfarande 127, inte 190. Fler nej än ja behöver alltså inte innebära avslag.</p>
+        <p><strong>Att släppa fram är inte att stödja all politik.</strong> Ett avstående säger i sig inte varför ledamoten avstår eller vad hen stödjer i sakfrågor. Riksdagen prövar statsministerförslaget; statsministern utser övriga ministrar. Den nya regeringen tillträder först vid skifteskonseljen, inte vid omröstningen. Lag- och budgetbeslut följer andra omröstningsregler.</p>
+        <div id="rule"></div>
+      </details>
       </div><div class="overview-parties">
       <div id="overview-hero" class="chart"></div>
       <div id="party-strip" class="party-strip"></div>
@@ -137,6 +143,7 @@
         <div id="parliament"><figure aria-labelledby="seats-title"><h3 id="seats-title">Riksdagens 349 platser</h3><div id="seat-chart" class="chart"></div><figcaption class="meta">Schematisk halvcirkel, inte fysisk sittordning. Partier i samma ordning som senaste observerade CHES vänster–höger.</figcaption></figure>
           <div id="seats-source"></div>
           <h3 id="vote-title" tabindex="-1">Pröva en statsministeromröstning</h3><p>Välj varje partis röst. Förslaget förkastas med minst <strong>175 nej</strong> — det krävs inte 175 ja. Det här är ett räkneverktyg, inte ett påstående om partiernas avsikter.</p>
+          <p>Avstår läggs inte till ja-rösterna, men räknas inte heller som nej. <a href="#overview-rules" class="history-link">Varför avstår inte är ja — förklaring och räkneexempel</a>.</p>
           <div id="vote-controls" class="vote-controls"></div><p class="meta">Reglagen följer partifiltret, men beräkningen omfattar alltid alla 349 mandat. Välj Alla för övriga röster. Partier antas rösta enhetligt. Dubbelklick, Backsteg/Delete eller långtryck återställer ett reglage till ”Ej valt”.</p><div class="controls"><button id="load-declared-votes" type="button" disabled>Läs in källbelagda besked</button><button id="reset-votes" type="button">Återställ alla röster</button></div><output id="vote-result" aria-live="polite"></output>
           <div id="wildcard-scenarios"></div>
           <details><summary>Visa som tabell · mandat</summary><div id="seat-table"></div></details>

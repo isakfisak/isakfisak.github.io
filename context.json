@@ -51,7 +51,7 @@
     "extra_election_months":3,
     "ordinary_election_exception":true,
     "source":{"url":"https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/","date":null},
-    "sections":["3 kap. 2 §","6 kap. 4 §","6 kap. 5 §"]
+    "sections":["3 kap. 2 §","6 kap. 1 §","6 kap. 4 §","6 kap. 5 §","6 kap. 6 §"]
   },
   "timeline": [
     {"date":"2026-09-13","kind":"election","title":"Riksdagsval","text":"Åtta partier får riksdagens 349 mandat.","candidate":null,"totals":null,"party_votes":null,"source":{"url":"https://www.val.se/valresultat-och-statistik/riksdags--region--och-kommunval/valresultat-2026","date":"2026-11-25"},"scheduled":false},

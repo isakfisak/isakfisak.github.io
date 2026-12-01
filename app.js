@@ -1021,7 +1021,7 @@ function renderOverview() {
     if(!newer && discovery?.warning)$('government').append(el('p',`Identifiering av nya statsministerprövningar: ${discovery.warning}`,'error'));
   } else unavailable($('government'), 'Verifierad regeringskontext saknas. Ingen äldre regering antas vara aktuell.');
   $('rule').replaceChildren();
-  if (context?.rules) $('rule').append(el('p', context.rules.text), sourceChip(context.rules.source, 'Negativ parlamentarism'));
+  if (context?.rules) $('rule').append(el('p', context.rules.text), sourceChip(context.rules.source, 'Regeringsformen · mandat och regeringsbildning'), el('p', context.rules.sections.join(' · '), 'meta'));
   else $('rule').append(el('p', 'Daterad primärkälla för regeringsbildningens regler saknas.', 'meta'));
   const seats = liveSeats(), actual = election(2026);
   $('party-strip').replaceChildren();
