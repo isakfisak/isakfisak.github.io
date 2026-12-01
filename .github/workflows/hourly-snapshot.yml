@@ -70,25 +70,18 @@ jobs:
           cd "$source_dir"
           PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
           import json
+          import os
           import sys
-          from urllib.parse import urlsplit
-          from urllib.request import urlopen
+          from pathlib import Path
 
           import collector
           import export_site
 
-          url = "https://politx.pages.dev/api/state.json"
-          with urlopen(url, timeout=30) as response:
-              if response.status != 200:
-                  sys.exit(f"Previous public snapshot returned HTTP {response.status}.")
-              final = urlsplit(response.geturl())
-              if (final.scheme != "https" or final.hostname != "politx.pages.dev"
-                      or final.path != "/api/state.json" or final.query):
-                  sys.exit("Previous snapshot redirected outside its fixed HTTPS endpoint.")
-              length = response.headers.get("Content-Length")
-              if length and (not length.isdigit() or int(length) > export_site.MAX_FILE_BYTES):
-                  sys.exit("Previous public state exceeds the exporter's file-size limit.")
-              body = response.read(export_site.MAX_FILE_BYTES + 1)
+          state_path = Path(os.environ["GITHUB_WORKSPACE"]) / "api" / "state.json"
+          if state_path.is_symlink() or not state_path.is_file():
+              sys.exit("Previous public snapshot is missing api/state.json.")
+          with state_path.open("rb") as snapshot:
+              body = snapshot.read(export_site.MAX_FILE_BYTES + 1)
           if len(body) > export_site.MAX_FILE_BYTES:
               sys.exit("Previous public state exceeds the exporter's file-size limit.")
           previous = json.loads(body)
