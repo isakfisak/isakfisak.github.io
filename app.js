@@ -2568,18 +2568,21 @@ async function checkSnapshotPublication() {
   if (!snapshotSite || document.hidden || loading || snapshotCheckBusy) return;
   snapshotCheckBusy = true;
   try {
-    const response = await fetch(`index.html?publication-check=${Date.now()}`, {method:'HEAD',cache:'no-store'});
-    if (!response.ok || new URL(response.url).origin !== location.origin) return;
-    const incoming = response.headers.get('last-modified');
+    const response = await fetch(`index.html?publication-check=${Date.now()}`, {cache:'no-store'});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (new URL(response.url).origin !== location.origin) throw new Error('Oväntad publiceringsadress.');
+    const publishedPage = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const incoming = publishedPage.documentElement.dataset.publishedAt;
     const current = state?.publication?.published_at || document.documentElement.dataset.publishedAt;
     if (!incoming || !current || !Number.isFinite(Date.parse(incoming)) ||
-        !Number.isFinite(Date.parse(current)) || Date.parse(incoming) <= Date.parse(current)) return;
+        !Number.isFinite(Date.parse(current))) throw new Error('Publiceringstid saknas eller är ogiltig.');
+    if (Date.parse(incoming) <= Date.parse(current)) return;
     await load();
     const loaded = state?.publication?.published_at || document.documentElement.dataset.publishedAt;
     if (loaded && Date.parse(loaded) > Date.parse(current))
       document.dispatchEvent(new Event('politix:snapshot-updated'));
-  } catch (_) {
-    // Keep the current validated snapshot if a background version check fails.
+  } catch (error) {
+    console.warn('Publiceringen kunde inte kontrolleras; tidigare underlag behålls.', error);
   } finally { snapshotCheckBusy = false; }
 }
 $('auto-refresh-toggle').addEventListener('click', () => {
