@@ -6586,8 +6586,8 @@
     }
   },
   "research": {
-    "reviewed_at": "2026-11-30",
-    "method": "Tio avgränsade forskningsnotiser, inte en fullständig litteraturöversikt. Resultaten nedan är verifierade i öppnade abstract, fulltextavsnitt eller officiella forskningssammanfattningar; överförbarheten till förslagen är en separat bedömning. Bedömningen gäller endast angivet utfall, inte partiet eller förslagets samlade värde. Partiernas titel, text och källadress återges oförändrade från appens befintliga partipaket. Partikällorna har inte återverifierats; V:s befintliga åtkomstförbehåll kvarstår och ingen spärr har kringgåtts. Ingen slutsats dras om politiska motiv, och inget partiscore beräknas. Ej granskat här betyder inte att forskning saknas. En viktig aktualitetskontroll är att 13-årsförslaget återkallades och ersattes av ett beslutat förslag om 14 år för vissa allvarliga brott. Grundurvalet är delegerat källgranskat. Brås remissyttrande från 2025 och svenska kamerautvärdering från 2015 har därefter lästs lokalt i original-PDF. Riksdagens beslutsöversikter för 2025/26:JuU41 och 2025/26:JuU30 har kontrollerats direkt. Urvalet täcker nio av 35 konkreta förslag och två separata policyfrågor utan partiattribution: straffbarhetsålder och övergången från sluten ungdomsvård till fängelse. Resultaten om samhällspåföljder och frihetsberövande är indirekta för den senare reformen. Flera övriga studier har bara granskats på abstractnivå, vilket anges i respektive notis.",
+    "reviewed_at": "2026-12-01",
+    "method": "Ett urval forskningsnotiser, inte en fullständig litteraturöversikt. Resultaten har kontrollerats i originalabstract, fulltextavsnitt eller officiella forskningssammanfattningar. Varje notis anger vad som har lästs och hur väl det gäller det enskilda förslaget. Bedömningen avser ett angivet utfall, inte ett partis motiv eller politikens samlade värde. Förslagens titel, text och källadress hämtas från partipaketet; V:s åtkomstförbehåll kvarstår. Ej granskat här betyder inte att forskning saknas. Två frågor saknar partiattribution: straffbarhetsålder och övergången från sluten ungdomsvård till fängelse. Det tidigare 13-årsförslaget ersattes av ett beslutat förslag om 14 år för vissa allvarliga brott. Brås remissyttrande och kamerautvärdering har lästs i original-PDF och Riksdagens beslutsöversikter för 2025/26:JuU41 och 2025/26:JuU30 har kontrollerats. Resultaten om samhällspåföljder och frihetsberövande är indirekta för reformen om ungdomsfängelse.",
     "records": [
       {
         "id": "straffbarhetsalder-ungdomsbrott",
@@ -6657,7 +6657,7 @@
           "title": "Vad vet vi om att ersätta sluten ungdomsvård med fängelse för unga?",
           "assessment": "limited",
           "outcome": "Historiskt lagförda återfall efter sluten ungdomsvård; återfall efter stödinsatser efter frihetsberövande; ännu inga jämförande utfall för den svenska reformen.",
-          "finding": "Prop. 2025/26:132 återger att SOU 2023:44 inte kunde slå fast att fängelse är bättre än sluten ungdomsvård, eller tvärtom. Regeringen bedömer möjliga brottsförebyggande vinster, men redovisar inte någon uppmätt eller kvantifierad effekt. ESO:s historiska SiS-kohort visar att 40 procent av pojkarna och 21 procent av flickorna hade lagförts igen ett år efter frigivning; efter två år var andelarna 60 respektive 36 procent. Andelarna minskade över tid under 1999–2017, utom för narkotikabrott. Detta beskriver den tidigare ordningen, inte en effekt av SiS eller en prognos för Kriminalvården. En systematisk översikt av eftervård fann inga signifikanta samlade effekter på arresteringar eller frihetsberövande; resultatet för fällande domar var känsligt för enskilda studier. Den granskade forskningen ger ingen direkt kausal jämförelse av placering under SiS respektive Kriminalvården.",
+          "finding": "Prop. 2025/26:132 återger att SOU 2023:44 inte kunde slå fast att fängelse är bättre än sluten ungdomsvård, eller tvärtom. Regeringen bedömer möjliga brottsförebyggande vinster, men redovisar inte någon uppmätt eller kvantifierad effekt. I följdmotion 2025/26:3920 föreslog Vänsterpartiet avslag, sluten ungdomsvård i högst sex år och villkorlig frigivning; motionen hävdar att forskningen talar mot barnfängelser. Den politiska ståndpunkten är inte i sig ett forskningsresultat, och det granskade underlaget avgör inte om Vänsterpartiets alternativ ger bättre utfall. ESO:s historiska SiS-kohort visar att 40 procent av pojkarna och 21 procent av flickorna hade lagförts igen ett år efter frigivning; efter två år var andelarna 60 respektive 36 procent. Andelarna minskade över tid under 1999–2017, utom för narkotikabrott. Detta beskriver den tidigare ordningen, inte en effekt av SiS eller en prognos för Kriminalvården. En systematisk översikt av eftervård fann inga signifikanta samlade effekter på arresteringar eller frihetsberövande; resultatet för fällande domar var känsligt för enskilda studier. Den granskade forskningen ger ingen direkt kausal jämförelse av placering under SiS respektive Kriminalvården.",
           "quality": "Propositionens uppgifter om SOU 2023:44 och dess konsekvensbedömning har granskats; prognoserna är inte effektutvärderingar. ESO:s officiella rapportsammanfattning redovisar den historiska kohorten, men detta kort återger inte en ny analys av rådata. Campbell-översikten från 2024 lästes i fulltext: 15 effektstudier, 4 718 unga och 21 programplatser.",
           "applicability": "ESO gäller unga som frigavs från sluten ungdomsvård under 1999–2017 och ger ett historiskt utgångsläge utan jämförelsegrupp. Campbell-översikten gäller internationella insatser före, under och efter frigivning, inte val mellan SiS och fängelse. Kriminalvården uppger att ungdomsavdelningar med skola, vård och behandling öppnade 1 juli 2026; detta är genomförandeinformation, inte belägg för rehabiliteringsutfall.",
           "limits": "Historiska återfallstal är deskriptiva och visar inte vad som skulle ha hänt med samma unga under en annan påföljd. Eftervårdsöversikten fann inga signifikanta samlade effekter på arresteringar eller frihetsberövande och ett känsligt resultat för fällande domar; den kan inte svara på placeringsfrågan. Reformen ändrar samtidigt institution, ansvarig myndighet, straffram och frigivning/övervakning, så en enkel före–efter-jämförelse kan inte isolera en institutionseffekt. Inga slutsatser dras om reformens faktiska effekter eller politiska motiv.",
@@ -6674,6 +6674,12 @@
               "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/frihetsberovande-pafoljder-for-barn-och-unga_hd03132/html/",
               "date": "2026-02-19",
               "supports": "Avsnitt 5.1 återger att utredningen inte kunde fastställa att sluten ungdomsvård eller fängelse är bättre. Konsekvensbedömningen i avsnitt 7.2 anger en förväntan om möjliga brottsförebyggande effekter, inte en uppmätt effektstorlek."
+            },
+            {
+              "name": "Riksdagen, följdmotion 2025/26:3920 av Gudrun Nordborg m.fl. (V)",
+              "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/motion/med-anledning-av-prop-202526132_hd023920/",
+              "date": "2026-03-04",
+              "supports": "Motionen föreslår avslag på prop. 132, högst sex års sluten ungdomsvård och villkorlig frigivning, och hävdar att forskningen talar mot barnfängelser. Det återger motionens argument, inte ett självständigt forskningsresultat. Riksdagens beslutssida redovisar att motionsyrkandena avslogs."
             },
             {
               "name": "Kriminalvården, Barn- och ungdomsavdelningar",
@@ -6940,6 +6946,32 @@
             "supports": "Originalabstract läst: administrativa data för fransk offentlig utbildningspersonal 2006–2019. Karensdag förknippades med 23 procent färre sjukfrånvarotillfällen och 6 procent färre samlade årliga frånvarodagar. Separata difference-in-differences-analyser fann inga statistiskt säkerställda effekter på angivna hälso- och vårdmått. Produktivitet kunde inte bedömas."
           }
         ]
+      },
+      {
+        "id": "marginalskatt-arbetsinkomster",
+        "title": "Hur reagerade arbetsinkomsterna på högre marginalskatt?",
+        "assessment": "limited",
+        "outcome": "Arbetsinkomster bland höginkomsttagare efter att jobbskatteavdraget började trappas av 2016.",
+        "finding": "Marginalskatten steg med 3 procentenheter för dem som tjänade över cirka 50 000 kr i månaden. Deras genomsnittliga arbetsinkomster minskade relativt en grupp med något lägre inkomster. Skillnaden växte 2017 och stabiliserades 2018.",
+        "quality": "IFAU Rapport 2022:9 jämför svenska registeruppgifter för grupper över och under gränsen före och efter reformen, 2012–2018. Rapportens resultat och IFAU:s egen sammanfattning är granskade.",
+        "applicability": "Studien prövar en höjning för höginkomsttagare genom ett ändrat avdrag. Den mäter inte en halvering av den statliga inkomstskatten och visar inte att en sänkning skulle ge en lika stor effekt åt andra hållet.",
+        "limits": "Forskarna kan inte avgöra om skillnaden beror på ändrad arbetstid eller lön. Resultatet visar inte att L:s förslag är självfinansierande.",
+        "proposal_refs": [{"party": "L", "title": "Halverad statlig inkomstskatt", "text": "L föreslår halverad statlig inkomstskatt i valmanifestet 2026.", "source_url": "https://www.liberalerna.se/var-politik-valet-2026"}],
+        "policy_sources": [],
+        "studies": [{"name": "Miao, Selin och Söderström · IFAU Rapport 2022:9", "url": "https://www.ifau.se/Forskning/Publikationer/Rapporter/2022/en-utvardering-av-avtrappningen-av-jobbskatteavdraget/", "date": null, "supports": "Originalrapport och sammanfattning: gruppjämförelse, skattehöjningens storlek och den relativa inkomstutvecklingen till och med 2018."}]
+      },
+      {
+        "id": "akassa-ersattningsprofil",
+        "title": "Vad händer när a-kassan ändras under arbetslöshetstiden?",
+        "assessment": "limited",
+        "outcome": "Konsumtion och tid i arbetslöshet vid olika tidpunkter under en svensk ersättningsperiod.",
+        "finding": "Konsumtionen föll redan när arbetslösheten började och nedgången växte med tiden. Författarna fann inte stöd för att just den studerade ersättningsprofilen borde trappas ned. De skiljer det från nivån på ersättningen, som de i sin modell bedömde som för hög totalt sett.",
+        "quality": "Kolsrud m.fl., American Economic Review (2018). Svenska registeruppgifter 1999–2007. Författarna utnyttjar hur ersättningstaken ändrade sambandet mellan tidigare lön och ersättning olika tidigt och sent i perioden. Originalabstract samt fulltextens data och metod har granskats; välfärdsberäkningen är inte självständigt återanalyserad.",
+        "applicability": "Gäller en äldre svensk försäkring och förändrade tak. Studien utvärderar varken de nedtrappningssteg som infördes 2025 eller vad som skulle hända om de togs bort.",
+        "limits": "Resultatet för ersättningens tidsprofil är inte ett generellt belägg för högre ersättning. Den föreslagna avdragsrätten för fackföreningsavgiften undersöks inte.",
+        "proposal_refs": [{"party": "S", "title": "Ändra a-kassans avtrappning", "text": "S vill riva upp den nya brantare avtrappningen och åter göra fackföreningsavgiften avdragsgill. Ståndpunkten ska inte läsas som att S röstade nej till hela den nya a-kasselagen 2024.", "source_url": "https://www.socialdemokraterna.se/var-politik/a-till-o/jobb-och-arbetsmarknad"}],
+        "policy_sources": [],
+        "studies": [{"name": "Kolsrud, Landais, Nilsson och Spinnewijn · The Optimal Timing of Unemployment Benefits (2018)", "url": "https://researchonline.lse.ac.uk/id/eprint/86379/", "date": null, "supports": "Originalartikel, DOI 10.1257/aer.20160816: konsumtionsfall, incitament och skillnaden mellan ersättningsnivå och tidsprofil i det studerade systemet."}]
       },
       {
         "id": "barnbidrag-familjeekonomi",
@@ -7534,8 +7566,8 @@
     ]
   },
   "integrity": {
-    "reviewed_at": "2026-11-30",
-    "method": "Manuellt kuraterat, icke uttömmande urval med samma avgränsningar för alla partier. Inget jämförbart mått på förekomst eller gemensam nämnare finns. Antal fall är inte ett mått på korruption. Partikoppling avser berörda företrädare vid händelsen, inte kollektiv skuld. Rättsliga utfall, tillsyn och etiska frågor hålls isär. Granskningsdatumet innebär inte att historiska källor beskriver nuläget. Källornas publicerings-, uppdaterings- eller beslutsdatum anges; betydelsefulla läs- och aktualitetsbegränsningar redovisas per fall.",
+    "reviewed_at": "2026-12-01",
+    "method": "Manuellt kuraterat, icke uttömmande urval med samma avgränsningar för alla partier. För nya regionala och kommunala fall krävs en tydligt attribuerbar företrädare eller roll samt daterat primärunderlag eller en identifierbar formell granskning; dokumenterat utfall, tillgängligt bemötande och begränsningar redovisas. Anklagelser, granskningar, utredningar och domar hålls isär; osäker identitet eller status lämnas som en forskningslucka. Inga fallkvoter eller slutsatser om förekomst används. Inget jämförbart mått på förekomst eller gemensam nämnare finns. Antal fall är inte ett mått på korruption. Partikoppling avser berörda företrädare vid händelsen, inte kollektiv skuld. Rättsliga utfall, tillsyn och etiska frågor hålls isär. Granskningsdatumet innebär inte att historiska källor beskriver nuläget. Källornas publicerings-, uppdaterings- eller beslutsdatum anges; betydelsefulla läs- och aktualitetsbegränsningar redovisas per fall.",
     "coverage": [
       {
         "party": "C",
@@ -7543,7 +7575,7 @@
       },
       {
         "party": "KD",
-        "note": "Nationell granskning av beredningen av sekretess för elstöd. Inget regionalt eller kommunalt KD-fall färdigverifierat inom avgränsningen; det betyder inte frånvaro av relevanta fall."
+        "note": "Nationell granskning av beredningen av sekretess för elstöd. I Blekinge bedömde KD:s interna utredare att Deborah Lind var jävig när hon deltog i beslutet om sitt gruppledararvode. Enligt utredaren var hennes deltagande inte utslagsgivande, och han fann inte stöd för de bredare korruptionsanklagelserna. Inget kommunalt KD-fall ingår i urvalet."
       },
       {
         "party": "L",
@@ -7555,7 +7587,7 @@
       },
       {
         "party": "MP",
-        "note": "Nationell KU-granskning av Per Bolunds uttalanden om AP-fonderna. Att otillbörlig påverkan på Northvolt-investeringen inte framkom redovisas uttryckligen. Inget regionalt eller kommunalt fall färdigverifierat."
+        "note": "Nationell KU-granskning av Per Bolunds uttalanden om AP-fonderna. Att otillbörlig påverkan på Northvolt-investeringen inte framkom redovisas uttryckligen. Regionalt fall om en tidigare partiföreträdares personliga brott: en tidigare MP-topp i Jämtland dömdes enligt SVT för drograttfylleri och ringa narkotikabrott. Han medgav narkotikabrottet men bestred drograttfylleri. Händelsen gäller inte hans offentliga uppdrag eller partiets medel och är inte ett korruptionsfynd. Domen har inte hämtats i original och laga kraft är inte verifierad."
       },
       {
         "party": "S",
@@ -7563,11 +7595,11 @@
       },
       {
         "party": "SD",
-        "note": "Nationell dom om reseersättningar, Nybergs pågående åtal enligt källa 19 november 2026, anonyma konton, järnrörshändelsen, hanteringen av en mc-varning samt Jomshofs nedlagda utredning. Kommunalt flerpartifall med lagakraftvunnet friande ingår. Inget regionalt fall färdigverifierat. Urvalet är inte alla SD-ärenden och olika personer och utfall hålls isär."
+        "note": "Nationell dom om reseersättningar, Nybergs pågående åtal enligt källa 19 november 2026, anonyma konton, järnrörshändelsen, hanteringen av en mc-varning samt Jomshofs nedlagda utredning. Kommunalt flerpartifall med lagakraftvunnet friande och lokalt externt granskningsärende i Skinnskatteberg ingår. I det senare kritiserade en extern granskning jäv; kommunstyrelsen röstade 6–5 mot polisanmälan och gav förvaltningen i uppdrag att ta fram åtgärdspunkter. Detta är inte en brottmålsdom. Inget regionalt fall färdigverifierat. Urvalet är inte alla SD-ärenden och olika personer och utfall hålls isär."
       },
       {
         "party": "V",
-        "note": "Riktade sökningar om ersättningar och formella ansvarsbrister gav inget färdigverifierat fall som kunde inkluderas med tillräckligt säker avgränsning och statuskodning. Detta är en forskningslucka, inte belägg för frånvaro."
+        "note": "Lokalt Alingsåsfall: Sveriges Radio och Göteborgs-Posten rapporterade den 28 april 2026 att tingsrätten dömt en tidigare V-topp, tidigare rapporterad som gruppledare och kassör, för 11 fall av förskingring och 35 fall av trolöshet mot huvudman. GP beskriver användning av ett bankkort knutet till partiet; åtalsrapporteringen skiljer förskingringsbrotten kopplade till en tidigare arbetsgivare. Personen namnges inte i källorna. Originaldom, exakt gärningsfördelning och överklagande/laga kraft är inte verifierade. Ärendet gäller lokala partimedel, inte kommunala skattemedel eller kollektiv skuld. Inget regionalt V-fall är färdigverifierat."
       }
     ],
     "cases": [
@@ -8437,6 +8469,207 @@
             "supports": "Dambergs uttryckligen politiska lämplighetskritik och Jomshofs förklaring till delningarna."
           }
         ]
+      },
+      {
+        "id": "skinnskatteberg-emtin-hockeyrink-2026",
+        "title": "Extern jävgranskning av rinkaffären i Skinnskatteberg",
+        "parties": [
+          "SD"
+        ],
+        "party_context": "Jonny Emtin (SD) var kommunalråd och kommunstyrelsens ordförande. SVT rapporterade att han beställde installationsarbetet samtidigt som han hade en funktion i företaget som fick uppdraget. Partikopplingen gäller den granskade företrädaren, inte SD kollektivt.",
+        "level": "local",
+        "place": "Skinnskatteberg",
+        "period": "Inköp och installation i slutet av 2024; extern granskning och kommunstyrelsens beslut den 14 april 2026",
+        "category": "interests",
+        "legal_status": "oversight",
+        "status_date": "2026-04-14",
+        "summary": "Skinnskattebergs kommun köpte och installerade en begagnad ishockeyrink för 280 000 kronor. SVT återgav den externt beställda granskningens bedömning att Emtins roller innebar både intressejäv och delikatessjäv enligt kommunallagen. Kommunstyrelsens protokoll visar samtidigt att Emtin anmälde jäv och inte deltog i ärendets behandling eller beslut.",
+        "legal_summary": "Detta är kritik från en extern granskning, inte ett åklagarbeslut eller en dom. Kommunstyrelsen beslutade den 14 april 2026, med röstsiffrorna 6–5, att inte lämna in en polisanmälan. De citerade källorna fastställer inte straffrättsligt ansvar.",
+        "accountability": "Ärendet gäller jäv och kommunens inköps- och kontrollrutiner. Protokollet visar att kommunstyrelsen ändå gav förvaltningen i uppdrag att ta fram åtgärdspunkter utifrån rapportens kritik. Beslutet att inte polisanmäla är inte ett frikännande eller ett besked om att kritiken saknade grund.",
+        "response": "Emtin sade till SVT att jävsfrågan var en tolkningsfråga och att han tog till sig av kritiken. Han deltog inte i kommunstyrelsens behandling av ärendet efter att ha anmält jäv.",
+        "outcome": "Kommunstyrelsen avstod från att lämna in en polisanmälan och gav separat förvaltningen i uppdrag att ta fram åtgärdspunkter. Källorna här innehåller ingen brottmålsdom eller något åklagaravgörande om Emtin.",
+        "limits": [
+          "Granskningens jävbedömning återges genom SVT:s rapportering; hela Conectura-rapporten har inte självständigt lästs i denna genomgång.",
+          "Kommunstyrelsens protokoll visar att Emtin anmälde jäv och inte deltog. Den proceduråtgärden avgör inte om kritiken i sak var riktig.",
+          "Kommunstyrelsens beslut att inte göra en polisanmälan är varken en dom, ett åklagarbeslut eller ett frikännande.",
+          "SVT rapporterade också om en bredare utredning av flera personer utan att identifiera Emtin som en av dem. Detta ärende påstår inte att han utreddes.",
+          "De citerade källorna fastställer inte personlig ersättning eller straffrättsligt ansvar för Emtin.",
+          "Kritiken gäller en kommunal företrädare och innebär inte kollektiv skuld för SD."
+        ],
+        "sources": [
+          {
+            "name": "Skinnskattebergs kommun – kommunstyrelsens protokoll § 62, 14 april 2026, s. 64–66",
+            "url": "https://www.skinnskatteberg.se/app/uploads/2026/01/ks-protokoll-260414_extra.pdf",
+            "date": "2026-04-14",
+            "kind": "primary",
+            "supports": "Ärendets behandling, Emtins jävsanmälan och frånvaro, beslutet att inte lämna in polisanmälan med röstsiffrorna 6–5 samt uppdraget att ta fram åtgärdspunkter."
+          },
+          {
+            "name": "SVT Nyheter Västmanland – SD-politiker anklagas för jäv efter rinkaffär",
+            "url": "https://www.svt.se/nyheter/lokalt/vastmanland/sd-politiker-i-skinnskatteberg-anklagas-for-jav-efter-rinkaffar-tar-till-mig",
+            "date": "2026-04-01",
+            "kind": "reporting",
+            "supports": "Emtins roll och partitillhörighet, rinkens kostnad, den externa granskningens citerade bedömning och hans svar."
+          },
+          {
+            "name": "SVT Nyheter Västmanland – Kommunstyrelsen polisanmäler inte Jonny Emtin",
+            "url": "https://www.svt.se/nyheter/lokalt/vastmanland/kommunstyrelsen-polisanmaler-inte-skinnskattebergs-kommunalrad-jonny-emtin",
+            "date": "2026-04-14",
+            "kind": "reporting",
+            "supports": "Kommunstyrelsens beslut och den politiska hanteringen efter granskningen; protokollet är primärkällan för röstsiffror och åtgärdspunkter."
+          }
+        ]
+      },
+      {
+        "id": "alingsas-v-partikort-2026",
+        "title": "Dom om en tidigare V-ledares hantering av partikort",
+        "parties": [
+          "V"
+        ],
+        "party_context": "Sveriges Radio och Göteborgs-Posten identifierar personen som en tidigare V-topp i Alingsås; GP:s åtalsrapportering anger rollerna gruppledare och kassör. De källor som används här namnger inte personen. Partikopplingen gäller den enskilda företrädaren och lokal partiekonomi, inte V:s medlemmar eller partiet kollektivt.",
+        "level": "local",
+        "place": "Alingsås",
+        "period": "Partiets korttransaktioner 2023–2024; domen rapporterades den 28 april 2026",
+        "category": "resources",
+        "legal_status": "convicted",
+        "status_date": "2026-04-28",
+        "summary": "Sveriges Radio och Göteborgs-Posten rapporterade att Alingsås tingsrätt dömt en tidigare V-topp för 11 fall av förskingring och 35 fall av trolöshet mot huvudman. GP beskrev hur ett bankkort knutet till partiet använts bland annat till presentkort avsedda för barn i utsatthet. Den tidigare åtalsrapporteringen skiljer förskingringsdelen kopplad till en tidigare arbetsgivare. Antal och fördelning har inte kontrollerats mot själva domen.",
+        "legal_summary": "Domen den 28 april 2026 rapporterades omfatta 11 fall av förskingring och 35 fall av trolöshet mot huvudman, med villkorlig dom, dagsböter och skadestånd till Vänsterpartiet Alingsås och en tidigare arbetsgivare. Originaldomen har inte hämtats och överklagande eller laga kraft är inte verifierat. Rättsutfallet återges därför som mediernas rapportering.",
+        "accountability": "Ärendet gäller förtroendet i hanteringen av lokala partimedel under ett partiuppdrag. Det gäller inte kommunens skattemedel. Händelsen säger inget om andra V-företrädare eller partiet kollektivt.",
+        "response": "Göteborgs-Postens åtalsrapportering den 21 november 2025 återgav att personen förnekade brott mot partiet men erkände förskingring från en tidigare arbetsgivare. Något senare bemötande efter domen har inte verifierats i de källor som används här.",
+        "outcome": "SR och GP rapporterade en fällande dom i tingsrätten den 28 april 2026: 11 fall av förskingring och 35 fall av trolöshet mot huvudman, villkorlig dom, dagsböter och skadestånd till partiet och en tidigare arbetsgivare. De granskade källorna fastställer inte om domen överklagades.",
+        "limits": [
+          "De granskade artiklarna namnger inte personen; ingen identitet har eftersökts eller härletts.",
+          "Tingsrättsdomen har inte lästs i original. Brottsrubriceringar, antal och påföljd tillskrivs Sveriges Radios och GP:s rapportering.",
+          "Överklagande och laga kraft har inte verifierats; posten påstår inte att domen vunnit laga kraft.",
+          "Rapporteringen skiljer förskingringsfall kopplade till en tidigare arbetsgivare från frågor om partiets bankkort. Exakt gärnings- och målsägandefördelning bland samtliga 35 fall är inte kontrollerad mot domen.",
+          "En separat mordbrandsmisstanke som rapporterades före domen ingår inte i denna domsbeskrivning och anges inte som fastställd.",
+          "Detta är ett lokalt ärende om partimedel, inte fastställt missbruk av offentliga medel eller kollektiv skuld för V."
+        ],
+        "sources": [
+          {
+            "name": "Sveriges Radio – Tidigare V-topp dömd för förskingring i Alingsås",
+            "url": "https://sverigesradio.se/artikel/tidigare-v-topp-domd-for-forskingring-i-alingsas",
+            "date": "2026-04-28",
+            "kind": "reporting",
+            "supports": "Tingsrättens rapporterade dom, brottsrubriceringar, antal, påföljd och skadestånd."
+          },
+          {
+            "name": "Göteborgs-Posten – V-politiker döms: stal pengar avsedda för utsatta barn",
+            "url": "https://www.gp.se/nyheter/gp-granskar/v-politiker-doms-stal-pengar-avsedda-for-utsatta-barn.4e701141-1a4f-4a92-beb0-38b945c30448",
+            "date": "2026-04-28",
+            "kind": "reporting",
+            "supports": "Den rapporterade domen och användningen av partiets bankkort för bland annat presentkort avsedda för barn i utsatthet."
+          },
+          {
+            "name": "Göteborgs-Posten – Pengar försvann: tidigare toppolitiker i Vänsterpartiet åtalas",
+            "url": "https://www.gp.se/nyheter/gp-granskar/pengar-forsvann-tidigare-toppolitiker-i-vansterpartiet-atalas.d74f59f5-662f-4f1f-b307-c71d7ace0664",
+            "date": "2025-11-21",
+            "kind": "reporting",
+            "supports": "Den tidigare gruppledar- och kassörsrollen, personens bemötande före domen samt åtskillnaden mellan partiets pengar och en tidigare arbetsgivares medel."
+          }
+        ]
+      },
+      {
+        "id": "deborah-lind-kd-arvode-jav-2025",
+        "title": "KD:s interna granskning av gruppledararvodet i Blekinge",
+        "parties": [
+          "KD"
+        ],
+        "party_context": "Sveriges Television beskrev Deborah Lind som KD:s gruppledare för Region Blekinge och distriktets ordförande. Posten gäller endast den interna granskarens bedömning av hennes deltagande i ett beslut om eget gruppledararvode, inte kollektiv skuld för KD.",
+        "level": "regional",
+        "place": "Region Blekinge",
+        "period": "KD:s interna granskning tillsattes i november 2024 och rapporterades den 21 januari 2025; det underliggande arvodesbeslutets datum anges inte i de källor som används här",
+        "category": "interests",
+        "legal_status": "oversight",
+        "status_date": "2025-01-21",
+        "summary": "KD:s särskilda utredare Torsten Elofsson uppgav att ett fall av jäv förekom när Deborah Lind deltog i beslut om gruppledararvode till sig själv i rollen som KD:s gruppledare för Region Blekinge. Utredaren sade att händelsen inte var utslagsgivande: förslaget kom inte från Lind och ingen reservation gjordes. Granskningen fann inte stöd för de bredare korruptionsanklagelserna mot partitopparna. SVT rapporterade att arvodet uppgick till 270 000 kronor per år.",
+        "legal_summary": "Detta var en intern partigranskning, inte en dom eller ett offentligt tillsynsbeslut. Granskaren beskrev ett fall av jäv men bedömde att det inte var utslagsgivande och uppgav att bevis saknades för de bredare korruptionsanklagelserna. Ingen rättslig skuld fastställdes.",
+        "accountability": "Frågan gäller vem som deltog i beslutet om arvodet. SVT rapporterade om intern kritik mot att KD:s partistöd användes för gruppledararvodet. Jävbedömningen gäller deltagandet, inte om arvodet i sig var otillåtet.",
+        "response": "Lind sade till SVT att hon borde ha lämnat rummet och att hon inte tänkte försöka försvara sitt deltagande.",
+        "outcome": "KD:s interna granskare redovisade ett jävstillfälle men bedömde att det inte var utslagsgivande. Han uppgav att de bredare anklagelserna om korruption saknade grund. De källor som används här visar inget senare externt rättsligt utfall.",
+        "limits": [
+          "Den underliggande interna rapporten och arvodesbeslutets handlingar har inte hämtats; slutsatserna tillskrivs SVT:s rapportering av utredaren.",
+          "Jäv är den interna granskarens bedömning, inte en dom eller ett offentligt tillsynsorgans rättsliga slutsats.",
+          "Enligt utredaren kom förslaget inte från Lind och ingen reservation gjordes. Källorna visar inte att hon ensam bestämde arvodet eller initierade förslaget.",
+          "270 000 kronor är det rapporterade årsarvodet, inte ett verifierat utbetalt belopp. Uppgiften om partistöd kommer från SVT, inte från ett kontrollerat bokföringsunderlag. Källorna belägger inte missbruk av offentliga medel.",
+          "Granskaren fann inte stöd för de bredare korruptionsanklagelserna; de återges inte som belagda överträdelser.",
+          "Någon senare omprövning, intern överklagandeväg eller extern rättslig prövning har inte verifierats."
+        ],
+        "sources": [
+          {
+            "name": "SVT Nyheter Blekinge – KD-revisor fick inte granska ordförandes arvode",
+            "url": "https://www.svt.se/nyheter/lokalt/blekinge/kd-revisor-fick-inte-granska-ordforandes-arvode-mycket-ilska",
+            "date": "2024-11-07",
+            "kind": "reporting",
+            "supports": "Avsnittet ”Partistödet går till lön” gäller gruppledararvodet. Det ska inte förväxlas med det separata ordförandearvode som också beskrivs i artikeln."
+          },
+          {
+            "name": "SVT Nyheter Blekinge – Efter SVT:s granskning: KD:s riksorganisation på plats i Karlskrona – startar utredning",
+            "url": "https://www.svt.se/nyheter/lokalt/blekinge/efter-svts-granskning-kds-riksorganisation-pa-plats-i-karlskrona-startar-utredning",
+            "date": "2024-11-18",
+            "kind": "reporting",
+            "supports": "Att KD:s riksorganisation tillsatte en intern granskare, granskarens uppdrag och Linds regionala partiroller."
+          },
+          {
+            "name": "SVT Nyheter Blekinge – KD-utredning friar topparna – men bekräftar jäv",
+            "url": "https://www.svt.se/nyheter/lokalt/blekinge/kd-utredning-friar-jonsson-men-bekraftar-jav",
+            "date": "2025-01-21",
+            "kind": "reporting",
+            "supports": "Utredarens redovisade jävbedömning, varför den inte bedömdes utslagsgivande och att utredaren sade att de bredare korruptionsanklagelserna saknade grund."
+          },
+          {
+            "name": "SVT Nyheter Blekinge – KD-toppen efter utredningen: ”Känner mig helt oskyldig”",
+            "url": "https://www.svt.se/nyheter/lokalt/blekinge/kd-toppen-efter-utredningen-kanner-mig-helt-oskyldig",
+            "date": "2025-01-22",
+            "kind": "reporting",
+            "supports": "Under ”Medger jäv” finns Linds svar och uppgiften om årsarvodet. Citatet i artikelns rubrik är Bengt Jönssons, inte Linds."
+          }
+        ]
+      },
+      {
+        "id": "anton-nordqvist-mp-jamtland-conviction-2026",
+        "title": "Tidigare MP-topp dömd för drograttfylleri",
+        "parties": [
+          "MP"
+        ],
+        "party_context": "Anton Nordqvist hade varit ledamot i Miljöpartiets partistyrelse och distriktsordförande i Jämtland. Han ingick också i det regionala styret 2018–2022. Denna post gäller en personlig brottmålsdom och inte agerande i dessa uppdrag.",
+        "level": "regional",
+        "place": "Jämtlands län",
+        "period": "Bilfärd i juli 2026",
+        "category": "conduct",
+        "legal_status": "convicted",
+        "status_date": "2026-11-20",
+        "summary": "SVT rapporterade att Östersunds tingsrätt dömt den tidigare MP-företrädaren för drograttfylleri och ringa narkotikabrott efter en bilfärd i Jämtlands län. Han hade rökt cannabis eller hasch kvällen före. I rätten medgav han narkotikabrottet men nekade till drograttfylleri; tingsrätten bedömde att han borde ha insett risken att köra med narkotika kvar i blodet. Påföljden blev 50 dagsböter om 240 kronor, totalt 12 000 kronor. En tidigare misstanke om odling av narkotika ingår inte i den dom som rapporteras här.",
+        "legal_summary": "SVT uppgav att Östersunds tingsrätt dömde honom för drograttfylleri och ringa narkotikabrott fredagen den 20 november 2026. Påföljden rapporterades till 50 dagsböter om 240 kronor. Domen har inte hämtats i original och överklagande eller laga kraft är inte verifierat.",
+        "accountability": "Detta är en regional företrädares personliga brottslighet, relevant som uppgift om uppförande och förtroende men inte som korruption. Källorna kopplar inte brottet till offentlig tjänsteutövning, partiets beslut eller användning av offentliga eller partigemensamma medel.",
+        "response": "Vid rättegången medgav Nordqvist ringa narkotikabrott men nekade till drograttfylleri och bestred att han haft uppsåt att köra påverkad. Efter domen meddelade han SVT via sms att han inte ville kommentera den. Enligt Miljöpartiets svar till SVT lämnade han sina uppdrag på egen begäran efter att partiet fått kännedom om misstankarna.",
+        "outcome": "Östersunds tingsrätt dömde enligt SVT Nordqvist för drograttfylleri och ringa narkotikabrott till sammanlagt 12 000 kronor i dagsböter. Han hade lämnat sina partiuppdrag under sommaren, före domen. Överklagande och laga kraft är inte fastställda i de använda källorna.",
+        "limits": [
+          "Domen har inte lästs i original. Brottsrubriceringar, domskäl och påföljd återges från SVT:s rapportering.",
+          "Överklagande och laga kraft är inte verifierade; posten beskriver en tingsrättsdom.",
+          "Han medgav ringa narkotikabrott men nekade till drograttfylleri; tingsrättens fällande bedömning och hans invändning redovisas var för sig.",
+          "SVT:s tidigare rapportering nämnde en misstanke om narkotikaodling. Den misstanken ingår inte bland domarna som rapporteras i november och anges inte som fastställd.",
+          "Källorna fastställer inte den exakta tidsordningen mellan bilfärden i juli och att han lämnade sina uppdrag under sommaren.",
+          "Händelsen kopplas inte till tjänsteutövning, regionala beslut, offentliga medel eller partiets ekonomi och är inte ett korruptionsfynd.",
+          "Posten gäller en enskild tidigare företrädare och innebär inte kollektiv skuld för Miljöpartiet."
+        ],
+        "sources": [
+          {
+            "name": "SVT Nyheter Jämtland – Tidigare MP-topp från länet dömd för drograttfylleri och narkotikabrott",
+            "url": "https://www.svt.se/nyheter/lokalt/jamtland/tidigare-mp-topp-fran-lanet-domd-for-drograttfylleri-och-narkotikabrott",
+            "date": "2026-11-23",
+            "kind": "reporting",
+            "supports": "Den rapporterade tingsrättsdomen, domskälen, straffet, Nordqvists invändning och att han avstod från kommentar efter domen."
+          },
+          {
+            "name": "SVT Nyheter Jämtland – Tidigare MP-toppen Anton Nordqvist misstänks för narkotikabrott",
+            "url": "https://www.svt.se/nyheter/lokalt/jamtland/tidigare-mp-toppen-anton-nordqvist-misstanks-for-narkotikabrott",
+            "date": "2026-09-02",
+            "kind": "reporting",
+            "supports": "Hans tidigare partiuppdrag, partiets besked att han lämnade på egen begäran efter att partiet fick kännedom om misstankarna, och den tidsmässiga osäkerheten. Artikeln innehåller även en separat odlingsmisstanke som inte behandlas som fastställd här."
+          }
+        ]
       }
     ]
   },
@@ -8596,19 +8829,19 @@
       {
         "party": "V",
         "year": 2024,
-        "entity": "Vänsterpartiet; riksorganisationens separata räkenskaper behöver verifieras",
-        "comparison_scope": "unknown",
-        "equity_sek": null,
+        "entity": "Vänsterpartiet · partistyrelsens centrala räkenskaper",
+        "comparison_scope": "central_party",
+        "equity_sek": -1463000,
         "assets_sek": null,
         "revenue_sek": null,
         "marketing_sek": null,
-        "note": "2024 års centrala eget kapital är inte verifierat. Partiets kongress-PDF gav HTTP 403; varken intäkter, partistöd eller sökutdrag används som ersättning. Partibidragsnämnden kan tillfrågas om årsredovisningen som bilaga till stödansökan 2025. Ingen begäran har skickats.",
+        "note": "Partistyrelsens ekonomiska berättelse, kongresshandlingar 2026: 2024 års eget kapital vid räkenskapsårets slut var −1 463 tkr (−1 463 000 kr). Rapporten anger ett resultat på cirka +8,3 mkr och att eget kapital fortfarande var negativt. Avser partiets centrala räkenskaper; koncernkapital, tillgångar och intäkter har inte verifierats. PDF-hostens HTTP 403 gör att värdet har kontrollerats mot indexerad text från det officiella originalet, inte en lokalt läst PDF.",
         "sources": [
           {
-            "name": "Partibidragsnämnden · verksamhetsredogörelse 2025",
-            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/redogorelse/verksamhetsredogorelse-for-partibidragsnamnden_hd04pn1/",
+            "name": "Vänsterpartiet · Partistyrelsens ekonomiska berättelse, kongress 2026",
+            "url": "https://www.vansterpartiet.se/wp-content/uploads/2026/04/K26-EkonomiskOchrevisionsberattelse.pdf",
             "date": null,
-            "supports": "Belägger stödansökan och beslut, inte V:s eget kapital. Den bilagda årsredovisningen har inte granskats."
+            "supports": "Officiell indexerad text: berättelsen omfattar årsredovisningarna för 2024 och 2025; 2024 års rad anger eget kapital vid räkenskapsårets slut −1 463 tkr. Samma års resultat anges som 8 283 tkr och cirka +8,3 mkr i löptext. Direkt hämtning av PDF gav HTTP 403."
           }
         ],
         "financial_result_sek": null,
@@ -8616,7 +8849,7 @@
       }
     ],
     "pay": {
-      "method": "Brutto per månad före skatt och partigåva/partiskatt. Senast källbelagda total inkluderar offentligt arvode och partiets ersättning, inte pensioner, kapitalinkomster, förmåner eller kostnadsersättningar. reported_total är en separat historisk observation; dess partitillägg ingår redan i totalen. TT:s sammanställning gäller rapportdatum 2025-11-09, C:s särskilda partibesked 2026-06-02. Exakta ikraftträdandedagar är inte verifierade. Inget av detta är en bekräftad novemberlön 2026. Noll partitillägg gäller bara uttryckligen bekräftad period; okänt är null. Dagens publicerade offentliga grundarvoden visas separat och ersätter eller räknar inte automatiskt upp äldre totaler. office_rate betyder enbart ett verifierat offentligt uppdrags grundarvode. Ett statsråd får inte samtidigt riksdagsarvode. En historisk uppgift om dubbla riksdagsarvodet är inte ett verifierat aktuellt avtal. Deklarerad årsinkomst har inte dividerats till lön. Vanligt partimedlemskap ger inte i sig lön; kommunala och regionala arvoden kräver egna beslut. TT-texten har kontrollerats direkt; samma TT-text hos flera tidningar är inte flera oberoende källor.",
+      "method": "Brutto per månad före skatt och gåvor/partiskatt. Senast källbelagda löneuppgifter bygger på Aftonbladets kartläggning den 12 september 2026; äldre rapporterade totalsummor från TT 2025-11-09 och Centerpartiet 2026-06-02 finns kvar som daterad historik. Aftonbladets uppgifter är inte bekräftade löner efter rapportdatumet. Partiersättning visas bara när källan anger beloppet; saknat tillägg är null, inte noll. Bruttoarvoden är inte nettolön och gåvor/partiskatt dras inte av. Publicerade offentliga grundarvoden visas separat och räknar inte automatiskt upp äldre uppgifter. Ett statsråd får inte samtidigt riksdagsarvode. Historiska totalsummor för dubbla riksdagsarvoden är inte aktuella avtal. Deklarerad årsinkomst har inte dividerats till lön. Vanligt partimedlemskap ger inte i sig lön; kommunala och regionala arvoden kräver egna beslut. TT-texten har kontrollerats direkt; samma TT-text hos flera tidningar är inte flera oberoende källor.",
       "roles": [
         {
           "id": "mp",
@@ -8665,7 +8898,7 @@
         }
       ],
       "leaders": [
-        {
+                        {
           "party": "C",
           "name": "Elisabeth Thand Ringqvist",
           "role": "Partiledare",
@@ -8673,7 +8906,7 @@
           "basis": "exact_total",
           "party_extra_sek": null,
           "as_of": "2026-06-02",
-          "note": "Historiskt publicerad total, inte verifierad novemberersättning. Morgon-Tidningen uppger direkt bekräftelse från Centerpartiet om ersättning upp till statsrådsnivå. Artikeln återger samtidigt äldre riksdagsbelopp; dess uppdelning mellan riksdag och parti har därför inte använts. Ingen automatisk uppräkning till juliarvodet har gjorts. Vald 2025-11-13; aktuell partiledarsida kontrollerad 2026-11-28.",
+          "note": "Tidigare juniuppgift från Morgon-Tidningen; den nyare septemberuppgiften visas separat. Partiledarvalet verifieras av Centerpartiets officiella källa.",
           "sources": [
             {
               "name": "Morgon-Tidningen: Så mycket tjänar partiledarna",
@@ -8693,9 +8926,24 @@
               "date": null,
               "supports": "Öppnad aktuell partiledarsida; innehåller ingen verifierad aktuell löneuppgift."
             }
-          ]
+          ],
+          "current_reported_total": {
+            "monthly_sek": 166500,
+            "office_monthly_sek": 81400,
+            "party_extra_sek": 85100,
+            "as_of": "2026-09-12",
+            "note": "Aftonbladet anger 166 500 kr/mån: 81 400 kr i riksdagsarvode och resterande 85 100 kr från Centerpartiet.",
+            "sources": [
+              {
+                "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                "date": "2026-09-12",
+                "supports": "Aftonbladet anger 166 500 kr/mån: 81 400 kr i riksdagsarvode och resterande 85 100 kr från Centerpartiet."
+              }
+            ]
+          }
         },
-        {
+                        {
           "party": "KD",
           "name": "Ebba Busch",
           "role": "Partiledare; energi- och näringsminister samt vice statsminister i övergångsregeringen",
@@ -8703,7 +8951,7 @@
           "basis": "office_rate",
           "party_extra_sek": null,
           "as_of": "2026-11-03",
-          "note": "Endast statsrådens grundarvode enligt roles.minister. Utnämningen till energi- och näringsminister är daterad 2022-10-18. Total aktuell ersättning och partitillägg ej verifierade.",
+          "note": "Grundarvode enligt roles.minister. Utnämningen till energi- och näringsminister dateras 2022-10-18; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
           "reported_total": {
             "monthly_sek": 193200,
             "office_monthly_sek": 161000,
@@ -8738,9 +8986,24 @@
               "date": null,
               "supports": "Öppnad aktuell profilsida anger ministerrollerna, övergångsregeringen och ett daterat ministerframträdande 2026-11-03."
             }
-          ]
+          ],
+          "current_reported_total": {
+            "monthly_sek": 198700,
+            "office_monthly_sek": 166500,
+            "party_extra_sek": 32200,
+            "as_of": "2026-09-12",
+            "note": "Aftonbladet anger 198 700 kr/mån: 166 500 kr i statsrådsersättning och 32 200 kr i partiledararvode från KD.",
+            "sources": [
+              {
+                "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                "date": "2026-09-12",
+                "supports": "Aftonbladet anger 198 700 kr/mån: 166 500 kr i statsrådsersättning och 32 200 kr i partiledararvode från KD."
+              }
+            ]
+          }
         },
-        {
+                        {
           "party": "L",
           "name": "Simona Mohamsson",
           "role": "Partiledare; utbildnings- och integrationsminister i övergångsregeringen",
@@ -8748,7 +9011,7 @@
           "basis": "office_rate",
           "party_extra_sek": null,
           "as_of": "2026-10-29",
-          "note": "Endast statsrådens grundarvode enligt roles.minister. Ministerutnämning 2025-06-28. Ett aktuellt partitillägg eller en total novemberersättning har inte verifierats.",
+          "note": "Grundarvode enligt roles.minister. Ministerutnämningen dateras 2025-06-28; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
           "reported_total": {
             "monthly_sek": 176700,
             "office_monthly_sek": 161000,
@@ -8777,9 +9040,24 @@
               "date": null,
               "supports": "Öppnad aktuell profilsida bekräftar ministerrollen och övergångsregeringen; daterad verksamhet 2026-10-29."
             }
-          ]
+          ],
+          "current_reported_total": {
+            "monthly_sek": 182780,
+            "office_monthly_sek": 166500,
+            "party_extra_sek": 16280,
+            "as_of": "2026-09-12",
+            "note": "Aftonbladet anger 182 780 kr/mån: 166 500 kr i statsrådsarvode plus ett påslag om 20 procent av riksdagsarvodet, 16 280 kr.",
+            "sources": [
+              {
+                "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                "date": "2026-09-12",
+                "supports": "Aftonbladet anger 182 780 kr/mån: 166 500 kr i statsrådsarvode plus ett påslag om 20 procent av riksdagsarvodet, 16 280 kr."
+              }
+            ]
+          }
         },
-        {
+                        {
           "party": "M",
           "name": "Ulf Kristersson",
           "role": "Partiledare; statsminister i övergångsregeringen",
@@ -8787,7 +9065,7 @@
           "basis": "office_rate",
           "party_extra_sek": null,
           "as_of": "2026-11-26",
-          "note": "Endast statsministerarvodet enligt roles.prime_minister. Tillträdde 2022-10-18. Ingen aktuell totalersättning eller aktuell frånvaro av partitillägg antas.",
+          "note": "Grundarvode enligt roles.prime_minister. Tillträdde 2022-10-18; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
           "reported_total": {
             "monthly_sek": 204000,
             "office_monthly_sek": 204000,
@@ -8822,9 +9100,24 @@
               "date": null,
               "supports": "Öppnad aktuell profilsida identifierar honom som statsminister vid mötet 2026-11-26 och som ledare för övergångsregeringen."
             }
-          ]
+          ],
+          "current_reported_total": {
+            "monthly_sek": 211000,
+            "office_monthly_sek": 211000,
+            "party_extra_sek": null,
+            "as_of": "2026-09-12",
+            "note": "Aftonbladet anger statsministerarvodet 211 000 kr/mån. Inget separat partiarvode redovisas; tillägg sätts inte till noll.",
+            "sources": [
+              {
+                "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                "date": "2026-09-12",
+                "supports": "Aftonbladet anger statsministerarvodet 211 000 kr/mån. Inget separat partiarvode redovisas; tillägg sätts inte till noll."
+              }
+            ]
+          }
         },
-        {
+                        {
           "party": "MP",
           "name": "Amanda Lind",
           "role": "Språkrör och riksdagsledamot",
@@ -8832,7 +9125,7 @@
           "basis": "office_rate",
           "party_extra_sek": null,
           "as_of": "2026-10-06",
-          "note": "Endast grundarvode enligt roles.mp, inte verifierad total lön eller nettobelopp efter eventuell partigåva.",
+          "note": "Grundarvode enligt roles.mp; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
           "reported_total": {
             "monthly_sek": 78500,
             "office_monthly_sek": 78500,
@@ -8855,9 +9148,24 @@
               "date": "2026-10-06",
               "supports": "Daterad officiell fördelning av uppdrag identifierar Amanda Lind som språkrör i riksdagsgruppen för mandatperioden 2026–2030."
             }
-          ]
+          ],
+          "current_reported_total": {
+            "monthly_sek": 81400,
+            "office_monthly_sek": 81400,
+            "party_extra_sek": null,
+            "as_of": "2026-09-12",
+            "note": "Aftonbladet anger 81 400 kr/mån i riksdagsarvode. Uppgiften om en gåva på fem procent är inte ett avdrag från bruttolönen; separat partitillägg redovisas inte.",
+            "sources": [
+              {
+                "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                "date": "2026-09-12",
+                "supports": "Aftonbladet anger 81 400 kr/mån i riksdagsarvode. Uppgiften om en gåva på fem procent är inte ett avdrag från bruttolönen; separat partitillägg redovisas inte."
+              }
+            ]
+          }
         },
-        {
+                        {
           "party": "MP",
           "name": "Daniel Helldén",
           "role": "Språkrör och riksdagsledamot",
@@ -8865,7 +9173,7 @@
           "basis": "office_rate",
           "party_extra_sek": null,
           "as_of": "2026-10-06",
-          "note": "Endast grundarvode enligt roles.mp, inte verifierad total lön eller nettobelopp efter eventuell partigåva.",
+          "note": "Grundarvode enligt roles.mp; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
           "reported_total": {
             "monthly_sek": 78500,
             "office_monthly_sek": 78500,
@@ -8888,9 +9196,24 @@
               "date": "2026-10-06",
               "supports": "Daterad officiell fördelning av uppdrag identifierar Daniel Helldén som språkrör i riksdagsgruppen för mandatperioden 2026–2030."
             }
-          ]
+          ],
+          "current_reported_total": {
+            "monthly_sek": 81400,
+            "office_monthly_sek": 81400,
+            "party_extra_sek": null,
+            "as_of": "2026-09-12",
+            "note": "Aftonbladet anger 81 400 kr/mån i riksdagsarvode. Uppgiften om en gåva på fem procent är inte ett avdrag från bruttolönen; separat partitillägg redovisas inte.",
+            "sources": [
+              {
+                "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                "date": "2026-09-12",
+                "supports": "Aftonbladet anger 81 400 kr/mån i riksdagsarvode. Uppgiften om en gåva på fem procent är inte ett avdrag från bruttolönen; separat partitillägg redovisas inte."
+              }
+            ]
+          }
         },
-        {
+                        {
           "party": "S",
           "name": "Magdalena Andersson",
           "role": "Partiledare och tjänstgörande riksdagsledamot",
@@ -8898,7 +9221,7 @@
           "basis": "office_rate",
           "party_extra_sek": null,
           "as_of": "2026-09-28",
-          "note": "Endast grundarvode enligt roles.mp. Inte total partiledarersättning. Äldre uppgifter om dubbelt riksdagsarvode har inte räknats upp till en antagen aktuell lön.",
+          "note": "Grundarvode enligt roles.mp; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
           "reported_total": {
             "monthly_sek": 157000,
             "office_monthly_sek": 78500,
@@ -8921,9 +9244,24 @@
               "date": null,
               "supports": "Öppnad uppdragslista: partiledare sedan 2021-11-04; tjänstgörande riksdagsledamot under den nya mandatperioden från 2026-09-28."
             }
-          ]
+          ],
+          "current_reported_total": {
+            "monthly_sek": 162800,
+            "office_monthly_sek": 81400,
+            "party_extra_sek": 81400,
+            "as_of": "2026-09-12",
+            "note": "Aftonbladet anger 162 800 kr/mån: riksdagsarvode och lön från Socialdemokraterna.",
+            "sources": [
+              {
+                "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                "date": "2026-09-12",
+                "supports": "Aftonbladet anger 162 800 kr/mån: riksdagsarvode och lön från Socialdemokraterna."
+              }
+            ]
+          }
         },
-        {
+                        {
           "party": "SD",
           "name": "Jimmie Åkesson",
           "role": "Partiledare och tjänstgörande riksdagsledamot",
@@ -8931,7 +9269,7 @@
           "basis": "office_rate",
           "party_extra_sek": null,
           "as_of": "2026-09-28",
-          "note": "Endast grundarvode enligt roles.mp. Aktuellt partitillägg och total partiledarersättning ej verifierade.",
+          "note": "Grundarvode enligt roles.mp; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
           "reported_total": {
             "monthly_sek": 164850,
             "office_monthly_sek": 78500,
@@ -8954,9 +9292,24 @@
               "date": null,
               "supports": "Öppnad uppdragslista: partiledare sedan 2005-05-07; tjänstgörande riksdagsledamot under den nya mandatperioden från 2026-09-28."
             }
-          ]
+          ],
+          "current_reported_total": {
+            "monthly_sek": 170940,
+            "office_monthly_sek": 81400,
+            "party_extra_sek": 89540,
+            "as_of": "2026-09-12",
+            "note": "Aftonbladet anger 170 940 kr/mån, varav 89 540 kr är partiledararvode från SD.",
+            "sources": [
+              {
+                "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                "date": "2026-09-12",
+                "supports": "Aftonbladet anger 170 940 kr/mån, varav 89 540 kr är partiledararvode från SD."
+              }
+            ]
+          }
         },
-        {
+                        {
           "party": "V",
           "name": "Nooshi Dadgostar",
           "role": "Partiledare och tjänstgörande riksdagsledamot",
@@ -8964,7 +9317,7 @@
           "basis": "office_rate",
           "party_extra_sek": null,
           "as_of": "2026-09-28",
-          "note": "Endast grundarvode enligt roles.mp, före skatt och eventuell partiskatt. Ingen nettoersättning eller aktuell totalersättning har beräknats.",
+          "note": "Grundarvode enligt roles.mp; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
           "reported_total": {
             "monthly_sek": 78500,
             "office_monthly_sek": 78500,
@@ -8987,13 +9340,28 @@
               "date": null,
               "supports": "Öppnad uppdragslista: partiledare sedan 2020-10-31; tjänstgörande riksdagsledamot under den nya mandatperioden från 2026-09-28."
             }
-          ]
+          ],
+          "current_reported_total": {
+            "monthly_sek": 81400,
+            "office_monthly_sek": 81400,
+            "party_extra_sek": null,
+            "as_of": "2026-09-12",
+            "note": "Aftonbladet anger 81 400 kr/mån i riksdagsarvode. Partiskatten på cirka 13 500 kr är ett separat avdrag, inte ett extra lönebelopp.",
+            "sources": [
+              {
+                "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                "date": "2026-09-12",
+                "supports": "Aftonbladet anger 81 400 kr/mån i riksdagsarvode. Partiskatten på cirka 13 500 kr är ett separat avdrag, inte ett extra lönebelopp."
+              }
+            ]
+          }
         }
       ]
     },
     "leader_finances": {
-      "reviewed_at": "2026-11-29",
-      "method": "Nettoförmögenhet betyder en persons tillgångar minus skulder vid en angiven tidpunkt. Ingen jämförbar personlig nettoförmögenhet har verifierats i denna genomgång. Ett aktieinnehav, bolagets egna kapital, taxerad inkomst och lön är olika mått; de summeras eller värderas inte om till personlig förmögenhet. Styrelse- och yrkesuppgifter är ett avgränsat urval ur officiella biografier och ursprungliga bolagskällor, inte ett komplett eller lika täckande register för alla personer. Historiska uppdrag visas som historiska. En odaterad bolagssida intygar inte ett aktuellt uppdrag. Varken ett lagligt uppdrag eller ett innehav är i sig belägg för jäv eller korruption. Registervägarna nedan är lästa, men inga individuella registerutdrag eller statsrådsdeklarationer har inhämtats. Ett riksdagsutdrag redovisar vissa anmälningspliktiga intressen, inte all egendom eller ett komplett förmögenhetsbelopp.",
+      "reviewed_at": "2026-12-01",
+      "method": "Nettoförmögenhet är en persons tillgångar minus skulder vid en angiven tidpunkt. Ingen sådan totalsumma har verifierats för någon av de nio ledarna. Sverige har inget offentligt förmögenhetsregister, och lån och andra skulder är inte offentliga. Därför visas tillgångarna som separata, daterade poster. Under Ägaruppgift skiljer vi på vad ett innehav var värt, vad någon investerade och vad som låg över en redovisningsgräns. Under Bostad / fastighet skiljer vi på köpepris, taxeringsvärde och Boolis modellvärdering; inget av dem är ett försäljningspris eller minskat med lån. Under Inkomst & kapital visas taxerad förvärvsinkomst och över- eller underskott av kapital; ett underskott beror ofta på ränteutgifter och mäter inte förmögenhet. Läs datum och källa för varje belopp. Vi räknar inte om beloppen till dagens värde och lägger inte ihop dem med varandra, med lön eller med bolagets kapital. Underlaget omfattar officiella biografier, bolagskällor, Aftonbladets kartläggning av partiledarnas tillgångar den 12 september 2026 och andra daterade mediegranskningar. Täckningen varierar mellan personer. För de två ledarna med skyddad identitet är de flesta uppgifter inte offentliga, och Politix söker inte fram fler. Adresser, bostadsområden och barn utelämnas. En odaterad bolagssida intygar inte ett aktuellt uppdrag. Ett innehav är inte i sig belägg för jäv eller korruption. Politix har inte inhämtat några individuella registerutdrag eller statsrådsdeklarationer. Riksdagens register täcker vissa anmälningspliktiga intressen, inte all egendom.",
       "benefit_receipts_note": "Detta är villkor för olika offentliga uppdrag, inte en lista över vad respektive person får. Individuella bostadsersättningar, resor, pensionsvärden och avgångsersättningar har inte verifierats. Takbelopp är inte automatiska utbetalningar och läggs inte till de daterade löneuppgifterna ovan. Tidigare styrelsearvoden redovisas separat med sitt år.",
       "registers": [
         {
@@ -9140,6 +9508,123 @@
           "declaration": null,
           "interests": [
             {
+              "kind": "property",
+              "status": "historical",
+              "title": "Bostadsrätt · Booli cirka 12 mkr",
+              "period": "Värdering rapporterad 12 september 2026",
+              "text": "Booli uppskattar bostadsrätten där hon bor med sin make till cirka 12 miljoner kr. Ägarfördelning, köpepris och lån anges inte. En Booli-värdering är en modellskattning, inte ett försäljningspris.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges Boolis värdering av bostadsrätten."
+                }
+              ]
+            },
+            {
+              "kind": "property",
+              "status": "historical",
+              "title": "Hus delägt med systern · taxeringsvärde 2,36 mkr",
+              "period": "Senaste taxeringsvärde · rapporterat 12 september 2026",
+              "text": "Hon äger ett hus på Öland tillsammans med sin syster. Senaste taxeringsvärdet för huset är 2,36 miljoner kr. Hennes andel och eventuella lån anges inte.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges det delade ägandet och det senaste taxeringsvärdet."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "E14 Invest · investeringar bokförda till 8,4 mkr",
+              "period": "Rapporterat 12 september 2026",
+              "text": "Hon var med och grundade E14 Invest 2017 och sitter kvar i styrelsen för tre E14-bolag. Det första bolaget har investeringar bokförda till 8,4 miljoner kr efter sammanlagt 3,6 miljoner i nedskrivningar. E14 Invest II betalade tillbaka 768 000 kr av tidigare aktieägartillskott efter en aktieförsäljning; vanlig utdelning redovisas inte. Hon får ingen lön från E14 men har rätt till carry, vinstdelning när innehav säljs med vinst, enligt EFN. Beloppen gäller bolagen, inte hennes andel. I november 2025 beskrev hon E14 som ett mindre engagemang utan betydande innehav.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Företag anges grundandet, styrelseuppdragen, bokförda investeringar, nedskrivningar, återbetalningen och EFN:s uppgift om carry."
+                },
+                {
+                  "name": "Börskollen · referat av Affärsvärldens intervju",
+                  "url": "https://www.borskollen.se/nyheter/27/nya-centerledaren-lamnar-styrelsen-men-behaller-aktierna-i-serieforvarvaren",
+                  "date": "2025-11-06",
+                  "supports": "Artikeln återger hennes besked att E14 Invest är ett mindre engagemang och att inget av bolagen utgör ett betydande innehav."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Marsnen AB · eget ägarbolag, avlönad vd",
+              "period": "Rapporterat 12 september 2026",
+              "text": "Hon är vd i ägarbolaget Marsnen AB, som äger aktier i flera bolag, bland annat E14-bolagen. Enligt hennes uppgifter till Riksdagsförvaltningen är vd-rollen avlönad och ger tjänstepension. Bolagets värde och lönens storlek anges inte.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Företag anges vd-rollen, bolagets aktieinnehav och att rollen är avlönad med tjänstepension."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Anmälda innehav 2025 · elva bolag",
+              "period": "Senaste anmälan 2025 · rapporterat 12 september 2026",
+              "text": "Marsnen AB, E14 Invest I–III, Åre Corporate Finance I–III, Reactions Partners Ltd, Starship Technologies Ltd, Storskogen AB och Dynamisk Helse AS. Aftonbladet anger inga värden. Listan visar ägande, inte förmögenhet.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Aktier och fonder listas innehaven enligt de senast inskickade uppgifterna 2025."
+                }
+              ]
+            },
+            {
+              "kind": "board",
+              "status": "historical",
+              "title": "Åre Corporate Finance I–III · lämnade styrelserna",
+              "period": "Början av 2026",
+              "text": "Aftonbladet uppger att hon lämnade styrelseposterna i de tre bolagen i början av 2026. Enligt hennes senaste anmälan 2025 ägde hon aktier i bolagen.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Företag anges avgången från styrelserna; under Aktier och fonder listas bolagen."
+                }
+              ]
+            },
+            {
+              "kind": "income",
+              "status": "historical",
+              "title": "Inkomst 2024 · 1 221 400 kr · kapital −165 100 kr",
+              "period": "Inkomståret 2024",
+              "text": "Taxerad förvärvsinkomst 2024 var 1 221 400 kr, cirka 101 800 kr i månaden. Kapitalet gav ett underskott på 165 100 kr, vilket kan bero på till exempel räntor eller förluster. Uppgifter för 2025 redovisades inte. I september 2026 angav Aftonbladet månadslönen till 166 500 kr, motsvarande en statsrådslön: 81 400 kr i riksdagsarvode och resten från Centerpartiet.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Raderna Lön, Inkomst 2024 och Överskott/underskott av kapital 2024."
+                },
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Faktarutan anger anmälningsgränsen för riksdagsledamöter och förklarar att över- och underskott av kapital beror på inkomster och utgifter, till exempel räntor på bostadslån."
+                }
+              ]
+            },
+            {
               "kind": "board",
               "status": "historical",
               "title": "Storskogen Group AB",
@@ -9185,6 +9670,16 @@
               ]
             },
             {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Storskogen · över 117 600 kr enligt rapporteringen",
+              "period": "Rapporterat 6 november 2025",
+              "text": "Börskollen återger Affärsvärldens intervju: Storskogen-innehavet låg över dåvarande redovisningsgräns på 117 600 kr. Det är en nedre gräns för en aktiepost, inte ett exakt värde. Den äldre årsredovisningens aktieantal används inte för att värdera posten.",
+              "sources": [
+                {"name":"Börskollen · referat av Affärsvärldens intervju","url":"https://www.borskollen.se/nyheter/27/nya-centerledaren-lamnar-styrelsen-men-behaller-aktierna-i-serieforvarvaren","date":"2025-11-06","supports":"Artikeln identifierar Storskogen som ett innehav över gränsen; den anger inget exakt belopp."}
+              ]
+            },
+            {
               "kind": "board",
               "status": "source_reported",
               "title": "E14 Invest, E14 Invest II & E14 Invest III",
@@ -9198,6 +9693,21 @@
                   "supports": "Självpublicerad styrelselista för E14 Invest-bolagen. Listan är odaterad och ersätter inte ett aktuellt registerutdrag."
                 }
               ]
+            },
+            {
+              "kind": "board",
+              "status": "historical",
+              "title": "Nortical · styrelseordförande vid konkurs",
+              "period": "Vid konkursen våren 2023",
+              "text": "Sveriges Radio rapporterar att hon var styrelseordförande och delägare när Nortical gick i konkurs våren 2023 med omkring 5 miljoner kr i skulder till Almi, Skatteverket och Länsstyrelsen Västra Götaland. Konkursens handlingar saknade enligt granskningen en kontrollbalansräkning. En expert vid Ekobrottsmyndigheten beskriver den uteblivna kontrollbalansräkningen som ett brott mot aktiebolagslagen; det är expertens bedömning i rapporteringen, inte ett domstolsavgörande. Ringqvist säger att hanteringen skedde i samråd med jurist och revisor och att ambitionen var att återföra så mycket som möjligt till investerarna; hon avböjde intervju och ville inte kommentera myndighetens kritik. Skulderna är bolagets, inte hennes personliga skulder; personlig ansvarighet eller fällande dom påstås inte.",
+              "sources": [
+                {
+                  "name": "Sveriges Radio Ekot/P4 · Nortical-konkursen",
+                  "url": "https://www.sverigesradio.se/artikel/c-ledaren-thand-ringqvist-anklagas-for-brott-vid-konkurs",
+                  "date": "2026-03-24",
+                  "supports": "Granskningen anger hennes roll som styrelseordförande och delägare, konkursen våren 2023, cirka 5 miljoner kr i bolagsskulder, avsaknaden av kontrollbalansräkning i handlingarna, Ekobrottsmyndighetens experts bedömning samt hennes mejlsvar. Källan fastställer inte personlig skuld eller dom."
+                }
+              ]
             }
           ]
         },
@@ -9209,6 +9719,63 @@
           "register": "government",
           "declaration": null,
           "interests": [
+            {
+              "kind": "property",
+              "status": "historical",
+              "title": "Bostadsfastighet · taxeringsvärde drygt 5,1 mkr · Booli 6,6 mkr",
+              "period": "Köpt 2020 · taxeringsvärde 2024",
+              "text": "Busch köpte fastigheten 2020 för 3,9 miljoner kr. Taxeringsvärdet 2024 var drygt 5,1 miljoner kr och Booli uppskattar värdet till 6,6 miljoner kr. Lån anges inte, så värdeökningen är varken en realiserad vinst eller en nettoförmögenhet. Huset blev en riksnyhet efter en tvist med den tidigare ägaren.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges köpeskilling, taxeringsvärde och Booli-värdering."
+                }
+              ]
+            },
+            {
+              "kind": "income",
+              "status": "historical",
+              "title": "Inkomst 2025 · 2 299 600 kr · kapital −186 685 kr",
+              "period": "Inkomståret 2025",
+              "text": "Taxerad förvärvsinkomst 2025 var 2 299 600 kr, cirka 191 600 kr i månaden. Kapitalet gav ett underskott på 186 685 kr, vilket kan bero på till exempel räntor på bostadslån. Underskottet är inget mått på förmögenhet. I september 2026 angav Aftonbladet månadslönen till 198 700 kr: 166 500 kr i statsrådsersättning och 32 200 kr i partiledararvode från Kristdemokraterna.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Raderna Lön, Inkomst 2025 och Överskott/underskott av kapital 2025, med faktarutans förklaring."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Fonder · 175 479 kr",
+              "period": "7 april 2026 · tidigare 27 oktober 2025",
+              "text": "Aftonbladet listar tio fonder ur Regeringskansliets förteckning daterad 7 april 2026: Aktiespararna Direktavkastning A 21 503 kr, Avanza Emerging Markets 17 891 kr, Avanza Europa 9 953 kr, Avanza USA 10 631 kr, DNB Europe Indeks S 9 256 kr, Länsförsäkringar Tillväxtmarknad Index A 16 859 kr, Skandia Global Exponering A 22 596 kr, Spiltan Aktiefond Investmentbolag 23 136 kr, Storebrand USA A 10 772 kr och Swedbank Robur Access Global A 32 882 kr. Summan 175 479 kr är Politix addition. Placeras tabell visade 186 520 kr i november 2024 och 133 383 kr i oktober 2025; skillnaderna kan bero på både kurser och insättningar eller uttag.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Aktier och fonder anges de tio fondernas värden; summan är inte angiven i artikeln."
+                },
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Faktarutan anger att uppgifterna ur Regeringskansliets förteckning är daterade den 7 april 2026."
+                },
+                {
+                  "name": "Placera / Affärsvärlden · Ministrarnas portföljer 2026, fliken Ebba Busch",
+                  "url": "https://infogram.com/ministrarnas-portfoljer-2026-1h7v4pd0l7zx84k",
+                  "date": "2026-01-21",
+                  "supports": "Tabellens källa är Regeringskansliet den 27 november 2024 och 27 oktober 2025. Summorna avser värdepapper, inte samtliga tillgångar minus skulder."
+                }
+              ]
+            },
             {
               "kind": "employment",
               "status": "historical",
@@ -9234,6 +9801,63 @@
           "register": "government",
           "declaration": null,
           "interests": [
+            {
+              "kind": "property",
+              "status": "historical",
+              "title": "Bostadsrätt · slutpris 4 525 000 kr",
+              "period": "Inflyttning i slutet av 2025",
+              "text": "Hon flyttade in i slutet av 2025 efter att ha vunnit budgivningen med slutpriset 4 525 000 kr enligt Booli. Lån anges inte, så köpepriset är inte en förmögenhet.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges inflyttningen och slutpriset enligt Booli."
+                }
+              ]
+            },
+            {
+              "kind": "income",
+              "status": "historical",
+              "title": "Inkomst 2024 · 459 600 kr · kapital +30 861 kr",
+              "period": "Inkomståret 2024",
+              "text": "Taxerad förvärvsinkomst 2024 var 459 600 kr, cirka 38 300 kr i månaden; då arbetade hon för Liberalerna i Göteborg. Kapitalet gav ett överskott på 30 861 kr. Uppgifter för 2025 redovisades inte. I september 2026 angav Aftonbladet månadslönen till 182 780 kr: statsrådsarvode på 166 500 kr plus ett påslag på 20 procent av riksdagsarvodet.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Raderna Lön, Inkomst 2024 och Överskott/underskott av kapital 2024."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Avanza Auto · 38 328 kr",
+              "period": "7 april 2026 · tidigare 27 oktober 2025",
+              "text": "Regeringskansliets förteckning daterad 7 april 2026 anger fondposten Avanza Auto till 38 328 kr enligt Aftonbladet. I Placeras tabell var Avanza Auto 6 värd 12 979 kr i oktober 2025; för 2024 anges inget belopp. Ökningen kan bero på både insättningar och kurser.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Aktier och fonder anges fondvärdet 38 328 kronor."
+                },
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Faktarutan anger att uppgifterna ur Regeringskansliets förteckning är daterade den 7 april 2026."
+                },
+                {
+                  "name": "Placera / Affärsvärlden · Ministrarnas portföljer 2026, fliken Simona Mohamsson",
+                  "url": "https://infogram.com/ministrarnas-portfoljer-2026-1h7v4pd0l7zx84k",
+                  "date": "2026-01-21",
+                  "supports": "Kolumnen för oktober 2025 anger fonden och summan 12 979 kr utifrån Regeringskansliets uppgifter. Strecket för 2024 är inte noll kronor."
+                }
+              ]
+            },
             {
               "kind": "employment",
               "status": "historical",
@@ -9275,6 +9899,69 @@
           "declaration": null,
           "interests": [
             {
+              "kind": "property",
+              "status": "historical",
+              "title": "Parhus · ägs med hustrun · värde ej angivet",
+              "period": "Rapporterat 12 september 2026",
+              "text": "Aftonbladet anger, med hänvisning till lokaltidningen, att han äger ett parhus tillsammans med sin hustru. Inget värde anges, och han har skyddad identitet. Tjänstebostaden Sagerska palatset och rekreationsbostaden Harpsund är statens, inte hans egendom.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges parhuset och det gemensamma ägandet utan belopp."
+                },
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Fortsättningen beskriver tjänstebostaden och rekreationsbostaden som bostäder han har som statsminister."
+                }
+              ]
+            },
+            {
+              "kind": "income",
+              "status": "historical",
+              "title": "Lön 211 000 kr/mån · inkomst 2025 ej offentlig",
+              "period": "Lön rapporterad 12 september 2026 · inkomståret 2025",
+              "text": "Aftonbladet angav i september 2026 statsministerarvodet till 211 000 kr i månaden. Aftonbladet redovisar varken taxerad förvärvsinkomst eller över- eller underskott av kapital för 2025. Personen har skyddad identitet, och uppgifterna är därför till stor del inte offentliga. Saknad uppgift betyder inte noll.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Raden Lön anger beloppet; raderna för inkomst och över- eller underskott av kapital 2025 anger Ingen uppgift."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "SEB Sverigefond · 1 514 702 kr",
+              "period": "7 april 2026 · tidigare 27 oktober 2025",
+              "text": "Regeringskansliets förteckning daterad 7 april 2026 anger 1 514 702 kr enligt Aftonbladet. Placeras tabell visade 1 114 608 kr i november 2024 och 1 360 925 kr i oktober 2025. Förändringen kan bero på både kursrörelser och insättningar eller uttag. Fondvärdet säger inte hur stor hans samlade förmögenhet är.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Aktier och fonder anges fondvärdet 1 514 702 kronor."
+                },
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Faktarutan anger att uppgifterna ur Regeringskansliets förteckning är daterade den 7 april 2026."
+                },
+                {
+                  "name": "Placera / Affärsvärlden · Ministrarnas portföljer 2026, fliken Ulf Kristersson",
+                  "url": "https://infogram.com/ministrarnas-portfoljer-2026-1h7v4pd0l7zx84k",
+                  "date": "2026-01-21",
+                  "supports": "Fondraden och summan är desamma för respektive datum i tabellen, som anger Regeringskansliet som källa."
+                }
+              ]
+            },
+            {
               "kind": "board",
               "status": "historical",
               "title": "Adoptionscentrum",
@@ -9314,6 +10001,72 @@
           "register": "parliament",
           "declaration": null,
           "interests": [
+            {
+              "kind": "property",
+              "status": "historical",
+              "title": "Gemensam bostad · taxeringsvärde 1,67 mkr",
+              "period": "Delägare sedan 2011",
+              "text": "Maken köpte huset 1998 för 210 000 kr och Lind skrevs in som delägare 2011. Taxeringsvärdet är i dag 1,67 miljoner kr. Ägarfördelning och lån anges inte.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges köpeskilling, delägarskap och taxeringsvärde."
+                }
+              ]
+            },
+            {
+              "kind": "property",
+              "status": "historical",
+              "title": "Lantbruksfastighet · taxeringsvärde 879 000 kr",
+              "period": "Köpt 2022 · taxeringsvärde juni 2026",
+              "text": "Paret köpte lantbruksfastigheten 2022 för 1,5 miljoner kr. Taxeringsvärdet från juni 2026 är 879 000 kr. Ägarfördelning och lån anges inte.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges köpår, köpeskilling och taxeringsvärde."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Inget anmälningspliktigt aktieinnehav · fonder obesvarat",
+              "period": "Rapporterat 12 september 2026",
+              "text": "Aftonbladet fann inget aktieinnehav över anmälningsgränsen på två prisbasbelopp. Miljöpartiets presstjänst svarade inte på frågan om fonder och andra värdepapper, som riksdagsledamöter inte behöver anmäla. Inget anmält innehav betyder inte att sparande saknas.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Aktier och fonder anges inget rapporteringspliktigt aktieinnehav och att presstjänsten inte svarat om fonder."
+                },
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Faktarutan anger anmälningsgränsen för riksdagsledamöter och förklarar att över- och underskott av kapital beror på inkomster och utgifter, till exempel räntor på bostadslån."
+                }
+              ]
+            },
+            {
+              "kind": "income",
+              "status": "historical",
+              "title": "Inkomst 2024 · 977 500 kr · kapital −34 232 kr",
+              "period": "Inkomståret 2024",
+              "text": "Taxerad förvärvsinkomst 2024 var 977 500 kr, cirka 81 500 kr i månaden. Kapitalet gav ett underskott på 34 232 kr. Hon har 81 400 kr i månaden i riksdagsarvode och ger fem procent av det till partiet. Uppgifter för 2025 redovisades inte.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Raderna Lön, Inkomst 2024 och Överskott/underskott av kapital 2024."
+                }
+              ]
+            },
             {
               "kind": "board",
               "status": "historical",
@@ -9355,6 +10108,91 @@
           "declaration": null,
           "interests": [
             {
+              "kind": "property",
+              "status": "historical",
+              "title": "Hus · taxeringsvärde 11 mkr · Booli 14,2 mkr",
+              "period": "Köpt 2012 · taxeringsvärde 2024",
+              "text": "Helldén äger huset tillsammans med sin hustru. Paret köpte det 2012 för 6,6 miljoner kr. Senaste taxeringsvärdet, från 2024, är 11 miljoner kr och Booli uppskattar värdet till 14,2 miljoner kr. Ägarfördelning och lån anges inte.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges köpeskilling, taxeringsvärde och Booli-värdering. Beloppen är avlästa från sidbilden eftersom sidans textlager är ofullständigt."
+                }
+              ]
+            },
+            {
+              "kind": "property",
+              "status": "historical",
+              "title": "Fritidshus · taxeringsvärde 876 000 kr",
+              "period": "Ägt sedan 2019 · taxeringsvärde 2024",
+              "text": "Paret äger sedan 2019 ett fritidshus i Östergötland. Enligt Aftonbladet köpte de tomten för 1,1 miljoner kr. Taxeringsvärdet från 2024 är 876 000 kr. Ägarfördelning och lån anges inte.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges ägarår, köpesumman för tomten och taxeringsvärdet."
+                }
+              ]
+            },
+            {
+              "kind": "property",
+              "status": "historical",
+              "title": "Andel 5,56 % i fritidsfastighet",
+              "period": "Rapporterat 12 september 2026",
+              "text": "Helldén är en av 13 ägare och hans andel är 5,56 procent. Hela fastighetens taxeringsvärde är 2,7 miljoner kr. Andelen motsvarar cirka 150 000 kr av taxeringsvärdet (Politix räkning: 5,56 % × 2,7 mkr), inte ett marknadsvärde.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges antalet ägare, hans andel och hela fastighetens taxeringsvärde."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Aktier 2023 · Handelsbanken, Industrivärden, Essity, Nibe",
+              "period": "Senast registrerat 2023",
+              "text": "Varje innehav var vid registreringen värt mer än två prisbasbelopp för 2022, alltså 96 600 kr. Tillsammans var de alltså värda mer än 386 400 kr (Politix räkning), men exakta värden anges inte. Miljöpartiets presstjänst svarade inte på frågan om fonder och andra värdepapper.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Aktier och fonder anges de fyra bolagen, gränsvärdet 96 600 kr och att presstjänsten inte svarat om fonder."
+                }
+              ]
+            },
+            {
+              "kind": "income",
+              "status": "historical",
+              "title": "Inkomst 2024 · 1 167 100 kr · kapital +44 523 kr",
+              "period": "Inkomståret 2024",
+              "text": "Taxerad förvärvsinkomst 2024 var 1 167 100 kr, cirka 97 300 kr i månaden. Kapitalet gav ett överskott på 44 523 kr. Han har 81 400 kr i månaden i riksdagsarvode och ger fem procent av det till partiet. Uppgifter för 2025 redovisades inte.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Raderna Lön, Inkomst 2024 och Överskott/underskott av kapital 2024."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Essity · 540 aktier värda cirka 158 000 kr",
+              "period": "29 november 2026",
+              "text": "Expressen fann 540 aktier i Essitys aktiebok och angav värdet till cirka 158 000 kr vid publiceringen. Beloppet gäller aktierna i just Essity och räknas inte om med dagens kurs.",
+              "sources": [
+                {"name":"Expressen · granskning av Essitys aktiebok","url":"https://www.expressen.se/nyheter/sverige/mp-sprakroret-daniel-helldens-aktier-i-utpekad-miljobov/","date":"2026-11-29","supports":"Tidningen anger både antal och ungefärligt värde samt att innehavet hade anmälts till riksdagsförvaltningen. Politix har inte själv inhämtat registerutdraget."}
+              ]
+            },
+            {
               "kind": "board",
               "status": "historical",
               "title": "Stockholm Parkering AB",
@@ -9394,6 +10232,47 @@
           "register": "parliament",
           "declaration": null,
           "interests": [
+            {
+              "kind": "property",
+              "status": "historical",
+              "title": "Villa och lägenhet · värde ej angivet",
+              "period": "Rapporterat 12 september 2026",
+              "text": "Aftonbladet anger att Andersson äger en villa och en lägenhet. Hon har skyddad identitet, så tidningen byggde till stor del på partiets presstjänst och tidigare rapportering. Varken köpepris, taxeringsvärde, marknadsvärde eller lån anges. Politix söker inte fram fler uppgifter om hennes bostad.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges en villa och en lägenhet utan belopp. Inledningen förklarar att uppgifterna om personer med skyddad identitet till stor del inte är offentliga."
+                }
+              ]
+            },
+            {
+              "kind": "income",
+              "status": "historical",
+              "title": "Lön 162 800 kr/mån · inkomst 2025 ej offentlig",
+              "period": "Lön rapporterad 12 september 2026 · inkomståret 2025",
+              "text": "Aftonbladet angav i september 2026 månadslönen till 162 800 kr: riksdagsarvode plus lön från Socialdemokraterna. Aftonbladet redovisar varken taxerad förvärvsinkomst eller över- eller underskott av kapital för 2025. Personen har skyddad identitet, och uppgifterna är därför till stor del inte offentliga. Saknad uppgift betyder inte noll.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Raden Lön anger beloppet; raderna för inkomst och över- eller underskott av kapital 2025 anger Ingen uppgift."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Fondsparande 2026 · belopp ej angivet",
+              "period": "8 september 2022 · senare uppgift 12 september 2026",
+              "text": "Aktiespararna redovisade inga aktier eller fonder för Andersson 2022. I september 2026 uppgav partiets presstjänst för Aftonbladet att hon sparade i fonder; något fondvärde angavs inte. Den äldre uppgiften är varken ett aktuellt nollvärde eller ett besked om annan egendom.",
+              "sources": [
+                {"name":"Aktiespararna · ministrarnas börsinnehav","url":"https://www.aktiespararna.se/nyheter/sa-sparar-toppolitikerna---mitt-under-borsraset-","date":"2022-09-08","supports":"Sammanställningen anger inget innehav för Andersson inom sitt urval av aktier och fonder."},
+                {"name":"Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8","url":"https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf","date":"2026-09-12","supports":"Under aktier och fonder anges fondsparande enligt presstjänsten, utan belopp."}
+              ]
+            },
             {
               "kind": "board",
               "status": "historical",
@@ -9435,6 +10314,136 @@
           "declaration": null,
           "interests": [
             {
+              "kind": "property",
+              "status": "historical",
+              "title": "Villa med tomt · Booli cirka 2,9 mkr",
+              "period": "Ägd sedan 2005 · värdering rapporterad 12 september 2026",
+              "text": "Huset köptes 2005 för 515 000 kr. Booli uppskattar hus och tomt till cirka 2,9 miljoner kr. En Booli-värdering är en modellskattning, inte ett försäljningspris, och eventuella lån är okända.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges köpeskillingen 2005 och Boolis värdering av hus och tomt."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Amerika 6 · utdelning minst cirka 22 500 kr",
+              "period": "Räkenskapsåret 2024/25 (10 månader)",
+              "text": "Fastighetsbolaget ägs tillsammans med hans svärfar. Det gick med drygt 100 000 kr i vinst och beslutade om 90 000 kr i utdelning. Åkesson äger 25–50 procent, så Aftonbladet räknar konservativt med minst 22 500 kr till honom. Bolagets fastighet har ett taxeringsvärde på knappt 1,2 miljoner kr sedan 2025. Bolagets tillgångar är inte hans privata förmögenhet.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Företag anges ägarintervallet, vinsten, den beslutade utdelningen, tidningens minsta uträknade utdelning och fastighetens taxeringsvärde."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Asp & Lycke AB · verklig huvudman",
+              "period": "Räkenskapsåren 2018, 2024–2025",
+              "text": "Bok- och produktionsbolaget har gett ut hans böcker och musik. Aftonbladet rapporterar att bolaget 2025 omsatte 31 000 kr med ett resultat efter finansiella poster på 7 000 kr; året innan var siffrorna knappt 50 000 kr respektive drygt 380 000 kr. Fokus uppger att omsättningen 2018 var 1 762 000 kr och rörelseresultatet 1 259 000 kr, vilket stannade i bolaget. TV4 rapporterar att SD:s dotterbolag ADBO köpte merparten av en upplaga på 80 000 exemplar av Åkessons bok; inköpspriset offentliggjordes inte. Åkesson bestrider delar av granskningen och säger att det handlade om partiets, inte skattemedel. Företagets omsättning och rörelseresultat visar inte hans personliga inkomst, uttag, andelens värde eller nettovärde; dessa belopp är inte verifierade.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Företag anges bolagets verksamhet samt omsättning och resultat för 2025 och året innan."
+                },
+                {
+                  "name": "Fokus · Jimmie Åkessons bolag Asp & Lycke 2018",
+                  "url": "https://www.fokus.se/andra-kammaren/jimmie-akessons-drar-in-miljoner-pa-sitt-extraknack/",
+                  "date": "2020-01-17",
+                  "supports": "Fokus rapporterar 1 762 000 kr i omsättning och 1,259 miljoner kr i rörelseresultat 2018 samt att resultatet stannade i bolaget."
+                },
+                {
+                  "name": "TV4 Kalla fakta · Åkessons bokaffär med SD",
+                  "url": "https://www.tv4.se/artikel/49nhXmCAFIGWCviSWL6bhc/akesson-gjorde-privat-miljonaffaer-med-sitt-eget-parti",
+                  "date": "2026-06-10",
+                  "supports": "TV4 rapporterar att ADBO köpte merparten av upplagan på 80 000 exemplar, att inköpspriset inte uppgavs och att bolagets nettoomsättning översteg 1,7 miljoner kr 2018."
+                },
+                {
+                  "name": "SVT Nyheter · Åkessons böcker köptes av SD:s eget bolag",
+                  "url": "https://www.svt.se/nyheter/inrikes/akessons-boksucce-koptes-av-sds-eget-bolag",
+                  "date": "2026-06-10",
+                  "supports": "SVT återger TV4:s granskning och publicerar Åkessons svar: han bekräftar ett större inköp men bestrider uppgifter och säger att det rörde partiets, inte skattemedel."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "ADBO Sverige · ägare, inte i styrelsen",
+              "period": "Senaste räkenskapsåren t.o.m. 2025",
+              "text": "Reklambyrån har de senaste åren omsatt mellan cirka 3 och 10 miljoner kr per år. Resultatet efter finansiella poster har legat mellan minus 300 000 kr och plus 152 000 kr. 2025 redovisades ett litet minusresultat. Ägarandel och bolagsvärde anges inte.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Företag anges att han äger bolaget utan att sitta i styrelsen, samt intervall för omsättning och resultat."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Aktier · Asp & Lycke, Industrivärden, Swedbank, Handelsbanken",
+              "period": "Rapporterat 12 september 2026",
+              "text": "Aftonbladet listar fyra aktieinnehav men inga belopp. Riksdagsledamöter som inte är statsråd behöver bara anmäla aktieinnehav över två prisbasbelopp, 118 400 kr 2026. Fonder behöver inte anmälas.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Aktier och fonder listas de fyra innehaven utan belopp."
+                },
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Faktarutan anger anmälningsgränsen för riksdagsledamöter och förklarar att över- och underskott av kapital beror på inkomster och utgifter, till exempel räntor på bostadslån."
+                }
+              ]
+            },
+            {
+              "kind": "income",
+              "status": "historical",
+              "title": "Inkomst 2025 · 2 002 800 kr · kapital −76 895 kr",
+              "period": "Inkomståret 2025",
+              "text": "Taxerad förvärvsinkomst 2025 var 2 002 800 kr, cirka 166 900 kr i månaden. Kapitalet gav ett underskott på 76 895 kr. Ett underskott kan bero på till exempel räntor på bostadslån eller förluster och är inget mått på förmögenhet. I september 2026 angav Aftonbladet månadslönen till 170 940 kr, varav 89 540 kr är partiledararvode från SD.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101008.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Raderna Lön, Inkomst 2025 och Överskott/underskott av kapital 2025."
+                },
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Faktarutan anger anmälningsgränsen för riksdagsledamöter och förklarar att över- och underskott av kapital beror på inkomster och utgifter, till exempel räntor på bostadslån."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Amerika 6 · cirka 1 miljon kr investerat",
+              "period": "Investering 2024 · rapporterad 11 juni 2026",
+              "text": "Enligt TV4:s Kalla fakta investerade Åkesson omkring en miljon kronor när han köpte in sig i bolaget 2024. Det är vad han investerade då, inte vad andelen är värd i dag. Bolagets fastighet och vinst räknas inte som hans privata tillgångar.",
+              "sources": [
+                {"name":"TV4 Kalla fakta · Åkessons investering i Amerika 6","url":"https://www.tv4.se/artikel/7IDUIG4vj5B0BvR2LfJw93/jimmie-akesson-kan-bryta-mot-lagen-anmaelde-inte-styrelsepost","date":"2026-06-11","supports":"TV4 anger investeringsår och ungefärligt belopp, men inte något marknadsvärde för andelen."}
+              ]
+            },
+            {
               "kind": "holding",
               "status": "historical",
               "title": "BMJ Aktiv",
@@ -9459,6 +10468,57 @@
           "register": "parliament",
           "declaration": null,
           "interests": [
+            {
+              "kind": "property",
+              "status": "historical",
+              "title": "Bostadsrätt · köpt 2019 för 6 075 000 kr",
+              "period": "Köpt 2019 · rapporterat 12 september 2026",
+              "text": "Bostadsrätten där hon bor köptes 2019 för 6 075 000 kr. Ägarfördelning, nuvarande värde och lån anges inte. Ett köpepris är inte en förmögenhet.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Fastigheter anges köpår och köpeskilling."
+                }
+              ]
+            },
+            {
+              "kind": "holding",
+              "status": "historical",
+              "title": "Inget anmälningspliktigt aktieinnehav · fonder obesvarat",
+              "period": "Rapporterat 12 september 2026",
+              "text": "Aftonbladet fann inget aktieinnehav över anmälningsgränsen på två prisbasbelopp. Vänsterpartiets presstjänst svarade inte på frågan om fonder och andra värdepapper, som riksdagsledamöter inte behöver anmäla. Inget anmält innehav betyder inte att sparande saknas.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Under Aktier och fonder anges inget rapporteringspliktigt aktieinnehav och att presstjänsten inte svarat om fonder."
+                },
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101010.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Faktarutan anger anmälningsgränsen för riksdagsledamöter och förklarar att över- och underskott av kapital beror på inkomster och utgifter, till exempel räntor på bostadslån."
+                }
+              ]
+            },
+            {
+              "kind": "income",
+              "status": "historical",
+              "title": "Inkomst 2025 · 942 300 kr · kapital +4 006 kr",
+              "period": "Inkomståret 2025",
+              "text": "Taxerad förvärvsinkomst 2025 var 942 300 kr, cirka 78 500 kr i månaden. Kapitalet gav ett överskott på 4 006 kr. Av riksdagsarvodet på 81 400 kr i månaden betalar hon omkring 13 500 kr i partiskatt till Vänsterpartiet.",
+              "sources": [
+                {
+                  "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 9",
+                  "url": "https://storage.googleapis.com/02-10022/1414862026091201010101009.pdf",
+                  "date": "2026-09-12",
+                  "supports": "Raderna Lön, Inkomst 2025 och Överskott/underskott av kapital 2025."
+                }
+              ]
+            },
             {
               "kind": "board",
               "status": "historical",
@@ -10131,7 +11191,7 @@
     "Partier och samarbete": "riksdag|regering|statsminister|partiled|socialdemokrat|moderater|sverigedemokrat|vänsterpart|centerpart|kristdemokrat|miljöpart|liberalerna|tidö"
   },
   "government": {
-    "text": "Enligt riksdagens besked den 24 november föreslår talmannen Ulf Kristersson (M) för en regering med M, C, KD och L. Det är det tredje förslaget efter två förkastade prövningar. Prövningen är planerad till den 30 november klockan 13.00. Förslag och aviserade datum är inte en godkänd statsminister, tillträdd regering eller verifiering av genomförda bordläggningar.",
+    "text": "Historiskt förslag: den 24 november föreslog talmannen Ulf Kristersson (M) för en regering med M, C, KD och L. Det var det tredje förslaget efter två förkastade prövningar. Enligt beskedet skulle prövningen hållas den 30 november klockan 13.00. Denna källa beskriver planen, inte omröstningens utfall eller regeringens tillträde; senare besked redovisas i tidslinjen.",
     "source_name": "Sveriges riksdag · talmannens statsministerförslag",
     "url": "https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/24/talmannen-lagger-fram-ulf-kristersson-m-som_cmsb026a253-0745-4baf-835b-ad90ad447402sv/",
     "source_date": "2026-11-24",

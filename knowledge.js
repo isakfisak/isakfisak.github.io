@@ -712,7 +712,7 @@ function renderSourceGuide() {
   const query = $('source-guide-search').value.trim();
   $('source-guide-status').textContent = !rows.length && query
     ? `Ingen källingång matchar ”${query}”. Töm sökrutan för att se alla ${knowledge.guide.sources.length}.`
-    : `${rows.length} av ${knowledge.guide.sources.length} källingångar · granskade ${knowledge.guide.reviewed_at}. Externa portaler räknas inte som importerade data.`;
+    : `${rows.length} av ${knowledge.guide.sources.length} källingångar · guiden uppdaterad ${knowledge.guide.reviewed_at}. Externa portaler räknas inte som importerade data.`;
   $('source-guide-list').replaceChildren(...rows.map(source => {
     const card = el('article', null, 'knowledge-result'), heading = el('h4');
     heading.append(safeLink(source.name, source.url));
@@ -820,7 +820,7 @@ fetchJSON('/source-guide.json').then(data => {
   knowledge.guide = data; renderSourceGuide();
 }).catch(error => { $('source-guide-status').textContent = `Källguiden kunde inte läsas: ${error.message}`; });
 $('document-search-form').requestSubmit();
-$('refresh').addEventListener('click', () => loadKnowledge(true));
+if (!snapshotSite) $('refresh').addEventListener('click', () => loadKnowledge(true));
 function refreshKnowledgeAutomatically() {
   if (!snapshotSite && !document.hidden && !autoRefreshPaused && (knowledge.boot?.refreshing || knowledge.series?.status === 'pending')) loadKnowledge();
 }

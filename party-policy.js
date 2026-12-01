@@ -925,17 +925,18 @@ function partyPayPackError(pay) {
       (row.party_extra_sek === null || (finite(row.party_extra_sek) && row.party_extra_sek >= 0)) &&
       (row.basis !== 'exact_total' || (finite(row.monthly_sek) && evidenceDayValid(row.as_of) && (row.party_extra_sek === null || row.party_extra_sek <= row.monthly_sek))) &&
       (row.reported_total === undefined || reportedValid(row.reported_total)) &&
+      (row.current_reported_total === undefined || reportedValid(row.current_reported_total)) &&
       (row.as_of === null || evidenceDayValid(row.as_of)) &&
       (row.basis !== 'undisclosed' || row.monthly_sek === null) && economicSourcesValid(row.sources,row.monthly_sek !== null || row.party_extra_sek !== null));
   return valid ? '' : 'Löneunderlaget har ogiltiga belopp, lönetyper, komponenter eller källor. Inga lönesummor antas.';
 }
-function reportedPartyPay(row) { return row?.reported_total || (row?.basis === 'exact_total' ? row : null); }
+function reportedPartyPay(row) { return row?.current_reported_total || row?.reported_total || (row?.basis === 'exact_total' ? row : null); }
 function renderPartyPay() {
   const host = $('economy-pay'),pay = evidence?.economy?.pay,error = partyPayPackError(pay);
   host.replaceChildren();
   if(error){economicError(host,error);return;}
-  host.append(el('h4','Senast källbelagda totaler · inklusive partilön'),
-    el('p','Historiska bruttoersättningar, inte bekräftade löner idag. Varje belopp har sitt publiceringsdatum. Offentligt arvode och partiersättning ingår redan i totalen.','notice'),
+  host.append(el('h4','Senast källbelagda löneuppgifter'),
+    el('p','Brutto per månad före skatt och gåvor/skatt till parti. En redovisad totalsumma visas där källan anger den; offentligt arvode och partiersättning summeras inte en gång till. Saknat partitillägg är okänt, inte noll. Publiceringsdatum och avgränsningar visas per person.','notice'),
     el('p',`Ledarrader: ${selectionLabel()}. Olika datum jämförs inte i en gemensam löneranking.`,'selection-scope'));
   const payLeaders = CODES.filter(isPartyVisible).flatMap(code => pay.leaders.filter(row => row.party === code));
   if(payLeaders.length) {
@@ -945,9 +946,9 @@ function renderPartyPay() {
     const rows = payLeaders.map(row => {
       const total = reportedPartyPay(row);
       return {key:`${row.party}:${row.name}`,code:row.party,label:row.name,value:total?.monthly_sek ?? row.monthly_sek,
-        style:total ? 'solid' : 'hollow',note:total ? `Publicerad total ${total.as_of}` : row.basis === 'undisclosed' ? 'Total ej redovisad' : `Bara befattningsarvode · ${row.as_of || 'datum saknas'}`};
+        style:total ? 'solid' : 'hollow',note:total ? `Publicerad löneuppgift ${total.as_of}` : row.basis === 'undisclosed' ? 'Total ej redovisad' : `Bara befattningsarvode · ${row.as_of || 'datum saknas'}`};
     });
-    host.append(dotScale(rows,{min:0,max:top,ticks,unit:'kr',digits:0,key:'economy:pay-dots',label:'Brutto per månad · ● daterad total med partilön · ○ bara offentligt befattningsarvode'}),
+    host.append(dotScale(rows,{min:0,max:top,ticks,unit:'kr',digits:0,key:'economy:pay-dots',label:'Brutto per månad · ● daterad löneuppgift · ○ bara offentligt befattningsarvode'}),
       el('p',`Alfabetisk partiordning, inte en löneranking. Skalstrecken är offentliga referensarvoden: ${pay.roles.map(row => `${row.name} ${money(row.monthly_sek)}`).join(' · ')}. De räknar inte upp historiska totaler; saknat belopp ritas inte som noll.`,'meta'));
   }
   const citationCell = (row,key) => {const cell = el('div');economicSources(cell,row.sources,key);return cell;};
@@ -956,18 +957,19 @@ function renderPartyPay() {
     if(!leaders.length)return [[brand(code).name,'Total ej verifierad','—','—','—','Inget individuellt löneunderlag i paketet.','—']];
     return leaders.map((row,index) => {
       const total = reportedPartyPay(row);
+      const previous = row.current_reported_total ? row.reported_total || (row.basis === 'exact_total' ? row : null) : null;
       const officeComponent = total ? total.office_monthly_sek : row.basis === 'office_rate' ? row.monthly_sek : null;
       const partyComponent = total ? total.party_extra_sek : row.party_extra_sek;
-      const sources = [...new Map([...(total?.sources || []),...row.sources].map(source => [source.url,source])).values()];
+      const sources = [...new Map([...(total?.sources || []),...(previous?.sources || []),...row.sources].map(source => [source.url,source])).values()];
       return [`${brand(code).name} · ${row.name}`,
-        total ? `${money(total.monthly_sek)} · redovisad total` : `${money(row.monthly_sek)} · befattningsarvode, inte total lön`,
+        total ? `${money(total.monthly_sek)} · redovisad löneuppgift` : `${money(row.monthly_sek)} · befattningsarvode, inte total lön`,
         money(officeComponent),money(partyComponent),
         total?.as_of || row.as_of || 'Datum ej verifierat',
-        `${row.role}. ${total ? total.note + ' ' : ''}${row.note}`,
+        `${row.role}. ${total ? total.note + ' ' : ''}${previous ? `Tidigare rapport: ${money(previous.monthly_sek)}/mån · ${previous.as_of}. ` : ''}${row.note}`,
         citationCell({sources},`economy:leader:${code}:${index}`)];
     });
   });
-  host.append(table('Partiledare / språkrör · komponenterna ingår redan i redovisade totaler',['Parti / företrädare','Senast belagda total / månad','Offentligt arvode','Partiersättning','Datum','Avgränsning','Källor'],rows));
+  host.append(table('Partiledare / språkrör · senaste redovisade löneuppgift',['Parti / företrädare','Rapporterad lön / månad','Offentligt arvode','Partiersättning','Datum','Avgränsning','Källor'],rows));
   host.append(table('Offentliga uppdrag · publicerad bruttoersättning per månad, inte en individuell total lön',['Uppdrag','Brutto/månad','Gäller från','Avgränsning','Källor'],pay.roles.map(row => [
     row.name,money(row.monthly_sek),row.effective_from,row.note,citationCell(row,`economy:pay-role:${row.id}`)
   ])));
@@ -975,7 +977,7 @@ function renderPartyPay() {
   method.dataset.focusKey = 'economy:pay-method';methodSummary.dataset.focusKey = 'economy:pay-method:summary';
   method.append(methodSummary,el('p',pay.method));host.append(method);
 }
-const financialInterestKinds = {holding:'Ägaruppgift',board:'Styrelse / organ',employment:'Tidigare yrkesroll',fee:'Redovisat arvode'};
+const financialInterestKinds = {holding:'Ägaruppgift',property:'Bostad / fastighet',income:'Inkomst & kapital',board:'Styrelse / organ',employment:'Tidigare yrkesroll',fee:'Redovisat arvode'};
 const financialInterestStates = {
   historical:{label:'Historisk uppgift',summaryOne:'historisk post',summaryMany:'historiska poster'},
   source_reported:{
@@ -1013,10 +1015,10 @@ function leaderFinancePackError(pack) {
 
 function renderLeaderFinances() {
   const host = $('leader-finances'),coverage = $('leader-finances-coverage'),
-    coverageMetrics = $('leader-finances-coverage-metrics'),coverageLimits = $('leader-finances-coverage-limits'),
+    coverageMetrics = $('leader-finances-coverage-metrics'),coverageLimits = $('leader-finances-coverage-limits'),mix = $('leader-finance-mix'),
     filter = $('leader-finance-kind'),search = $('leader-finance-search'),status = $('leader-finance-status'),
     pack = evidence?.economy?.leader_finances,error = leaderFinancePackError(pack);
-  host.replaceChildren();
+  host.replaceChildren();mix.replaceChildren();
   const unavailable = message => {
     coverage.hidden = true;coverageMetrics.replaceChildren();coverageLimits.textContent = '';
     filter.disabled = true;filter.replaceChildren(new Option('Filter inte tillgängligt','all'));search.disabled = true;
@@ -1039,6 +1041,12 @@ function renderLeaderFinances() {
     metric.dataset.financeCoverage = key;count.dataset.financeCoverageValue = key;
     metric.append(el('span',label),count,el('span',note,'meta'));coverageMetrics.append(metric);
   });
+  Object.entries(financialInterestKinds).forEach(([kind,label]) => {
+    const count = pack.profiles.reduce((sum,p) => sum + p.interests.filter(item => item.kind === kind).length,0);
+    const row = el('li'),track = el('span',undefined,'finance-mix-track'),fill = el('span');
+    track.setAttribute('aria-hidden','true');fill.style.width = `${interestCount ? 100*count/interestCount : 0}%`;
+    track.append(fill);row.append(el('span',label),track,el('strong',String(count)));mix.append(row);
+  });
   coverageLimits.textContent = `${pack.profiles.filter(profile => profile.net_worth).length} verifierade personliga nettoförmögenheter · ${pack.profiles.filter(profile => profile.declaration).length} inhämtade personliga intresseutdrag. Individuella förmånsuttag redovisas bara när de är verifierade. Saknade uppgifter är inte noll; olika täckning är inte en skillnad i hederlighet.`;
   const people = CODES.filter(isPartyVisible).flatMap(party => currentLeaderNames(party).map(name => ({party,name,
     profile:pack.profiles.find(row => row.party === party && row.name === name)})));
@@ -1059,9 +1067,7 @@ function renderLeaderFinances() {
   filter.value = leaderFinanceKind;
   const visiblePeople = matchingPeople.filter(person => !person.profile || leaderFinanceKind === 'all' ||
     searchedInterests(person).some(item => item.kind === leaderFinanceKind));
-  host.append(curatedAge(pack.reviewed_at),
-    el('p',`${people.length} ledare / språkrör · Verifierade nettoförmögenheter: ${people.filter(person => person.profile?.net_worth).length} · Inhämtade intresseutdrag: ${people.filter(person => person.profile?.declaration).length}. Urval: ${selectionLabel()}.`,'selection-scope'),
-    el('p','Okänd förmögenhet är inte noll. Historiska arvoden och ägaruppgifter räknas inte upp till dagens värden eller in i månadslönen. Typurval visar bara personer med en källbelagd post av typen; dolda profiler betyder inte att intressen saknas.','notice'));
+  host.append(curatedAge(pack.reviewed_at));
   const visibleCount = visiblePeople.length,
     {entryCount,statusCounts} = visiblePeople.reduce((totals,person) => {
       const interests = searchedInterests(person).filter(item =>
@@ -1104,26 +1110,38 @@ function renderLeaderFinances() {
         ? `${typeSummary} · läs period och avgränsning`
         : '0 källbelagda poster · läs period och avgränsning'
       : `${interestItems.length} poster i ${financialInterestKinds[leaderFinanceKind].toLowerCase()} · ${profile.interests.length} totalt`;
-    const periodSummary = leaderFinanceKind === 'all' && interestItems.length
-      ? `Periodtexter i posterna: ${interestItems.map(item => item.period).join('; ')}`
-      : null;
+    const publicFigures = interestItems.filter(item =>
+      ['property','holding'].includes(item.kind) &&
+      /\d[\d .,\u00a0]*(?:(?:mkr|kr)\b|miljon(?:er)?\s*kr\b)/i.test(item.title) &&
+      !/utdelning/i.test(item.title)
+    );
     card.id = `ledarekonomi-${profile.id}`;card.dataset.leaderFinance = profile.id;
     card.dataset.financeParty = party;card.dataset.focusKey = key;summary.dataset.focusKey = `${key}:summary`;
     identity.append(el('strong',name),el('span',brand(party).name,'meta'));
-    if(query && !nameMatches({name}))identity.append(el('span',
-      `Matchande poster: ${interestItems.map(item => item.title).join('; ')}`,'meta leader-finance-match-summary'));
-    identity.append(el('span',`Nettoförmögenhet · ${profile.net_worth ? money(profile.net_worth.amount_sek) : 'ej verifierad'}`,'leader-finance-preview'),
-      el('span',recordSummary,'meta leader-finance-type-summary'));
-    if(periodSummary)identity.append(el('span',periodSummary,'meta leader-finance-period-summary'));
-    if(statusSummary)identity.append(el('span',statusSummary,'meta leader-finance-status-summary'));
-    summary.append(mark(party,false),identity);
-    const body = el('div',undefined,'leader-finance-body'),overview = el('div'),interests = el('div');
+    summary.append(mark(party),identity);
+    if((query && !nameMatches({name})) || leaderFinanceKind !== 'all'){
+      summary.append(el('span',`Matchande poster: ${interestItems.map(item => item.title).join('; ')}`,'leader-finance-match-summary'));
+    } else {
+      const preview = el('span',undefined,'leader-finance-preview');
+      if(publicFigures.length){
+        preview.append(el('span','Rapporterade belopp · inte nettovärde','finance-preview-label'));
+        publicFigures.slice(0,2).forEach(item => {
+          const fact = el('span',undefined,'finance-preview-fact'),[subject,...values] = item.title.split(' · ');
+          if(values.length)fact.append(el('span',subject));
+          fact.append(el('strong',values.length ? values.join(' · ') : subject),el('small',item.period));
+          preview.append(fact);
+        });
+      } else preview.append(el('span','Inga beloppsatta bostads- eller innehavsuppgifter i källorna','meta'));
+      summary.append(preview);
+    }
+    summary.append(el('span',`${interestItems.length} ${interestItems.length === 1 ? 'post' : 'poster'} med källor`,'finance-card-footer'));
+    const body = el('div',undefined,'leader-finance-body'),overview = el('div');
     overview.append(el('h4','Förmögenhet & insyn'));
     const facts = el('dl',undefined,'leader-finance-facts');
     for(const [label,value,className] of [
       ['Rapporterad bruttoersättning',reportedPay ? `${money(reportedPay.monthly_sek)} / månad · ${reportedPay.as_of}` :
         payError ? 'Ogiltigt löneunderlag' : 'Ingen verifierad total','leader-reported-pay'],
-      ['Nettoförmögenhet',profile.net_worth ? money(profile.net_worth.amount_sek) : 'Ej verifierad','leader-net-worth'],
+      ['Nettoförmögenhet',profile.net_worth ? money(profile.net_worth.amount_sek) : 'Kan inte beräknas: skulderna är inte offentliga','leader-net-worth'],
       ['Personligt intresseutdrag',profile.declaration ? `Källbelagt ${profile.declaration.as_of}` : 'Inte inhämtat','leader-declaration'],
       ['Individuella förmånsuttag','Ej verifierade','leader-benefit-receipts']
     ])facts.append(el('dt',label),el('dd',value,className));
@@ -1145,14 +1163,24 @@ function renderLeaderFinances() {
     overview.append(benefits);
     const interestSection = el('div',undefined,'leader-finance-interest-list');
     interestSection.append(el('h4',leaderFinanceKind === 'all' ? 'Ägande, uppdrag & tidigare ersättningar' : financialInterestKinds[leaderFinanceKind]));
+    interestSection.append(el('p',recordSummary,'meta leader-finance-type-summary'));
+    if(statusSummary)interestSection.append(el('p',statusSummary,'meta leader-finance-status-summary'));
     if(!interestItems.length)interestSection.append(el('p','Inga enskilda intresseposter har verifierats i detta urval. Det betyder inte att innehav eller sidouppdrag saknas.','empty'));
     const list = el('ul',undefined,'leader-finance-interests');
     interestItems.forEach(item => {
       const index = profile.interests.indexOf(item);
       const row = el('li');row.dataset.financeKind = item.kind;row.dataset.financeState = item.status;
+      if(['property','holding'].includes(item.kind)){
+        row.classList.add('leader-finance-interest--asset');
+        row.append(el('span','Tillgångsuppgift · inte nettovärde','leader-finance-asset-label'));
+      }
       row.append(el('span',`${financialInterestKinds[item.kind]} · ${financialInterestStates[item.status].label}`,'evidence-badge'),
         el('h5',item.title),el('p',item.period,'meta'),el('p',item.text));
-      economicSources(row,item.sources,`${key}:interest:${index}`);list.append(row);
+      const sources = el('details',undefined,'finance-record-sources'),sourceKey = `${key}:interest:${index}`,
+        toggle = el('summary',item.sources.length === 1 ? 'Läs källan' : `Läs källorna (${item.sources.length})`);
+      toggle.setAttribute('aria-label',`${toggle.textContent}: ${item.title}`);
+      sources.dataset.focusKey = `${sourceKey}:sources`;toggle.dataset.focusKey = `${sourceKey}:sources:summary`;
+      sources.append(toggle);economicSources(sources,item.sources,sourceKey);row.append(sources);list.append(row);
     });
     interestSection.append(list);body.append(overview,interestSection);card.append(summary,body);grid.append(card);
   });

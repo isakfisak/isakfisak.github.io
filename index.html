@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-01T12:53:37.086117+00:00">
+<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-01T18:58:09.462211+00:00">
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://www.socialdemokraterna.se https://www.mp.se https://www.sd.se; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; connect-src &#x27;self&#x27;">
   <meta name="referrer" content="no-referrer">
@@ -91,6 +91,7 @@
       <div class="controls"><label for="opinion-range">Visa sedan</label><select id="opinion-range"><option value="2022" selected>Valet 2022</option><option value="2026">Valet 2026</option><option value="2018">Valet 2018</option><option value="all">Hela underlaget</option></select><button id="range-value" type="button" title="Återställ till valet 2022">Valet 2022</button></div>
       <p id="poll-method" class="meta">Opinionsunderlag saknas ännu.</p>
       <details id="poll-method-disclosure"><summary>Metod och begrepp · trend, felmarginal och 4 %-spärren</summary><p id="poll-method-body" class="meta"></p>
+        <p><strong>Valet 2014.</strong> Välj ”Hela underlaget” för att se valresultatet den 14 september som diamanter, inte som en mätning. L hette då Folkpartiet liberalerna (FP). Andelarna avser alla 6&nbsp;231&nbsp;573 giltiga röster, även de på FI (3,12 %) och övriga partier (0,97 %). <a href="https://historik.val.se/val/val2014/slutresultat/R/rike/" target="_blank" rel="noopener noreferrer">Valmyndigheten: slutliga röster</a> · <a href="https://historik.val.se/val/val2014/slutresultat/R/rike/valda.html" target="_blank" rel="noopener noreferrer">349 mandat</a></p>
         <p><strong>Procentenheter (pp)</strong> är skillnaden mellan två andelar. Ett parti som går från 20 till 22 procent ökar med 2 procentenheter — men med 10 procent av sitt tidigare stöd.</p>
         <p><strong>Felmarginal</strong> är institutets egen angivna osäkerhet för en mätning, i procentenheter. En mätning bygger på ett urval och är en skattning, inte ett exakt värde; en förändring inom felmarginalen behöver inte vara en verklig förändring.</p>
         <p><strong>4 %-spärren:</strong> i riksdagsvalet får bara partier med minst 4 procent av rösterna i hela landet del av mandaten. Ett parti under spärren kan ändå få fasta mandat i en valkrets där det fått minst 12 procent. En opinionsmätning avgör inte vem som kommer in. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/" target="_blank" rel="noopener noreferrer">Regeringsformen 3 kap. 7 §</a> · <a href="#power-rules" class="history-link">Så fördelas mandaten</a></p>
@@ -234,12 +235,14 @@
       <h3>Vad tjänar företrädarna?</h3>
       <p>Bruttoersättning för ett offentligt uppdrag är inte automatiskt partiledarens totala lön. Partitillägg redovisas separat när de är belagda; okänt är inte noll. Vanligt partimedlemskap ger inte i sig en lön. Kommunala och regionala arvoden bestäms lokalt.</p>
       <div id="economy-pay"></div>
-      <div class="knowledge-part">
+      <div class="knowledge-part finance-atlas">
+        <p class="eyebrow">Privatekonomi / personregister</p>
         <h3 id="leader-finances-title" tabindex="-1">Ledarnas tillgångar, förmåner & sidouppdrag</h3>
-        <p>Personliga intressen är inte partiets kapital. Läs daterade ägaruppgifter, styrelseuppdrag och andra roller — utan att göra dem till en förmögenhets- eller korruptionsranking.</p>
+        <p class="finance-intro">Vad äger ledarna, vilka uppdrag har de haft och vad går att belägga? Ett bostadsvärde gäller bostaden, en omsättning gäller bolaget. Ingetdera visar vad personen har kvar efter skulder.</p>
         <div id="leader-finances-coverage" hidden>
           <h4 id="leader-finances-coverage-title">Källornas täckning · hela underlaget</h4>
           <div id="leader-finances-coverage-metrics" class="knowledge-metrics" role="group" aria-labelledby="leader-finances-coverage-title"></div>
+          <figure class="finance-mix"><figcaption>Vad handlar posterna om? <span class="meta">Andel av alla intresseposter · antal till höger</span></figcaption><ul id="leader-finance-mix"></ul></figure>
           <p id="leader-finances-coverage-limits" class="notice"></p>
           <p class="meta">Originalkällor: <a href="#leader-finance-records-title" class="history-link" data-focus-key="economy:finance:coverage:profiles">personprofilerna</a> · <a href="#leader-benefit-rules" class="history-link" data-focus-key="economy:finance:coverage:rules">förmånsreglerna</a>.</p>
         </div>
@@ -297,6 +300,10 @@
       </div>
       <div id="integrity-summary"></div>
       </div></div>
+      <h3 id="local-audit-title" tabindex="-1">Kommuner och regioner · vad fann revisorerna 2024?</h3>
+      <p>En bredare bild än ärendena ovan: samtliga kommuner och regioner skickade revisionsberättelser och fullmäktigeprotokoll till SKR för verksamhetsåret 2024. Revisorerna riktade <strong>57 anmärkningar i 37 kommuner</strong> och <strong>3 i 2 regioner</strong>. En kommun kan alltså ha flera anmärkningar.</p>
+      <p>Fullmäktige ställde sig bakom 33 av de 60 anmärkningarna och riktade ytterligare 6 på eget initiativ. Ansvarsfrihet är en separat fråga: revisorerna avstyrkte ansvarsfrihet för 12 styrelser eller nämnder; fullmäktige vägrade den i 4 av fallen. Detta är inte brottmålsdomar eller en fördelning av skuld per parti.</p>
+      <p class="meta">Gemensam bakgrund oavsett partifilter. För ett enskilt beslut, jämför revisionsberättelsen med fullmäktiges protokoll. <a href="https://extra.skr.se/download/18.2af7e1fe199fff01ad183b1e/1762511444627/Ansvarspr%C3%B6vning%20%C3%A5r%202024.pdf#page=3" target="_blank" rel="noopener noreferrer">SKR · Ansvarsprövning av år 2024, tabell 1–2</a> · <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kommunallag-2017725_sfs-2017-725/" target="_blank" rel="noopener noreferrer">Kommunallagen, 5 kap. 24 § och 12 kap.</a></p>
       <details id="integrity-comparisons"><summary>Jämförelser · topplistor och partitabell</summary>
       <h3 id="integrity-toplist-title" tabindex="-1">Topplista · dokumenterade ansvarsutfall</h3>
       <p class="notice">Även granskningar och misstankar räknas i ärendelistan; fällande domar och formell kritik har egna listor. Upprepade ärenden kan motivera närmare granskning, men detta ofullständiga urval mäter inte sannolikheten för korruption. Partistorlek, tid vid makten och granskningens omfattning skiljer sig. Läs alltid utfallet, även frianden och nedläggningar.</p>
@@ -320,6 +327,7 @@
         <p class="notice"><strong>Ett ärenderegister, inte ett moraliskt betyg.</strong> En anklagelse är inte en dom. Tillsynskritik är inte en brottmålsdom, och ändrad politik eller ett brutet löfte är inte i sig korruption. Registret kan inte avgöra dolda motiv eller vem som ”arbetar för sig själv”.</p>
         <p>Rättsligt läge gäller det angivna källdatumet, inte automatiskt idag. En nedlagd utredning bevisar inte att en handling är laglig; frånvaro av dom är inte en friande dom. Överklaganden och senare rättelser kan saknas. Ärendena sorteras efter senast belagda källdatum, inte allvarlighetsgrad.</p>
         <p>Etiska frågor återges med avsändare och bemötande. Kopplingen gäller dokumenterad roll och partitillhörighet vid händelsen, inte kollektiv skuld. Inga person- eller partipoäng viktas fram ur nyhetsvolym.</p>
+        <p>För nya regionala och kommunala fall används samma urvalsregel för alla partier: en tydligt attribuerbar företrädare eller roll, daterat primärunderlag eller en identifierbar formell granskning, dokumenterat utfall, tillgängligt bemötande och tydliga begränsningar. Anklagelser, granskningar, utredningar och domar hålls isär; osäker identitet eller status lämnas som en forskningslucka. Inga fallkvoter eller slutsatser om förekomst används.</p>
         <p>Detta är ett manuellt granskat historiskt urval, inte en automatisk inventering av Sveriges kommuner och regioner. Se även <a href="#party-policy">partiernas besked, motioner och registrerade röster</a> för andra underlag om deras arbete.</p>
       </details>
       <div id="authorities" aria-labelledby="authorities-title">
@@ -394,6 +402,7 @@
             <button type="button" id="media-editorial-reset">Senaste nyhetsmätningen</button>
             <p id="media-editorial-status" class="meta" role="status" aria-atomic="true">Rapporter laddas…</p>
             <div id="media-editorial-view" aria-labelledby="media-editorial-title"></div>
+            <p><strong>Vilka frågor syntes 2024?</strong> I Verians helårsmätning kom lag och ordning på första plats och utrikespolitik på andra. EU och EMU gick från åttonde plats 2023 till tredje 2024. Rangtalen gäller ämnenas genomslag i nyhetsmedier, inte partiernas väljarstöd eller väljarnas viktigaste frågor. Underlaget 2024 var 461&nbsp;000 artiklar och eterinslag. <a href="https://www.veriangroup.com/hubfs/SE/Mediem%C3%A4taren/2024/FY_2024.pdf#page=7" target="_blank" rel="noopener noreferrer">Verian · Mediemätaren 2024, s. 7–8</a></p>
           </div>
           <div class="category-comparison">
             <h4 id="media-social-title">Sociala medier · publicerade index</h4>
@@ -525,7 +534,8 @@
       </details>
       <details id="method-storage" class="method-reference"><summary>Lokal lagring och uppdatering</summary>
       <p>”NY” jämför tillgängliga dataposters identitet och slutsatsinnehåll med ditt föregående besök. Första besöket har ingen jämförelse. Besökstid, post-ID:n och tidigare slutsatser sparas bara i localStorage på denna lokala adress; inga besöksuppgifter skickas till insamlaren.</p>
-      <p>Lokala svar läses var 15:e sekund. Insamling sker bara när serverprocessen körs. Vid källfel behålls tidigare data med sin ursprungliga hämtningstid. Svar äldre än 30 minuter märks. Historiska CHES-vågor ändras inte av fel i levande källor.</p>
+      <p>Den lokala appen läser insamlarens svar var 15:e sekund medan serverprocessen körs. Den publicerade webbplatsen visar i stället en ögonblicksbild. En synlig flik kontrollerar var femte minut om en ny bild har publicerats; den hämtar inte nya observationer från originalkällorna.</p>
+      <p>Vid källfel kan ett tidigare svar visas med sin ursprungliga hämtningstid. Svar äldre än 30 minuter märks. En ny publicering gör inte en äldre observation färsk. Historiska CHES-vågor påverkas inte av fel i levande källor.</p>
       </details>
       <details id="method-material" class="method-reference"><summary>Material och rättigheter</summary>
       <p>Diagram använder partibokstäver och dokumenterade färger. Partikorten visar officiella symboler från kontextfilen. Fem symboler lagras lokalt; S, MP och SD kan hämtas direkt från tre officiella partivärdar. Det innebär att din webbläsare kontaktar dessa värdar utan referer. Ingen bildproxy eller logotypcache i projektet används. En blockerad bild ersätts av partibokstäver.</p>

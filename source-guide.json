@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-11-28",
+  "reviewed_at": "2026-12-01",
   "sources": [
     {
       "name": "Kolada / RKA",
@@ -8,6 +8,30 @@
       "access": "Integrerad statistik",
       "description": "Sökbara nyckeltalsdefinitioner och valbara tidsserier för kommuner, regioner och riket. Underliggande statistikproducent anges i respektive definition.",
       "limit": "Katalogens storlek är inte antalet importerade värden. Nullvärden, källflaggor och rader som markerats raderade behålls. Tjänsten är inget officiellt samarbete med RKA."
+    },
+    {
+      "name": "Valmyndigheten · svenska valresultat",
+      "topic": "Valdeltagande, röster, mandat, kommunval och regionval",
+      "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data",
+      "access": "Extern valstatistik och rådata",
+      "description": "Välj valår och valtyp för att hitta valresultat, personröster och mandat. Rådata för 2026 och för tidigare val har separata ingångar.",
+      "limit": "Valresultat visar hur rösterna fördelades, inte vilka personer eller väljargrupper som röstade på ett visst parti. Skilj slutresultat från preliminära siffror."
+    },
+    {
+      "name": "Kammarkollegiet · partiers intäktsredovisningar",
+      "topic": "Partifinansiering, bidrag, intäkter, lokal och regional insyn",
+      "url": "https://www.kammarkollegiet.se/vara-tjanster/insyn-i-partiers-finansiering/hitta-statistik-pa-redovisade-intakter",
+      "access": "Externt register över inlämnade redovisningar",
+      "description": "Läs vad den redovisande aktören har uppgett. Portalen skiljer redovisningar enligt 2014 års lag från dem enligt 2018 års lag och omfattar även lokala och regionala aktörer.",
+      "limit": "Intäkter under en period är inte eget kapital, kampanjutgifter eller en företrädares privata förmögenhet. En utebliven träff belägger inte noll kronor."
+    },
+    {
+      "name": "IFAU · forskningsrapporter",
+      "topic": "Arbetsmarknad, socialförsäkring, skola och effektutvärdering",
+      "url": "https://www.ifau.se/Forskning/Publikationer/Rapporter/",
+      "access": "Externt forskningsarkiv",
+      "description": "Hitta svenska studier efter ämne och utgivningsår. Fulltexten anger vilken insats, vilka grupper och vilka utfall forskarna undersökte.",
+      "limit": "Ett resultat för en tidigare reform visar inte automatiskt vad ett nytt partiförslag skulle få för effekt."
     },
     {
       "name": "Sveriges riksdag",

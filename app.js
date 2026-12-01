@@ -20,7 +20,7 @@ let revision = '', loading = false, pollView = null, autoRefreshPaused = snapsho
 let initialLoadComplete = false;
 let initialNavigation = true;
 let selectionNotice = '';
-let snapshotCheckBusy = false;
+let snapshotCheckBusy = false, snapshotLoadComplete = false;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function el(tag, text, cls) {
@@ -933,26 +933,95 @@ function latestTrend(code) {
   return trends().filter(t => finite(t.shares?.[code]) && t.houses?.[code] >= 2).at(-1) || null;
 }
 function election(year) { return context?.elections?.find(e => e.year === year); }
+/* Read-only projection for older publications. Do not rewrite the snapshot, its
+   timestamps or inventory completeness. A matching day is never an identity. */
+function reconcileGovernmentSnapshot(raw, curated) {
+  const source = raw?.sources?.votes, data = source?.data, trials = data?.pm_votes;
+  if (data?.riksmote !== '2026/27' || !Array.isArray(trials)) return raw;
+  const events = (curated?.timeline || []).filter(e => e.kind === 'vote' && e.scheduled === false &&
+    typeof e.candidate === 'string' && e.candidate && /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(e.vote_id) &&
+    /^he19\d{4}-\d+$/.test(e.document_id) && e.date === e.source?.date && e.date === e.vote_source?.date &&
+    /^https:\/\/www\.riksdagen\.se\/sv\/aktuellt\/aktuelltnotiser\/[^?#]+\/$/.test(e.source.url) &&
+    e.vote_source.url === `https://www.riksdagen.se/sv/dokument-och-lagar/dokument/omrostning/omrostning-provning-av-talmannens-forslag-till_${e.document_id}/`);
+  const api = e => `https://data.riksdagen.se/votering/${e.vote_id}.json`;
+  const same = (v,e) => v?.id === e.vote_id && v.document_id === e.document_id && v.date === e.date &&
+    v.candidate === null && v.status === 'candidate_unverified' && v.source_url === api(e) &&
+    ['yes','no','abstain','absent'].every(k => Number.isInteger(e.totals?.[k]) && v.totals?.[k] === e.totals[k]) &&
+    v.rejected === (e.totals.no >= 175);
+  const links = events.filter(e => !data.pm_discovery?.documents?.[e.document_id]?.candidate_evidence_conflict &&
+    events.filter(a => a.vote_id === e.vote_id || a.document_id === e.document_id).length === 1 &&
+    trials.some(v => same(v,e)) && trials.every(v => (v.id !== e.vote_id && v.document_id !== e.document_id) || same(v,e)));
+  if (!links.length) return raw;
+  const enrich = v => {
+    const e = links.find(e => same(v,e));
+    return e ? {...v,candidate:e.candidate,status:'classified',source_url:e.source.url} : v;
+  };
+  const resolved = trials.map(enrich);
+  // Only fold duplicates proven to be the very same reviewed vote.
+  const seen = new Set(), pm_votes = resolved.filter(v => {
+    if (!links.some(e => e.vote_id === v.id)) return true;
+    if (seen.has(v.id)) return false;
+    seen.add(v.id); return true;
+  });
+  const parties = Object.fromEntries(Object.entries(data.parties || {}).map(([code,p]) => [code,
+    !Array.isArray(p.pm_votes) ? p : {...p,pm_votes:p.pm_votes.map(v => {
+      // Per-party summaries have only the vote UUID; require the confirmed
+      // parent trial AND its original API link and day. Never join on party.
+      const e = links.find(e => v.id === e.vote_id && (!v.document_id || v.document_id === e.document_id) &&
+        v.date === e.date && v.source_url === api(e) && v.candidate === null);
+      return e ? {...v,candidate:e.candidate,source_url:e.source.url} : v;
+    })}
+  ]));
+  const discovery = data.pm_discovery;
+  const onlyNamedGap = !source.error && data.complete === true && !data.coverage?.error && discovery?.warnings?.length > 0 &&
+    discovery.warnings.every(w => links.some(e => {
+      const d = discovery.documents?.[e.document_id];
+      return w.id === e.vote_id && w.document_id === e.document_id && w.source_url === api(e) &&
+        d?.id === w.id && d.date === e.date && d.status === 'candidate_unverified' && d.error === w.error &&
+        d.method === 'primary_vote_metadata' && w.error === 'Statsministerprövningens typ och datum är verifierade, men primärmetadata namnger inte entydigt kandidaten.';
+    }));
+  const votes = {...source,data:{...data,pm_votes,pm_latest:enrich(data.pm_latest),parties,
+    ...(onlyNamedGap ? {reviewed_candidate_only_gap:true} : {})}};
+  let scenarios = raw.scenarios;
+  if (scenarios?.proposal_status === 'completed_unattributed' && links.some(e =>
+    same(scenarios.completed_vote,e) && e.candidate === scenarios.candidate)) {
+    scenarios = {...scenarios,proposal_status:'completed',completed_vote:enrich(scenarios.completed_vote),
+      error:'Prövningen är genomförd. Tidigare röstbesked är inte ett aktuellt scenario.'};
+  }
+  return {...raw,sources:{...raw.sources,votes},scenarios};
+}
 function recordedPMVotes() {
   const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
   return (state?.sources?.votes?.data?.pm_votes || []).filter(v => v.date <= today);
 }
+function completedDecisionDay(gov) {
+  return gov?.status === 'completed' ? context?.timeline?.filter(e => e.kind === 'vote' && !e.scheduled).at(-1)?.date : null;
+}
 function formationEvents() {
   const events = [...(context?.timeline || [])];
   for (const vote of recordedPMVotes()) {
-    const found = events.findIndex(e => e.kind === 'vote' && day(e.date) === vote.date && e.candidate === vote.candidate);
+    const found = events.findIndex(e => e.kind === 'vote' && day(e.date) === vote.date && e.candidate === vote.candidate &&
+      (e.vote_id || e.document_id ? e.vote_id === vote.id && e.document_id === vote.document_id :
+        e.candidate && e.source?.url === vote.source_url));
     const event = {
-      date:vote.date,kind:'vote',candidate:vote.candidate,totals:vote.totals,party_votes:vote.party_votes,document_id:vote.document_id,
+      date:vote.date,kind:'vote',candidate:vote.candidate,totals:vote.totals,party_votes:vote.party_votes,document_id:vote.document_id,vote_id:vote.id,
       title:`${vote.rejected ? 'Förkastat' : 'Godkänt'} statsministerförslag · ${vote.candidate || 'kandidat ej primärverifierad'}`,
       text:`Registrerad prövning: ja ${vote.totals.yes}, nej ${vote.totals.no}, avstår ${vote.totals.abstain}, frånvarande ${vote.totals.absent}.${vote.candidate ? '' : ' Kandidaten framgår inte av verifierade primärmetadata och härleds inte från kalendern.'}`,
       source:{name:'Riksdagens registrerade prövning',url:vote.source_url,date:vote.date},scheduled:false,recorded_at:vote.as_of
     };
-    if(found>=0)events[found]={...events[found],totals:vote.totals,party_votes:vote.party_votes,document_id:vote.document_id,recorded_at:vote.as_of};
+    if(found>=0)events[found]={...events[found],totals:vote.totals,party_votes:vote.party_votes,document_id:vote.document_id,vote_id:vote.id,recorded_at:vote.as_of};
     else events.push(event);
   }
   const latest = recordedPMVotes().at(-1);
-  return events.map(e => e.scheduled && e.date === context?.government?.scheduled_vote && latest?.date >= context?.government?.source?.date ?
-    {...e,scheduled:false,title:`Tidigare aviserad plan · ${e.title}`,text:`${e.text} En senare registrerad prövning finns; planen återges historiskt, inte som nästa steg.`} : e);
+  const gov = context?.government, decision = completedDecisionDay(gov);
+  return events.map(e => {
+    if (!e.scheduled || !latest) return e;
+    if (e.date === gov?.scheduled_vote && latest.date >= gov.source?.date)
+      return {...e,scheduled:false,title:`Tidigare aviserad plan · ${e.title}`,text:`${e.text} En senare registrerad prövning finns; planen återges historiskt, inte som nästa steg.`};
+    if (decision && latest.date > decision && e.kind === 'government' && e.source.url === gov.source?.url)
+      return {...e,plan_needs_review:true,text:`${e.text} En senare prövning är registrerad. Tidplanen behöver ny bekräftelse.`};
+    return e;
+  });
 }
 /* WP1 item 2 (O2): talmansförslag used of the constitutional four. Counts come from the dated context, raised (never
    lowered) by later recorded rejections; the dashed unit is the pending attempt, only while it is pending. */
@@ -969,7 +1038,7 @@ function rejectionCounter(gov, newerVote) {
   legend.setAttribute('aria-hidden', 'true');
   legend.append(fxMark(el('span', undefined, 'unit-swatch is-solid'), null), el('span', 'förkastat'));
   if (pending) legend.append(fxMark(el('span', undefined, 'unit-swatch is-dashed'), null), el('span', `förslag ${rejected + 1} väntar`));
-  legend.append(el('span', undefined, 'unit-swatch is-empty'), el('span', 'återstår'));
+  legend.append(el('span', undefined, 'unit-swatch is-empty'), el('span', !newerVote && gov.status === 'completed' ? 'inte förkastat' : 'återstår'));
   box.append(legend);
   if (recorded > (finite(given) ? given : 0)) box.append(el('p', 'Antalet inkluderar senare registrerade prövningar.', 'meta'));
   return box;
@@ -980,7 +1049,7 @@ function renderOverview() {
   $('government').replaceChildren();
   if (gov) {
     const latest = recordedPMVotes().at(-1);
-    const newer = latest && latest.date > gov.source?.date;
+    const newer = latest && latest.date > (completedDecisionDay(gov) || gov.source?.date);
     const statuses = { proposed: 'Förslag — inte tillträdd regering', caretaker: 'Övergångsregering', appointed: 'Utnämnd regering', serving: 'Tillträdd regering', completed: 'Statsministerförslag godkänt — ny regering inväntas' };
     const background = el('details',undefined,'government-background');
     background.dataset.focusKey = 'overview:government-background';
@@ -1003,22 +1072,23 @@ function renderOverview() {
     body.append(sourceChip(gov.source));
     if(typeof curatedAge === 'function')body.append(curatedAge(governmentCheckedAt));
     if (gov.caretaker) body.append(el('p',gov.caretaker.text,'meta'),sourceChip(gov.caretaker.source,'Övergångsregeringens bakgrund'));
-    const discovery = state?.sources?.votes?.data?.pm_discovery;
+    const voteData = state?.sources?.votes?.data;
+    const discoveryWarning = voteData?.reviewed_candidate_only_gap ? null : voteData?.pm_discovery?.warning;
     if(newer) {
       const status = latest.rejected ? 'Registrerat avslag' : 'Registrerat godkännande — tillträde ej verifierat';
       const current = el('div',undefined,'notice');
       // The dated background caveat lives in its own disclosure; the inventory gap qualifies this vote, so it sits here.
       current.append(el('strong',`${status}: ${latest.candidate || 'kandidat ej primärverifierad'}`),el('p',`${latest.date} · ja ${latest.totals.yes}, nej ${latest.totals.no}, avstår ${latest.totals.abstain}, frånvarande ${latest.totals.absent}.`));
-      if(discovery?.warning)current.append(el('p',discovery.warning,'meta error'));
+      if(discoveryWarning)current.append(el('p',discoveryWarning,'meta error'));
       current.append(sourceChip({url:latest.source_url,date:latest.date}),sourceBox(state.sources.votes,'speaker-vote'));
       background.append(...$('government').childNodes);
       $('government').append(current,background);
     } else $('government').append(background);
     const counter = rejectionCounter(gov, newer ? latest : null);
     // After a registered approval the rejection count is closed formation history, so it moves into the background.
-    if (counter && newer && !latest.rejected) background.append(counter);
+    if (counter && (newer ? !latest.rejected : gov.status === 'completed')) background.append(counter);
     else if (counter) background.before(counter);
-    if(!newer && discovery?.warning)$('government').append(el('p',`Identifiering av nya statsministerprövningar: ${discovery.warning}`,'error'));
+    if(!newer && discoveryWarning)$('government').append(el('p',`Identifiering av nya statsministerprövningar: ${discoveryWarning}`,'error'));
   } else unavailable($('government'), 'Verifierad regeringskontext saknas. Ingen äldre regering antas vara aktuell.');
   $('rule').replaceChildren();
   if (context?.rules) $('rule').append(el('p', context.rules.text), sourceChip(context.rules.source, 'Regeringsformen · mandat och regeringsbildning'), el('p', context.rules.sections.join(' · '), 'meta'));
@@ -1258,7 +1328,7 @@ function renderPolling() {
   $('range-value').textContent = $('opinion-range').value === '2022' ? $('opinion-range').selectedOptions[0].textContent : 'Återställ till valet 2022';
   $('poll-table').replaceChildren(table('Alla faktiska trendobservationer i valt intervall · % (minst två institut)', ['Datum', 'Mått', ...codes], [
     ...rows.map(r => [r.date, '30 d trend', ...codes.map(c => r.houses?.[c] >= 2 ? fmt(r.shares?.[c]) : '–')]),
-    ...elections.map(r => [r.date, `Val ${r.year}`, ...codes.map(c => fmt(r.shares?.[c]))])
+    ...elections.map(r => [r.date, `Val ${r.year}`, ...codes.map(c => fmt(r.shares?.[c], 2))])
   ]));
   renderLatestPolls(data?.polls || []);
   renderPollCurated();
@@ -1305,8 +1375,8 @@ function renderPolling() {
     elections.filter(e => finite(e.shares?.[code])).forEach(e => {
       const xx = x(e.date), yy = y(e.shares[code]);
       const diamond = svgEl('path', { d: `M${xx},${yy - 6}l6,6l-6,6l-6,-6Z`, fill: b.line });
-      selectableSvg(diamond, code, `${code}, faktiskt val ${e.year}: ${fmt(e.shares[code])} procent. Välj parti.`);
-      diamond.append(svgEl('title', {}, `${code}, faktiskt val ${e.year}: ${fmt(e.shares[code])} %`)); svg.append(diamond);
+      selectableSvg(diamond, code, `${code}, faktiskt val ${e.year}: ${fmt(e.shares[code], 2)} procent. Välj parti.`);
+      diamond.append(svgEl('title', {}, `${code}, faktiskt val ${e.year}: ${fmt(e.shares[code], 2)} %`)); svg.append(diamond);
     });
     const end = rows.filter(valid).at(-1);
     if (end) endLabels.push({ code, end, actualY: y(end.shares[code]) });
@@ -1480,6 +1550,7 @@ function renderPower() {
     if (event.totals) li.append(el('p', `Ja ${event.totals.yes} · nej ${event.totals.no} · avstår ${event.totals.abstain} · frånvarande ${event.totals.absent}`, 'meta'));
     if (event.totals) li.append(voteStrip(event));
     li.append(sourceChip(event.source));
+    if (event.vote_source) li.append(sourceChip(event.vote_source,'Kammarens röstprotokoll'));
     if (event.party_votes) {
       const details = el('details');
       details.append(el('summary', 'Röster per parti'), table(`${day(event.date)} · dokumenterade partiröster`, ['Parti', 'Ja', 'Nej', 'Avstår', 'Frånvarande'], parties().filter(c => event.party_votes[c] && isPartyVisible(c)).map(c => { const v = event.party_votes[c]; return [brand(c).name, v.yes, v.no, v.abstain, v.absent]; })));
@@ -1978,7 +2049,7 @@ function freshnessBoard(sources) {
 function renderMethods() {
   $('source-list').replaceChildren(...Object.values(state?.sources || {}).map(sourceBox));
   if (state?.sources && Object.keys(state.sources).length) $('source-list').prepend(freshnessBoard(state.sources));
-  $('source-list').append(el('p', `Regeringsstatus, tidslinje, valresultat och partifärger är manuellt granskade, senast ${context?.as_of || 'datum saknas'}. De uppdateras inte av insamlingsknappen.`, 'meta'));
+  $('source-list').append(el('p', `Regeringsstatus, tidslinje, valresultat och partifärger är manuellt granskade. Grundunderlag: ${context?.as_of || 'datum saknas'}. Regeringsstatus: ${context?.government?.verified_at || 'datum saknas'}. De uppdateras inte av insamlingsknappen.`, 'meta'));
   if (state?.cache_error) $('source-list').append(el('p', `Cachefel: ${state.cache_error}`, 'error'));
   $('licenses').replaceChildren();
   if (context?.color_source) $('licenses').append(safeLink(`Dokumenterade partifärger · ${day(context.color_source.retrieved_at)}`, context.color_source.url, 'source-chip'));
@@ -2493,7 +2564,7 @@ async function fetchJSON(path) {
     }
     if (!resource) throw new Error('Funktionen kräver den lokala insamlaren och finns inte på ögonblicksbilden.');
   }
-  const response = await fetch(resource, { cache: 'no-store' });
+  const response = await fetch(resource, { cache: 'no-store', signal: snapshotSite ? AbortSignal.timeout(60000) : undefined });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
   if (snapshotSite && ['/api/statistics/indicators','/api/documents'].includes(url.pathname)) {
@@ -2518,7 +2589,7 @@ async function fetchJSON(path) {
   }
   return data;
 }
-async function load() {
+async function load(advertisedAt) {
   if (loading) return;
   loading = true;
   try {
@@ -2526,17 +2597,31 @@ async function load() {
     const results = await Promise.allSettled([
       fetchJSON('/api/state'),
       fetchJSON('/context.json'),
-      !spectrum ? fetchJSON('/spectrum.json') : Promise.resolve(spectrum),
+      snapshotSite || !spectrum ? fetchJSON('/spectrum.json') : Promise.resolve(spectrum),
       fetchJSON('/evidence.json'),
       fetchJSON('/heritage.json')
     ]);
+    const reloadingSnapshot = snapshotSite && initialLoadComplete;
     initialLoadComplete = true;
+    if (snapshotSite) {
+      if (state) {
+        const failure = results.find(result => result.status === 'rejected');
+        if (failure) throw failure.reason;
+      }
+      if (results[0].status === 'fulfilled') {
+        const publication = results[0].value?.publication;
+        const current = state?.publication?.published_at || document.documentElement.dataset.publishedAt;
+        const minimum = Math.max(Date.parse(current), Date.parse(advertisedAt || current));
+        if (publication?.mode !== 'snapshot' || !(Date.parse(publication.published_at) >= minimum))
+          throw new Error('Publiceringsuppgifterna saknas eller är äldre än väntat');
+      }
+    }
     if (results[1].status === 'fulfilled') context = results[1].value;
     if (results[2].status === 'fulfilled') spectrum = results[2].value;
     if (results[3].status === 'fulfilled') evidence = results[3].value;
     if (results[4].status === 'fulfilled') heritage = results[4].value;
     heritageLoadError = results[4].status === 'rejected' ? results[4].reason.message : '';
-    if (results[0].status === 'fulfilled') state = results[0].value;
+    if (results[0].status === 'fulfilled') state = reconcileGovernmentSnapshot(results[0].value,context);
     const staticErrors = results.slice(1).flatMap((result,index) => result.status === 'rejected' ? [`${['context.json','spectrum.json','evidence.json','heritage.json'][index]}: ${result.reason.message}`] : []);
     if (typeof updatesConnected !== 'undefined') updatesConnected = results[0].status === 'fulfilled' && results[1].status === 'fulfilled' && results[3].status === 'fulfilled';
     const stale = Object.values(state?.sources || {}).map(s => !!s.fetched_at && Date.now() - Date.parse(s.fetched_at) > 1800000);
@@ -2555,7 +2640,12 @@ async function load() {
     }
     const statusText = `${state.refreshing ? 'Insamling pågår' : 'Senaste insamlingsrunda: ' + stamp(state.updated_at)} · ${errors} källfel${state.cache_error ? ' · cachefel' : ''}. ${snapshotSite ? 'Publicerat underlag, ingen liveinsamling.' : autoRefreshPaused ? 'Automatisk siduppdatering pausad.' : 'Lokal status uppdateras var 15:e sekund.'}${staticErrors.length ? ' Lokala källfiler kunde inte läsas; tidigare underlag behålls: ' + staticErrors.join('; ') : ''}${state.analytics_error ? ' Analysfel: ' + state.analytics_error : ''}`;
     if ($('status').textContent !== statusText) $('status').textContent = statusText;
+    if (snapshotSite) {
+      snapshotLoadComplete = !staticErrors.length;
+      if (snapshotLoadComplete && reloadingSnapshot) document.dispatchEvent(new Event('politix:snapshot-updated'));
+    }
   } catch (error) {
+    snapshotLoadComplete = false;
     const statusText = `Anslutningsfel: ${error.message}. Tidigare innehåll behålls; inget nytt källsvar antas.`;
     if ($('status').textContent !== statusText) $('status').textContent = statusText;
     $('refresh').disabled = false;
@@ -2568,19 +2658,16 @@ async function checkSnapshotPublication() {
   if (!snapshotSite || document.hidden || loading || snapshotCheckBusy) return;
   snapshotCheckBusy = true;
   try {
-    const response = await fetch(`index.html?publication-check=${Date.now()}`, {cache:'no-store'});
+    const response = await fetch(`index.html?publication-check=${Date.now()}`, {cache:'no-store', signal:AbortSignal.timeout(60000)});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     if (new URL(response.url).origin !== location.origin) throw new Error('Oväntad publiceringsadress.');
     const publishedPage = new DOMParser().parseFromString(await response.text(), 'text/html');
-    const incoming = publishedPage.documentElement.dataset.publishedAt;
-    const current = state?.publication?.published_at || document.documentElement.dataset.publishedAt;
-    if (!incoming || !current || !Number.isFinite(Date.parse(incoming)) ||
-        !Number.isFinite(Date.parse(current))) throw new Error('Publiceringstid saknas eller är ogiltig.');
-    if (Date.parse(incoming) <= Date.parse(current)) return;
-    await load();
-    const loaded = state?.publication?.published_at || document.documentElement.dataset.publishedAt;
-    if (loaded && Date.parse(loaded) > Date.parse(current))
-      document.dispatchEvent(new Event('politix:snapshot-updated'));
+    const advertisedAt = publishedPage.documentElement.dataset.publishedAt;
+    const incoming = Date.parse(advertisedAt);
+    const current = Date.parse(state?.publication?.published_at || document.documentElement.dataset.publishedAt);
+    if (!Number.isFinite(incoming) || !Number.isFinite(current)) throw new Error('Publiceringstid saknas eller är ogiltig.');
+    if (incoming < current || (incoming === current && snapshotLoadComplete)) return;
+    await load(advertisedAt);
   } catch (error) {
     console.warn('Publiceringen kunde inte kontrolleras; tidigare underlag behålls.', error);
   } finally { snapshotCheckBusy = false; }
@@ -2626,6 +2713,7 @@ if (!snapshotSite) setInterval(refreshAutomatically, 15000);
 if (snapshotSite) {
   setTimeout(checkSnapshotPublication, 1000);
   setInterval(checkSnapshotPublication, 5 * 60 * 1000);
+  window.addEventListener('online', checkSnapshotPublication);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) checkSnapshotPublication();
   });

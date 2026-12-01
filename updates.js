@@ -132,7 +132,7 @@ function renderLatestInfo() {
     eventCard.append(el('p',`${day(event.date)} · ${event.title}`),sourceChip(event.source));
   } else eventCard.append(el('p','Inget daterat besked verifierat.','empty'));
   if(event?.recorded_at)eventCard.append(updateAge({...state.sources.votes,fetched_at:event.recorded_at}));
-  else eventCard.append(el('p','Kurerat besked; inte automatisk bevakning av alla beslut.','meta'),curatedAge(context?.as_of));
+  else eventCard.append(el('p','Kurerat besked; inte automatisk bevakning av alla beslut.','meta'),curatedAge(event?.verified_at || context?.as_of));
   const newsCard = latestCard('Nyast i nyhetsarkivet');
   updateHeadlines().filter(i => i.published_at).sort((a,b) => b.published_at.localeCompare(a.published_at)).slice(0,3).forEach(item => {
     if (isNewUpdate('headlines',updateHeadlineId(item))) newsCard.append(updateBadge());
@@ -149,7 +149,7 @@ function updateCountdown() {
   const host = $('next-event-card');
   if (!host) return;
   const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
-  const next = formationEvents().filter(e => e.scheduled && (e.date.length === 10 ? e.date >= today : Date.parse(e.date) > Date.now())).sort((a,b) => a.date.localeCompare(b.date))[0];
+  const next = formationEvents().filter(e => e.scheduled && !e.plan_needs_review && (e.date.length === 10 ? e.date >= today : Date.parse(e.date) > Date.now())).sort((a,b) => a.date.localeCompare(b.date))[0];
   const eventId = next ? updateEventId(next) : 'none';
   const minutes = next ? Math.max(0,Math.ceil((Date.parse(next.date) - Date.now()) / 60000)) : 0;
   const days = Math.floor(minutes / 1440),hours = Math.floor(minutes % 1440 / 60);

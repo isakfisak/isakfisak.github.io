@@ -356,7 +356,7 @@ function buildSectionInsights({state = null,context = null,evidence = null,spect
   }
   const pay = economy?.pay;
   if (!errors.pay && result.economy.length && Array.isArray(pay?.leaders)) {
-    const totals = pay.leaders.map(row => ({party:row.party,name:row.name,total:row.reported_total || (row.basis === 'exact_total' ? row : null)}));
+    const totals = pay.leaders.map(row => ({party:row.party,name:row.name,total:row.current_reported_total || row.reported_total || (row.basis === 'exact_total' ? row : null)}));
     const dates = [...new Set(totals.filter(row => pastDay(row.total?.as_of) && number(row.total?.monthly_sek) && sources(row.total?.sources).length).map(row => row.total.as_of))].sort().reverse();
     const common = dates.find(day => totals.filter(row => row.total?.as_of === day).length >= 2);
     if (common) {
@@ -365,7 +365,7 @@ function buildSectionInsights({state = null,context = null,evidence = null,spect
         rows:totals.map(row => ({party:row.party,name:row.name,value:row.total?.as_of === common ? row.total.monthly_sek : null})),
         sources:comparable.flatMap(row => row.total.sources),href:'#economy-pay',
         scope:`${comparable.length} av ${totals.length} namngivna företrädare · samma rapportdatum · historiska belopp`,
-        detail:'Publicerade bruttototaler inklusive partilön, inte dagens löner. Senaste gemensamma rapportdatum med minst två belagda totaler används. En senare ensampost blandas inte in. Två språkrör redovisas var för sig; löner och partitillägg läggs inte ihop igen.'});
+        detail:'Publicerade bruttolöneuppgifter, inte dagens garanterade löner. Senaste gemensamma rapportdatum med minst två belagda uppgifter används. En senare ensampost blandas inte in; okända partitillägg blir inte noll. Två språkrör redovisas var för sig och komponenter summeras inte igen.'});
     }
   }
 
