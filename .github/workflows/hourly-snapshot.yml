@@ -101,6 +101,7 @@ jobs:
           # auxiliary workers, and a complete featured-statistics collection.
           # Background historical backfills remain honestly marked partial.
           COLLECTOR_PID="$collector_pid" python3 - <<'PY'
+          import collector
           import json
           import os
           import time
