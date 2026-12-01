@@ -68,6 +68,34 @@ jobs:
           mkdir -p "$source_dir/.scratch"
 
           cd "$source_dir"
+          PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+          import json
+          import sys
+          from urllib.parse import urlsplit
+          from urllib.request import urlopen
+
+          import collector
+          import export_site
+
+          url = "https://politx.pages.dev/api/state.json"
+          with urlopen(url, timeout=30) as response:
+              if response.status != 200:
+                  sys.exit(f"Previous public snapshot returned HTTP {response.status}.")
+              final = urlsplit(response.geturl())
+              if (final.scheme != "https" or final.hostname != "politx.pages.dev"
+                      or final.path != "/api/state.json" or final.query):
+                  sys.exit("Previous snapshot redirected outside its fixed HTTPS endpoint.")
+              length = response.headers.get("Content-Length")
+              if length and (not length.isdigit() or int(length) > export_site.MAX_FILE_BYTES):
+                  sys.exit("Previous public state exceeds the exporter's file-size limit.")
+              body = response.read(export_site.MAX_FILE_BYTES + 1)
+          if len(body) > export_site.MAX_FILE_BYTES:
+              sys.exit("Previous public state exceeds the exporter's file-size limit.")
+          previous = json.loads(body)
+          count = collector.seed_sources_from_public_state(previous)
+          print(f"Seeded {count} validated source caches from the previous public snapshot.")
+          PY
+
           PYTHONDONTWRITEBYTECODE=1 python3 collector.py --port 8766 &
           collector_pid=$!
           cleanup_collector() {
@@ -135,6 +163,68 @@ jobs:
               ),
               "initial collection and featured statistics",
           )
+
+          state = get_json("/api/state")
+          sources = state.get("sources")
+          if not isinstance(sources, dict):
+                raise SystemExit("Collector returned no source-status map.")
+
+          def markdown_cell(value):
+                text = str(value or "—").replace("\r", " ").replace("\n", " ")
+                for old, new in (("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"),
+                                 ("|", "&#124;"), ("`", "&#96;"),
+                                 ("[", "&#91;"), ("]", "&#93;")):
+                    text = text.replace(old, new)
+                return text[:240]
+
+          missing = []
+          rows = []
+          timestamp = collector.datetime.now(collector.timezone.utc)
+          for key, (name, _) in collector.SOURCES.items():
+                source = sources.get(key)
+                if not isinstance(source, dict):
+                    source = {}
+                data = source.get("data")
+                fetched = collector.source_date(source.get("fetched_at"))
+                attempted = collector.source_date(source.get("attempted_at"))
+                if data is None or fetched is None or attempted is None:
+                    missing.append(key)
+                    status = "SAKNAS · kan inte publiceras"
+                else:
+                    age = (timestamp - collector.datetime.fromisoformat(fetched)).total_seconds()
+                    max_age = source.get("max_age_seconds", 1800)
+                    if type(max_age) is not int or max_age < 1:
+                        max_age = 1800
+                    stale = age < 0 or age > max_age
+                    status = "ÄLDRE underlag" if stale else "Färsk"
+                    if source.get("error"):
+                        status = "KÄLLFEL · senaste underlag behålls"
+                    if stale:
+                        status += f" · {max(0, int(age // 60))} min (gräns {max_age // 60} min)"
+                error = markdown_cell(source.get("error"))
+                rows.append(
+                    f"| {key} | {markdown_cell(name)} | {markdown_cell(fetched)} "
+                    f"| {markdown_cell(attempted)} | {status} | {error} |"
+                )
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if not summary_path:
+                raise SystemExit("GITHUB_STEP_SUMMARY is unavailable; source health was not recorded.")
+          with open(summary_path, "a", encoding="utf-8") as summary:
+                summary.write(
+                    "## Källstatus för Politix-publiceringen\n\n"
+                    "Källfel med sparat underlag behålls med felstatus och ursprunglig hämtningstid; "
+                    "de markeras inte som färska. "
+                    "Saknat eller ogiltigt underlag stoppar publiceringen.\n\n"
+                    "| ID | Källa | Senast lyckad | Senaste försök | Status | Aktuellt fel |\n"
+                    "|---|---|---|---|---|---|\n"
+                    + "\n".join(rows)
+                    + "\n"
+                )
+          if missing:
+                raise SystemExit(
+                    "Refusing to publish sources without valid last-good data: " + ", ".join(missing)
+                )
           PY
 
           cd "$source_dir"
