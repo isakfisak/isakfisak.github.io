@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-28",
+  "checked_at": "2026-12-02",
   "sources": [
     {
       "id": "digitaltmuseum",
       "name": "DigitaltMuseum",
       "url": "https://digitaltmuseum.se/",
       "documentation_url": "https://dok.digitaltmuseum.org/en/api",
-      "access": "Direkt API kräver avtal och API-nyckel. Postmuseum-exemplet är hämtat genom den publika, institutionsanslutna tjänsten K-samsök, inte genom en egen DigitaltMuseum-nyckel."
+      "access": "Sök-API:t kräver avtal och API-nyckel. Postmuseum-exemplet är hämtat via K-samsök. Fyra fotografier kontrollerades 2026-12-02 genom DigitaltMuseums publika artefaktposter (api.dimu.org/artifact/uuid/…) och museisidornas licenslänk; ingen API-nyckel användes."
     },
     {
       "id": "riksarkivet",
@@ -22,9 +22,92 @@
       "url": "https://www.raa.se/hitta-information/k-samsok/",
       "documentation_url": "https://www.raa.se/hitta-information/k-samsok/att-anvanda-k-samsok/api/",
       "access": "Publikt API utan nyckel för anslutna kulturarvsinstitutioner. Metadata är CC0; varje bild har en separat rättighetsuppgift. De två bildposterna nedan kontrollerades via fasta RDF-poster."
+    },
+    {
+      "id": "wikimedia-commons",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/",
+      "documentation_url": "https://www.mediawiki.org/wiki/API:Imageinfo",
+      "access": "Publikt API utan nyckel. Licens, upphov och datum lästes från filens metadata; miniatyren hämtades från den adress API:t angav. Upphovsrättsmallen PD-Sweden-photo gäller svenska fotografiska bilder (inte fotografiska verk) tagna före 1969."
     }
   ],
   "items": [
+    {
+      "id": "riksdag-korridor-1906",
+      "title": "Korridoren mellan kamrarna",
+      "kind": "Fotografi",
+      "date_label": "1906",
+      "date_precision": "year",
+      "institution": "Västernorrlands museum",
+      "collection": "Västernorrlands museums fotosamling",
+      "identifier": "PHO_U3794",
+      "description": "Museets motivtext: ”Korridoren mellan första och andra kammaren, 1906. Närmast åskådaren A F Jansson i Bråten och Öberg från norra Ångermanland.” Året kommer från motivtexten; fotograf och exakt datum anges inte. Bilden visar tvåkammarriksdagens arbetsmiljö, inte ett beslut.",
+      "source_url": "https://digitaltmuseum.se/0210111640486",
+      "metadata_url": "https://api.dimu.org/artifact/uuid/a1ad1ebe-1d75-4230-b3f1-a90eaf17a148",
+      "metadata_rights": null,
+      "image": {
+        "path": "/assets/photos/riksdag-korridor-1906.jpg",
+        "width": 960,
+        "height": 695,
+        "alt": "Ett tiotal män i mörka kostymer sitter på rad längs väggen i en lång, valvad korridor med kristallkronor och porträttmålningar, 1906.",
+        "credit": "Västernorrlands museum, PHO_U3794. Fotograf ej angiven.",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "original_url": "https://ems.dimu.org/image/013Akt8zws7t?dimension=1200x1200",
+        "changes": "Nedskalad från museets bildversion 1200 × 869 till 960 × 695 bildpunkter. Ingen innehållsändring.",
+        "rights_note": "Licensen kontrollerades på museisidan (CC BY 4.0). En äldre K-samsökspost för samma bild har angetts med CC BY 3.0; här används museisidans uppgift."
+      }
+    },
+    {
+      "id": "rostratt-huskvarna-1915",
+      "title": "Rösträttsmöte i Huskvarna",
+      "kind": "Fotografi",
+      "date_label": "1915",
+      "date_precision": "year",
+      "institution": "Jönköpings läns museum",
+      "collection": "Foto",
+      "identifier": "JM.1984-2-355",
+      "description": "Museets text: ett rösträttsmöte i Huskvarna, ”förmodligen i juni 1915”, då Jönköpings förening för kvinnans politiska rösträtt hade bjudit in till ett stort allmänt möte. Museet anger månaden som trolig, därför visas bara året. Kvinnor fick rösta i riksdagsval först 1921.",
+      "source_url": "https://digitaltmuseum.se/021018888222",
+      "metadata_url": "https://api.dimu.org/artifact/uuid/a3f60b31-1721-41fd-92e0-52fa26bc3825",
+      "metadata_rights": null,
+      "image": {
+        "path": "/assets/photos/rostratt-huskvarna-1915.jpg",
+        "width": 960,
+        "height": 663,
+        "alt": "En stor folksamling i hattar och långa kjolar står i en sluttning under höga lövträd kring en standar vid ett utomhusmöte, troligen juni 1915.",
+        "credit": "Knut Felix Björlingsson / Jönköpings läns museum, JM.1984-2-355.",
+        "license": "Public Domain Mark",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "original_url": "https://ems.dimu.org/image/0136JwSaVGqm?dimension=1200x1200",
+        "changes": "Nedskalad från museets bildversion 1200 × 829 till 960 × 663 bildpunkter. Ingen innehållsändring."
+      }
+    },
+    {
+      "id": "rostning-stockholm-1921",
+      "title": "På väg att rösta",
+      "kind": "Fotografi",
+      "date_label": "1921-09-16",
+      "date_precision": "day",
+      "institution": "Alvin",
+      "collection": "Wikimedia Commons-kopia av Alvin-post",
+      "identifier": "alvin-record:116652",
+      "description": "Personalen på advokaten Eva Andéns byrå på väg till valurnan i Stockholm den 16 september 1921, det första andrakammarvalet där kvinnor fick rösta. Datumet kommer från baksidestexten: ”På väg till valurnan den 16/9 21.” Främst Mathilda Staël von Holstein och Eva Andén.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:P%C3%A5_v%C3%A4g_att_r%C3%B6sta.tif",
+      "metadata_url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:P%C3%A5_v%C3%A4g_att_r%C3%B6sta.tif&prop=imageinfo&iiprop=extmetadata&format=json",
+      "metadata_rights": null,
+      "image": {
+        "path": "/assets/photos/rostning-stockholm-1921.jpg",
+        "width": 960,
+        "height": 629,
+        "alt": "Fem kvinnor i kappor och hattar går bredvid varandra på en stadsgata mot kameran, den 16 september 1921.",
+        "credit": "Okänd fotograf. Alvin, post 116652, via Wikimedia Commons.",
+        "license": "Public domain (PD-Sweden-photo)",
+        "license_url": "https://commons.wikimedia.org/wiki/Template:PD-Sweden-photo",
+        "original_url": "https://commons.wikimedia.org/wiki/File:P%C3%A5_v%C3%A4g_att_r%C3%B6sta.tif",
+        "changes": "Wikimedia Commons JPEG-miniatyr, 960 × 629 bildpunkter, av originalet i TIFF (1595 × 1045). Ingen innehållsändring."
+      }
+    },
     {
       "id": "postmuseum-1924",
       "title": "Världspostkongressen i Riksdagshuset",
@@ -49,6 +132,56 @@
         "original_url": "https://ems.dimu.org/image/012uK2kxa9dw?dimension=800x800",
         "changes": "Lokal kopia av museets bildversion; visas med bibehållet bildförhållande.",
         "rights_note": "Museiposten bekräftar Public Domain Mark. K-samsöks råvärde https://creativecommons.org/licenses/mark/1.0/ är en felbildad länk och används inte som licenslänk."
+      }
+    },
+    {
+      "id": "vallokal-gotlunda-1952",
+      "title": "Valdagen i Götlunda",
+      "kind": "Fotografi",
+      "date_label": "1952",
+      "date_precision": "year",
+      "institution": "Västergötlands museum",
+      "collection": "VGM Foto",
+      "identifier": "1M16-A137162",
+      "description": "Museets titel: ”I vallokalen i Götlunda”, bildtext ”Valdagen i Götlunda 1952”. Valförrättare i ett klassrum; på tavlan står partiernas namn och röstsiffror. Siffrorna är delvis oläsliga och används inte som valresultat.",
+      "source_url": "https://digitaltmuseum.se/021018562653",
+      "metadata_url": "https://api.dimu.org/artifact/uuid/16546095-8f5b-4f66-9db4-617fcefe17b4",
+      "metadata_rights": null,
+      "image": {
+        "path": "/assets/photos/vallokal-gotlunda-1952.jpg",
+        "width": 960,
+        "height": 610,
+        "alt": "Valförrättare vid ett bord i ett klassrum med valurna och skolbänkar; på svarta tavlan står partinamn och röstsiffror, 1952.",
+        "credit": "Anders Karlsson / Västergötlands museum, 1M16-A137162.",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "original_url": "https://ems.dimu.org/image/02349wz6S5L4?dimension=1200x1200",
+        "changes": "Nedskalad från museets bildversion 1200 × 763 till 960 × 610 bildpunkter. Ingen innehållsändring."
+      }
+    },
+    {
+      "id": "kulturhuset-riksdag-1971",
+      "title": "Kulturhuset som tillfälligt riksdagshus",
+      "kind": "Fotografi",
+      "date_label": "1971-01-11",
+      "date_precision": "day",
+      "institution": "Järnvägsmuseet",
+      "collection": "Järnvägsmuseets foton",
+      "identifier": "JvmKBDB14238:03",
+      "description": "Museets titel kallar Kulturhuset vid Sergels torg ”nya riksdagshuset” och riksdagens provisoriska hemvist 1970–1983. Fotodatumet är 11 januari 1971. Årsintervallet återges som museets uppgift och har inte kontrollerats mot riksdagens egna källor.",
+      "source_url": "https://digitaltmuseum.se/021018075565",
+      "metadata_url": "https://api.dimu.org/artifact/uuid/8b8bd483-2012-42f4-92f4-060b62a1bc41",
+      "metadata_rights": null,
+      "image": {
+        "path": "/assets/photos/kulturhuset-riksdag-1971.jpg",
+        "width": 960,
+        "height": 969,
+        "alt": "Kulturhusets glasfasad vid Sergels torg med skyltar på taket och några fotgängare på torget, 11 januari 1971.",
+        "credit": "Järnvägsmuseet, JvmKBDB14238:03. Fotograf ej angiven.",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "original_url": "https://ems.dimu.org/image/0231yTCj3UvS?dimension=1200x1200",
+        "changes": "Nedskalad från museets bildversion 1188 × 1200 till 960 × 969 bildpunkter. Ingen innehållsändring. Den nedskalade kopian delas under samma licens."
       }
     },
     {

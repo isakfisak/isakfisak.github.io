@@ -7571,19 +7571,19 @@
     "coverage": [
       {
         "party": "C",
-        "note": "Nationellt fall om handlingsoffentlighet samt kommunalt flerpartifall i Staffanstorp. Där röstade C-ledamoten nej och friades. Inget exakt löfte–handlingspar har verifierats. Urvalet säger inget om förekomsten i partiet."
+        "note": "Nationellt fall om handlingsoffentlighet samt kommunalt flerpartifall i Staffanstorp. Där röstade C-ledamoten nej och friades. SVT:s publicerade Ronneby-lista över belopp över 30 000 kr innehåller C-företrädare; det kommunala återkravsbeslutet fastställer inte deras individuella skuld eller avsikt. Inget exakt löfte–handlingspar har verifierats. Urvalet säger inget om förekomsten i partiet."
       },
       {
         "party": "KD",
-        "note": "Nationell granskning av beredningen av sekretess för elstöd. I Blekinge bedömde KD:s interna utredare att Deborah Lind var jävig när hon deltog i beslutet om sitt gruppledararvode. Enligt utredaren var hennes deltagande inte utslagsgivande, och han fann inte stöd för de bredare korruptionsanklagelserna. Inget kommunalt KD-fall ingår i urvalet."
+        "note": "Nationell granskning av beredningen av sekretess för elstöd. I Blekinge bedömde KD:s interna utredare att Deborah Lind var jävig när hon deltog i beslutet om sitt gruppledararvode. Enligt utredaren var hennes deltagande inte utslagsgivande, och han fann inte stöd för de bredare korruptionsanklagelserna. SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller KD-företrädare, några tidigare M; individuell återbetalningsskyldighet och avsikt är inte fastställda här."
       },
       {
         "party": "L",
-        "note": "Nationellt fall om skolministerns svar vid frågestund, med KU:s separata besked utan invändningar om aktiehanteringen inkluderat som avgränsning. Inget verifierat löfte–handlingspar eller regionalt/kommunalt fall."
+        "note": "Nationellt fall om skolministerns svar vid frågestund, med KU:s separata besked utan invändningar om aktiehanteringen inkluderat som avgränsning. SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller en L-företrädare; kommunens generella beslut fastställer inte individuell skuld eller avsikt. Inget verifierat löfte–handlingspar eller annat regionalt fall."
       },
       {
         "party": "M",
-        "note": "Nationell rekryteringsgranskning utan KU-invändningar, försenat privat reseavdrag, regionala intressekonfliktgranskningar i Stockholm och på Gotland, kommunala frianden och Ersta-kontraktets nedlagda förundersökning. Dessa olika utfall får inte sammanräknas som fastställda oegentligheter."
+        "note": "Nationell rekryteringsgranskning utan KU-invändningar, försenat privat reseavdrag, regionala intressekonfliktgranskningar i Stockholm och på Gotland, kommunala frianden och Ersta-kontraktets nedlagda förundersökning. SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller M-företrädare; kommunens beslut avgör inte varje persons ansvar eller avsikt. Dessa olika utfall får inte sammanräknas som fastställda oegentligheter."
       },
       {
         "party": "MP",
@@ -7591,7 +7591,7 @@
       },
       {
         "party": "S",
-        "note": "Nationella fall om informationsansvar vid Transportstyrelsen och historisk kontokortsanvändning med nedlagd förundersökning. Inget regionalt eller kommunalt S-fall färdigverifierat i detta urval."
+        "note": "Nationella fall om informationsansvar vid Transportstyrelsen och historisk kontokortsanvändning med nedlagd förundersökning. SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller S-företrädare; kommunens beslut avgör inte varje persons ansvar eller avsikt. Inget annat regionalt S-fall färdigverifierat i detta urval."
       },
       {
         "party": "SD",
@@ -8571,6 +8571,53 @@
         ]
       },
       {
+        "id": "ronneby-arvodesaterkrav-2019-2025",
+        "title": "Ronneby: beslut om återkrav av arvoden",
+        "parties": [
+          "C",
+          "KD",
+          "L",
+          "M",
+          "S"
+        ],
+        "party_context": "SVT:s publicerade lista över mottagare med påstådda belopp över 30 000 kr innehåller företrädare för C, KD, L, M och S; två KD-märkta personer anges som tidigare M. Det är en begränsad delmängd, inte en verifierad partitillhörighetslista för samtliga 54. Ärendet gäller kommunala arvoden, inte partimedel eller kollektiv skuld.",
+        "level": "local",
+        "place": "Ronneby",
+        "period": "Förrättningsarvoden 2019–2025",
+        "category": "resources",
+        "legal_status": "not_established",
+        "status_date": "2026-04-14",
+        "summary": "Kommunstyrelsen beslutade med nio röster mot två att återkräva förrättningsarvoden utbetalda 2019–2025 enligt bilaga 3. Protokollet beskriver att tjänstemän förordat en snävare rättslig modell för 2024–2025; styrelsen antog personalutskottets förslag för hela perioden. SVT rapporterade att kommunens utredning omfattade 54 politiker och uppskattade de påstått felaktiga beloppen till sammanlagt cirka 1,2 miljoner kronor.",
+        "legal_summary": "Beslutet är en kommunal återkravsåtgärd, inte en dom som fastställer att varje mottagare är personligen återbetalningsskyldig eller handlat uppsåtligt. Protokollet hänvisar separat till en tingsrättsdom mot en tidigare förtroendevald; den domen fastställer inte ansvar för de övriga. SVT rapporterade att kommunrevisionens ordförande invände att fallen måste bedömas individuellt. Betalning, bestridanden och överklaganden har inte verifierats.",
+        "accountability": "Frågan gäller hur kommunens arvodesregler tolkades och tillämpades, hur enskilda krav prövas och hur kommunens kontroller och förtroende påverkas. Kommunstyrelsens beslut och den samlade uppskattningen bevisar inte självberikande, ond tro eller korruption hos samtliga berörda.",
+        "response": "SVT återgav kommunrevisionens ordförandes invändning att vissa utbetalningar kan vara fel men att varje fall måste granskas särskilt, inte klumpas ihop. En politiker som fanns på listan sade att han ville se sitt individuella underlag före kommentar. Kommunstyrelsens vice ordförande stödde beslutet och sade att berörda skulle få möjlighet att göra rätt för sig.",
+        "outcome": "Kommunstyrelsen beslutade den 14 april 2026, med nio ja-röster mot två nej-röster, att gå vidare med återkrav enligt bilaga 3 för 2019–2025. Protokollet uppger att berörda kan begära ut individuella underlag. Källorna här visar inte slutliga individuella krav, bestridanden eller inbetalda belopp.",
+        "limits": [
+          "Uppgiften om 54 personer och cirka 1,2 miljoner kronor kommer från SVT:s rapportering av kommunens utredning. Utredningen och bilaga 3 har inte självständigt granskats här.",
+          "Kommunrevisionens ordförande kritiserade att mottagarna behandlades samlat och efterlyste individuell prövning. Beslutet visar inte att samtliga 54 var återbetalningsskyldiga eller kände till att deras ersättning var felaktig.",
+          "Tingsrättsdomen som protokollet nämner gäller en separat persons ersättningar; dess slutsatser generaliseras inte till övriga mottagare.",
+          "Individuella krav, bestridanden, överklaganden och faktiska återbetalningar har inte verifierats.",
+          "Partikopplingen bygger endast på SVT:s publicerade delmängd över 30 000 kr. Den visar inte hela partifördelningen bland de 54; frånvaro i listan är inte belägg för att ett parti saknade berörda företrädare.",
+          "Detta är inte en brottmålsdom eller ett fastställt korruptionsfynd och innebär inte kollektiv skuld för något parti."
+        ],
+        "sources": [
+          {
+            "name": "Ronneby kommun – Kommunstyrelsens protokoll § 119, 14 april 2026, s. 93–97",
+            "url": "https://www.ronneby.se/download/18.756f365219d9a687b0037634/1777021557225/Kommunstyrelsen%202026-04-14%20%C2%A7%C2%A7%2089-129.pdf",
+            "date": "2026-04-14",
+            "kind": "primary",
+            "supports": "§ 119:s beslut, perioden 2019–2025, den separata tjänstemannabedömningen om 2024–2025, omröstningen 9–2 och möjligheten att begära individuella underlag."
+          },
+          {
+            "name": "SVT Nyheter Blekinge – Klart: Ronneby kommun återkräver politiker på felutbetalda arvoden",
+            "url": "https://www.svt.se/nyheter/lokalt/blekinge/beslut-idag-ronneby-kommun-aterkraver-felbetalda-politiska-arvoden",
+            "date": "2026-04-14",
+            "kind": "reporting",
+            "supports": "Utredningens rapporterade totalsiffra och antal berörda, den publicerade delmängden med partibeteckningar, kommunrevisionens invändning och berörda politikers kommentarer."
+          }
+        ]
+      },
+      {
         "id": "deborah-lind-kd-arvode-jav-2025",
         "title": "KD:s interna granskning av gruppledararvodet i Blekinge",
         "parties": [
@@ -8832,19 +8879,19 @@
         "entity": "Vänsterpartiet · partistyrelsens centrala räkenskaper",
         "comparison_scope": "central_party",
         "equity_sek": -1463000,
-        "assets_sek": null,
-        "revenue_sek": null,
+        "assets_sek": 10886000,
+        "revenue_sek": 62508000,
         "marketing_sek": null,
-        "note": "Partistyrelsens ekonomiska berättelse, kongresshandlingar 2026: 2024 års eget kapital vid räkenskapsårets slut var −1 463 tkr (−1 463 000 kr). Rapporten anger ett resultat på cirka +8,3 mkr och att eget kapital fortfarande var negativt. Avser partiets centrala räkenskaper; koncernkapital, tillgångar och intäkter har inte verifierats. PDF-hostens HTTP 403 gör att värdet har kontrollerats mot indexerad text från det officiella originalet, inte en lokalt läst PDF.",
+        "note": "Partistyrelsens ekonomiska berättelse, kongresshandlingar 2026: 2024 års centrala årsredovisning anger eget kapital vid räkenskapsårets slut −1 463 tkr, balansomslutning 10 886 tkr, intäkter 62 508 tkr och årets resultat 8 283 tkr. Ränteintäkter 25 tkr minus räntekostnader 122 tkr ger ett finansiellt netto på −97 tkr; årets resultat är ett separat mått. Beloppen är omräknade från tkr till SEK. Avser partiets centrala räkenskaper, inte koncernen. Uppgifterna har kontrollerats mot indexerad text från det officiella originalet eftersom PDF-hostens HTTP 403 innebär att PDF:en inte har lästs lokalt. Koncernkapital är inte verifierat.",
         "sources": [
           {
             "name": "Vänsterpartiet · Partistyrelsens ekonomiska berättelse, kongress 2026",
             "url": "https://www.vansterpartiet.se/wp-content/uploads/2026/04/K26-EkonomiskOchrevisionsberattelse.pdf",
             "date": null,
-            "supports": "Officiell indexerad text: berättelsen omfattar årsredovisningarna för 2024 och 2025; 2024 års rad anger eget kapital vid räkenskapsårets slut −1 463 tkr. Samma års resultat anges som 8 283 tkr och cirka +8,3 mkr i löptext. Direkt hämtning av PDF gav HTTP 403."
+            "supports": "Officiell indexerad text av Partistyrelsens ekonomiska berättelse: 2024-kolumnen i riksorganisationens årsredovisning anger SUMMA TILLGÅNGAR/Balansomslutning 10 886 tkr, Summa intäkter 62 508 tkr, Ränteintäkter 25 tkr, Räntekostnader −122 tkr, Årets resultat 8 283 tkr och eget kapital vid årets slut −1 463 tkr. Finansiellt netto −97 tkr är beräknat som 25−122. Omräknat till SEK. PDF-host gav HTTP 403, så PDF:en har inte lokalt lästs."
           }
         ],
-        "financial_result_sek": null,
+        "financial_result_sek": -97000,
         "group_equity_sek": null
       }
     ],

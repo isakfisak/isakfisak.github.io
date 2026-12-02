@@ -1577,6 +1577,27 @@ function renderLeaderBackground(host,person,key) {
   }
   details.append(grid,el('p',background.limits,'meta'));
 }
+// Neutral rule: each person's Wikidata P18 image (most recent dated when several), Commons thumbnail stored locally.
+// y = vertical focus for the round crop. Full attribution: #image-sources in index.html.
+const LEADER_PORTRAITS = {
+  'Nooshi Dadgostar':['leader-dadgostar-2018.jpg',330,392,'Vänsterpartiets bildbank, 2018 · CC0',20],
+  'Magdalena Andersson':['leader-andersson-2021.jpg',330,432,'U.S. Department of State, 2021 · allmän egendom',22],
+  'Amanda Lind':['leader-lind-2023.jpg',330,349,'Josefine Hellroth Larsson (WMSE), 2023 · CC BY-SA 4.0',30],
+  'Daniel Helldén':['leader-hellden-2026.jpg',320,426,'Bene Riobó, 2026 · CC BY-SA 4.0, beskuren',55],
+  'Elisabeth Thand Ringqvist':['leader-thand-ringqvist-2024.jpg',330,369,'DonLovis, 2024 · CC0',25],
+  'Simona Mohamsson':['leader-mohamsson-2025.jpg',330,518,'Lowe Lilliehorn, 2025 · CC BY 4.0, konverterad till JPEG',5],
+  'Ebba Busch':['leader-busch-2022.jpg',330,495,'Stina Virkamäki / Statsrådets kansli (Finland), 2022 · CC BY 2.0',12],
+  'Ulf Kristersson':['leader-kristersson-2023.jpg',330,436,'Christophe Licoppe / Europeiska kommissionen, 2023 · CC BY 4.0',28],
+  'Jimmie Åkesson':['leader-akesson-2022.jpg',330,509,'politik.in2pic.com, 2022 · CC BY-SA 3.0',30]
+};
+function leaderPortrait(name) {
+  const row = LEADER_PORTRAITS[name];if(!row)return null;
+  const image = el('img',undefined,'leader-portrait');
+  image.src = 'assets/photos/' + row[0];image.width = row[1];image.height = row[2];image.alt = '';
+  image.loading = 'lazy';image.decoding = 'async';image.style.objectPosition = `50% ${row[4]}%`;
+  image.addEventListener('error',() => image.remove(),{once:true});
+  return image;
+}
 function currentLeaderNames(code) {
   const leadership = context?.party_statuses?.find(row => row.party === code)?.leader;
   return (Array.isArray(leadership?.people) ? leadership.people : leadership?.name ? [leadership] : []).map(person=>person.name);
@@ -1672,12 +1693,26 @@ function renderHistoryProfiles(pack) {
   parties().filter(isPartyVisible).filter(code => CODES.includes(code)).map(code => pack.profiles.find(profile => profile.party === code)).forEach(profile => {
     const card = historyDetails(`profile:${profile.party}`,undefined),summary = card.querySelector('summary');
     card.dataset.historyParty = profile.party;
-    summary.append(mark(profile.party),el('strong',brand(profile.party).name),
-      el('span','Senast i källorna: ' + (profile.leaders.filter(person => person.to === null).map(person => person.name).join(' / ') || 'inte verifierat'),'meta'));
-    card.append(el('p',profile.origin),el('p',profile.coverage,'meta'),el('h4','Ledning först · därefter tidigare ledare'));
+    const current = currentLeaderNames(profile.party),open = profile.leaders.filter(person => person.to === null).map(person => person.name);
+    const latest = el('span',undefined,'meta history-leadership'),pictured = open.filter(name => current.includes(name) && LEADER_PORTRAITS[name]);
+    latest.append(el('span','Senast i källorna: ','history-leadership-label'));
+    if(!open.length)latest.append(el('span','inte verifierat','leader-chip'));
+    open.forEach((name,index) => {
+      if(index)latest.append(el('span',' / ','sr-only'));
+      const chip = el('span',undefined,'leader-chip'),portrait = pictured.includes(name) && leaderPortrait(name);
+      if(portrait)chip.append(portrait);
+      chip.append(el('span',name,'leader-name'));latest.append(chip);
+    });
+    latest.style.setProperty('--party-line',brand(profile.party).line);
+    summary.append(mark(profile.party),el('strong',brand(profile.party).name),latest);
+    card.append(el('p',profile.origin),el('p',profile.coverage,'meta'));
+    if(pictured.length) {
+      const credit = el('p',`Porträtt: ${pictured.map(name => `${name}: ${LEADER_PORTRAITS[name][3]}`).join('; ')} · `,'meta leader-portrait-credit'),link = el('a','Bildkällor');
+      link.href = '#image-sources';credit.append(link);card.append(credit);
+    }
+    card.append(el('h4','Ledning först · därefter tidigare ledare'));
     const list = el('ol',undefined,'timeline history-leaders');
     const selected = $('history-leader').value;
-    const current = currentLeaderNames(profile.party);
     orderedHistoryLeaders(profile).forEach(person => {
       const item = el('li');item.classList.toggle('history-person-selected',selected === `${profile.party}:${person.name}`);
       item.dataset.historyLeader = person.name;

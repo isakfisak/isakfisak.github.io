@@ -944,9 +944,9 @@ function renderIntegrity() {
   overview.querySelectorAll('tbody tr').forEach((row,index) => row.classList.toggle('selected',isPartySelected(codes[index])));
   const status = `${selected.length} av ${pack.cases.length} ärenden · nyast källdatum först.`;
   if($('integrity-count').textContent !== status)$('integrity-count').textContent = status;
-  selectedPartyCodes().forEach(code=>host.append(el('p',`${brand(code).name} · täckning: ${pack.coverage.find(row => row.party === code)?.note || 'Partiet saknas i det åttapartitäckta urvalet; inga slutsatser antas.'}`,'notice')));
   selected.forEach(item => host.append(renderIntegrityCase(item,open.has(item.id))));
   if(!selected.length)host.append(el('p','Inga granskade ärenden i detta urval. Det är en lucka i registret eller ett filterresultat, inte ett belägg för att problem saknas.','empty'));
+  selectedPartyCodes().forEach(code=>host.append(el('p',`${brand(code).name} · täckning: ${pack.coverage.find(row => row.party === code)?.note || 'Partiet saknas i det åttapartitäckta urvalet; inga slutsatser antas.'}`,'notice')));
   coverage.append(curatedAge(pack.reviewed_at),el('p','† Källpaketet är delegerat källgranskat. Granskningsdagen är inte ärendets datum eller en garanti om dagens rättsläge. Ingen löpande lokal skandalbevakning ingår.','meta'),el('p',pack.method));
   const list = el('ul');
   codes.forEach(code => list.append(el('li',`${brand(code).name}: ${pack.coverage.find(row => row.party === code).note}`)));

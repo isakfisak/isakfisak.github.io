@@ -2082,7 +2082,7 @@ function heritageRibbon(items) {
     li.style.setProperty('--tier', tier);
     li.style.insetInlineStart = at(from);
     if (to > from) li.style.inlineSize = `calc(${at(to)} - ${at(from)})`;
-    if ((from - lo) / (hi - lo) > .7) li.classList.add('is-end');
+    if ((from - lo) / (hi - lo) > .5) li.classList.add('is-end'); // label runs toward the side with more room, so it stays inside at 320px
     li.append(el('span', undefined, 'heritage-ribbon-mark'), el('span', `${item.date_label} · ${item.kind}`, 'heritage-ribbon-label'));
     li.title = item.title;
     axis.append(li);
@@ -2116,19 +2116,19 @@ function renderHeritage() {
     const card = el('article',undefined,'heritage-card');
     card.dataset.heritageId = item.id;
     if(item.image) {
-      const photo = el('figure'),image = el('img'),caption = el('figcaption'),meta = item.image;
+      const photo = el('figure'),mat = el('div',undefined,'heritage-mat'),image = el('img'),caption = el('figcaption'),meta = item.image;
       image.src = snapshotSite ? meta.path.slice(1) : meta.path;image.width = meta.width;image.height = meta.height;
       image.alt = meta.alt;image.loading = 'lazy';image.decoding = 'async';
       image.addEventListener('error',()=>image.replaceWith(el('p','Bilden kunde inte läsas. Källpost och rättighetsuppgifter finns kvar.','error')),{once:true});
       caption.append(meta.credit+' ',safeLink(meta.license,meta.license_url));
-      photo.append(image,caption);card.append(photo);
+      mat.append(image);photo.append(mat,caption);card.append(photo);
     } else {
       const label = el('div',undefined,'archive-record');
       label.append(el('span','Arkivförteckning','eyebrow'),el('strong',item.date_label),el('span','Ingen bildrättighet verifierad','meta'));
       card.append(label);
     }
     card.append(el('p',`${item.date_label} · ${item.kind}`,'eyebrow'),el('h4',item.title),el('p',item.description));
-    card.append(el('p',`${item.institution} · ${item.identifier}`,'meta'));
+    card.append(el('p',`${item.institution} · ${item.identifier}`,'meta heritage-held'));
     const original = safeLink('Öppna källpost →',item.source_url,'history-link');
     original.dataset.focusKey = `heritage:${item.id}:source`;card.append(original);
     const details = el('details'),summary = el('summary','Metadata, bildrättigheter och åtkomst');
