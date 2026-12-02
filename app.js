@@ -1382,11 +1382,12 @@ function renderPolling() {
     if (end) endLabels.push({ code, end, actualY: y(end.shares[code]) });
   });
   endLabels.sort((a, b) => a.actualY - b.actualY);
-  let lastY = top - 18;
+  let lastY = top - 24;
   endLabels.forEach(({ code, end, actualY }) => {
-    const labelY = Math.max(actualY, lastY + 18); lastY = labelY;
+    const labelY = Math.max(actualY, lastY + 24); lastY = labelY;
     const group = svgEl('g', { class: 'end-label' }); partyAttrs(group, code);
     selectableSvg(group, code, `${brand(code).name}, senaste visade trend ${fmt(end.shares[code])} procent. Välj parti.`);
+    group.append(svgEl('rect', { x: right + 8, y: labelY - 12, width: 92, height: 24, class: 'party-hit' }));
     group.append(svgEl('line', { x1: x(end.date), x2: right + 8, y1: actualY, y2: labelY, stroke: brand(code).line, 'stroke-width': 1 }));
     group.append(svgEl('text', { x: right + 12, y: labelY + 4 }, `${code} ${fmt(end.shares[code])}`)); svg.append(group);
   });
@@ -1568,6 +1569,7 @@ function renderPower() {
     [['unset', 'Ej valt'], ['yes', 'Ja'], ['no', 'Nej'], ['abstain', 'Avstår']].forEach(([value, text]) => { const option = el('option', text); option.value = value; select.append(option); });
     select.value = ui.votes[code] || 'unset'; select.disabled = !seats;
     select.setAttribute('aria-label', `${brand(code).name}: välj röst, ${seats?.[code] ?? 'saknade'} mandat`);
+    select.title = 'Dubbelklick, Backsteg/Delete eller långtryck återställer till Ej valt';
     select.addEventListener('change', () => { ui.votes[code] = select.value; updateVotes(); });
     resettable(select, null, () => { ui.votes[code] = 'unset'; const current = $('vote-' + code); if(current)current.value = 'unset'; updateVotes(); });
     label.append(name, select); $('vote-controls').append(label);

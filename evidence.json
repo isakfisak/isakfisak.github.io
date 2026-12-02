@@ -6586,7 +6586,7 @@
     }
   },
   "research": {
-    "reviewed_at": "2026-12-01",
+    "reviewed_at": "2026-12-02",
     "method": "Ett urval forskningsnotiser, inte en fullständig litteraturöversikt. Resultaten har kontrollerats i originalabstract, fulltextavsnitt eller officiella forskningssammanfattningar. Varje notis anger vad som har lästs och hur väl det gäller det enskilda förslaget. Bedömningen avser ett angivet utfall, inte ett partis motiv eller politikens samlade värde. Förslagens titel, text och källadress hämtas från partipaketet; V:s åtkomstförbehåll kvarstår. Ej granskat här betyder inte att forskning saknas. Två frågor saknar partiattribution: straffbarhetsålder och övergången från sluten ungdomsvård till fängelse. Det tidigare 13-årsförslaget ersattes av ett beslutat förslag om 14 år för vissa allvarliga brott. Brås remissyttrande och kamerautvärdering har lästs i original-PDF och Riksdagens beslutsöversikter för 2025/26:JuU41 och 2025/26:JuU30 har kontrollerats. Resultaten om samhällspåföljder och frihetsberövande är indirekta för reformen om ungdomsfängelse.",
     "records": [
       {
@@ -7003,6 +7003,78 @@
             "url": "https://www.nber.org/papers/w21101",
             "date": null,
             "supports": "Originalabstract läst: variation i kanadensiska barnrelaterade skatteutbetalningar mellan provinser, tidpunkter och familjetyper används för att studera hushållsutgifter. En del av tillskotten gick till utbildnings- och hälsorelaterade utgifter och en del till vardagsvaror; utgiftsresponsen varierade med inkomst."
+          }
+        ]
+      },
+      {
+        "id": "hyresstopp-hyresreglering-bostad",
+        "title": "Hur påverkar hyresreglering och hyresstopp hyresgäster och bostadsutbud?",
+        "assessment": "mixed",
+        "outcome": "Hyresgästers kvarboende och flyttbenägenhet samt utbudet av hyresbostäder vid skärpt hyresreglering.",
+        "finding": "Amerikansk reformforskning visar att skärpt hyresreglering minskade befintliga hyresgästers flyttbenägenhet med omkring 20 procent och dämpade bortträngning på kort sikt, samtidigt som fastighetsägare minskade hyresutbudet med omkring 15 procent genom ombildning och nyproduktion utanför regleringen, vilket på längre sikt pressade upp marknadshyrorna. Boverkets svenska systemgenomgång visar att Sveriges kollektiva förhandlings- och bruksvärdessystem skiljer sig från amerikanska hyrestak och redan sätter ramar för hyresutvecklingen.",
+        "quality": "Diamond, McQuade och Qian (American Economic Review, 2019) utnyttjar en kvasiexperimentell lagändring i San Francisco 1994 med individdata om flyttningar och fastighetsutbud; originalabstract är läst. Boverkets rapport (2014) beskriver det svenska hyressättningssystemets regelverk och mekanismer i original-PDF.",
+        "applicability": "Indirekt men relevant bakgrund om målkonflikten mellan kortsiktigt hyresskydd och långsiktigt utbud. San Franciscos reglering gällde varaktiga hyrestak på en marknad med fri nybildning, medan V:s förslag gäller en akut svensk stopplag under pågående förhandlingar inom bruksvärdessystemet.",
+        "limits": "Fastställer inte effekten av en tidsbegränsad svensk stopplag på underhåll, nyproduktion eller förhandlingsklimat. Olika undantag för nyproduktion och ombildningsregler ger olika utfall mellan länder och tidsperioder.",
+        "proposal_refs": [
+          {
+            "party": "V",
+            "title": "Frys hyrorna medan reglerna ses över",
+            "text": "V föreslår en akut stopplag för hyror under förhandlingar och en utredning om hyresgästernas skydd. Partiet vill lagstifta om parterna inte når en lösning.",
+            "source_url": "https://www.vansterpartiet.se/nyheter/frys-hyran-dags-att-ge-hyresgasterna-en-andningspaus/"
+          }
+        ],
+        "policy_sources": [],
+        "studies": [
+          {
+            "name": "Diamond, McQuade och Qian · The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality (AER 2019)",
+            "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20181289",
+            "date": null,
+            "supports": "Originalabstract läst (DOI 10.1257/aer.20181289): 20 procent lägre flyttbenägenhet och minskad bortträngning för befintliga hyresgäster, samtidigt som hyresutbudet minskade med 15 procent genom ombildningar och ombyggnad."
+          },
+          {
+            "name": "Boverket · Det svenska hyressättningssystemet (2014)",
+            "url": "https://www.boverket.se/globalassets/publikationer/dokument/2014/det-svenska-hyressattningssystemet.pdf",
+            "date": null,
+            "supports": "Beskriver samspelet mellan kollektiva hyresförhandlingar och bruksvärdessystemet samt hur detta skiljer sig från både fri marknadshyra och administrativa hyrestak."
+          }
+        ]
+      },
+      {
+        "id": "isk-skattefri-grundniva-sparande",
+        "title": "Ökar en skattefri grundnivå på ISK hushållens sparande, och vem gynnas?",
+        "assessment": "mixed",
+        "outcome": "Effektiv kapitalskatt, fördelningseffekter och incitament till nysparande vid en skattefri grundnivå på investeringssparkonto.",
+        "finding": "En skattefri grundnivå sänker den effektiva kapitalskatten till noll för sparare under taket och gör det enklare att spara i aktier och fonder. Samtidigt bedömde remissinstanser som Konjunkturinstitutet och Ekonomistyrningsverket (återgivna i lagrådsremissen om 300 000 kronor) att skattelättnaden i stor utsträckning tillfaller personer som redan sparar mycket, att den inte ger någon marginell skattesänkning för den som redan ligger över taket och att den kan stimulera omfördelning inom familjer snarare än nytt sparande. Riksrevisionen (2018) fann att ISK förenklat sparandet men inneburit större offentligfinansiellt skattebortfall än regeringen ursprungligen beräknade.",
+        "quality": "Två svenska myndighets- och lagstiftningsunderlag: Finansdepartementets lagrådsremiss (30 maj 2024) med redovisade remissbedömningar från bland annat Konjunkturinstitutet och ESV, samt Riksrevisionens effektivitetsgranskning RiR 2018:19 av ISK:s användning och skatteeffekter. Konsekvensanalyser och myndighetsgranskningar är inte efterhandsmätningar av 2025–2026 års reform.",
+        "applicability": "Gäller direkt det svenska ISK-systemet, men lagrådsremissen analyserade nivån 300 000 kronor och Riksrevisionen granskade ISK före grundnivåns införande. Ingen empirisk efterhandsutvärdering finns ännu av en höjning till 500 000 kronor.",
+        "limits": "Visar inte hur stort det faktiska nysparandet blir bland låg- och medelinkomsttagare vid en höjning till 500 000 kronor eller exakt var skattebortfallet landar vid förändrat ränteläge.",
+        "proposal_refs": [
+          {
+            "party": "L",
+            "title": "Skattefritt ISK-sparande upp till 500 000 kronor",
+            "text": "L föreslår en skattefri nivå på 500 000 kronor för ISK-sparande.",
+            "source_url": "https://www.liberalerna.se/var-politik-valet-2026"
+          },
+          {
+            "party": "M",
+            "title": "ISK-gräns på 500 000 kronor",
+            "text": "Uttryckligt vallöfte 2026: M vill höja den skattefria nivån på ISK till 500 000 kronor.",
+            "source_url": "https://moderaterna.se/var-politik/ekonomisk-politik-och-foretagande/"
+          }
+        ],
+        "policy_sources": [],
+        "studies": [
+          {
+            "name": "Regeringskansliet / Finansdepartementet · Lagrådsremiss: En skattefri grundnivå för sparande på investeringssparkonto och i kapitalförsäkring (2024)",
+            "url": "https://www.regeringen.se/rattsliga-dokument/lagradsremiss/2024/05/en-skattefri-grundniva-for-sparande-pa-investeringssparkonto-och-i-kapitalforsakring/",
+            "date": "2024-05-30",
+            "supports": "Konsekvensanalys av 300 000-kronorsnivån, noll marginalskatt under taket och oförändrad marginalskatt över taket, samt återgivna remissinvändningar från Konjunkturinstitutet och ESV om fördelning och omfördelning inom familjen."
+          },
+          {
+            "name": "Riksrevisionen · Investeringssparkonto – en enkel sparform i ett komplext skattesystem (RiR 2018:19)",
+            "url": "https://www.riksrevisionen.se/download/18.2008b69c18bd0f6ed3f290e7/1529913565227/RiR_2018_19_ANPASSAD.pdf",
+            "date": null,
+            "supports": "Effektivitetsgranskning av ISK: visar förenkling för sparare, kapitalunderlagets snabba tillväxt (707 mdkr 2017) och att skattebortfallet blev större än regeringen ursprungligen beräknat."
           }
         ]
       }
@@ -7566,7 +7638,7 @@
     ]
   },
   "integrity": {
-    "reviewed_at": "2026-12-01",
+    "reviewed_at": "2026-12-02",
     "method": "Manuellt kuraterat, icke uttömmande urval med samma avgränsningar för alla partier. För nya regionala och kommunala fall krävs en tydligt attribuerbar företrädare eller roll samt daterat primärunderlag eller en identifierbar formell granskning; dokumenterat utfall, tillgängligt bemötande och begränsningar redovisas. Anklagelser, granskningar, utredningar och domar hålls isär; osäker identitet eller status lämnas som en forskningslucka. Inga fallkvoter eller slutsatser om förekomst används. Inget jämförbart mått på förekomst eller gemensam nämnare finns. Antal fall är inte ett mått på korruption. Partikoppling avser berörda företrädare vid händelsen, inte kollektiv skuld. Rättsliga utfall, tillsyn och etiska frågor hålls isär. Granskningsdatumet innebär inte att historiska källor beskriver nuläget. Källornas publicerings-, uppdaterings- eller beslutsdatum anges; betydelsefulla läs- och aktualitetsbegränsningar redovisas per fall.",
     "coverage": [
       {
@@ -7575,7 +7647,7 @@
       },
       {
         "party": "KD",
-        "note": "Nationell granskning av beredningen av sekretess för elstöd. I Blekinge bedömde KD:s interna utredare att Deborah Lind var jävig när hon deltog i beslutet om sitt gruppledararvode. Enligt utredaren var hennes deltagande inte utslagsgivande, och han fann inte stöd för de bredare korruptionsanklagelserna. SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller KD-företrädare, några tidigare M; individuell återbetalningsskyldighet och avsikt är inte fastställda här."
+        "note": "Nationell granskning av beredningen av sekretess för elstöd. I Blekinge bedömde KD:s interna utredare att Deborah Lind var jävig när hon deltog i beslutet om sitt gruppledararvode; deltagandet var enligt utredaren inte utslagsgivande och bredare korruptionsanklagelser fick inte stöd. I Region Jämtland Härjedalen ingick KD i det styrande S/KD/V-samarbetet när revisorerna avstyrkte ansvarsfrihet för regionstyrelsen 2024; fullmäktige beviljade ansvarsfrihet 30–21. I Region Skåne gav regionfullmäktige Sjukhusstyrelse Helsingborg (ordf. Anders Lundström, KD) en formell anmärkning men beviljade ansvarsfrihet för 2024. SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller KD-företrädare, några tidigare M; individuell återbetalningsskyldighet och avsikt är inte fastställda här."
       },
       {
         "party": "L",
@@ -7583,7 +7655,7 @@
       },
       {
         "party": "M",
-        "note": "Nationell rekryteringsgranskning utan KU-invändningar, försenat privat reseavdrag, regionala intressekonfliktgranskningar i Stockholm och på Gotland, kommunala frianden och Ersta-kontraktets nedlagda förundersökning. SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller M-företrädare; kommunens beslut avgör inte varje persons ansvar eller avsikt. Dessa olika utfall får inte sammanräknas som fastställda oegentligheter."
+        "note": "Nationell rekryteringsgranskning utan KU-invändningar, försenat privat reseavdrag, regionala granskningar i Stockholm, på Gotland och i Region Skåne (anmärkning mot Sjukhusstyrelse Helsingborg 2025), kommunala frianden och Ersta-kontraktets nedlagda förundersökning. SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller M-företrädare; kommunens beslut avgör inte varje persons ansvar eller avsikt. Dessa olika utfall får inte sammanräknas som fastställda oegentligheter."
       },
       {
         "party": "MP",
@@ -7591,15 +7663,15 @@
       },
       {
         "party": "S",
-        "note": "Nationella fall om informationsansvar vid Transportstyrelsen och historisk kontokortsanvändning med nedlagd förundersökning. SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller S-företrädare; kommunens beslut avgör inte varje persons ansvar eller avsikt. Inget annat regionalt S-fall färdigverifierat i detta urval."
+        "note": "Nationella fall om informationsansvar vid Transportstyrelsen och historisk kontokortsanvändning med nedlagd förundersökning. Regionalt ärende i Region Jämtland Härjedalen där revisorerna avstyrkte ansvarsfrihet för regionstyrelsen 2024 under S/KD/V-majoriteten men fullmäktige beviljade ansvarsfrihet 30–21 (revisionskritik om styrning och uppsiktsplikt, inte brott eller korruption). SVT:s begränsade Ronneby-lista över belopp över 30 000 kr innehåller S-företrädare; kommunens beslut avgör inte varje persons ansvar eller avsikt."
       },
       {
         "party": "SD",
-        "note": "Nationell dom om reseersättningar, Nybergs pågående åtal enligt källa 19 november 2026, anonyma konton, järnrörshändelsen, hanteringen av en mc-varning samt Jomshofs nedlagda utredning. Kommunalt flerpartifall med lagakraftvunnet friande och lokalt externt granskningsärende i Skinnskatteberg ingår. I det senare kritiserade en extern granskning jäv; kommunstyrelsen röstade 6–5 mot polisanmälan och gav förvaltningen i uppdrag att ta fram åtgärdspunkter. Detta är inte en brottmålsdom. Inget regionalt fall färdigverifierat. Urvalet är inte alla SD-ärenden och olika personer och utfall hålls isär."
+        "note": "Nationell dom om reseersättningar, Nybergs pågående åtal enligt källa 19 november 2026, anonyma konton, järnrörshändelsen, hanteringen av en mc-varning samt Jomshofs nedlagda utredning. Regionalt ärende i Region Skåne där regionfullmäktige riktade en formell anmärkning mot Sjukhusstyrelse Helsingborg (där KD, M och SD utgjorde den styrande majoritet som oppositionen ville rikta anmärkningen mot) men beviljade ansvarsfrihet för 2024 (vårdgarantistyrning, inte brott eller korruption). Kommunalt flerpartifall med lagakraftvunnet friande och lokalt externt granskningsärende i Skinnskatteberg ingår (kommunstyrelsen röstade 6–5 mot polisanmälan och fullmäktige beviljade ansvarsfrihet i maj 2026 trots revisorernas anmärkning). Urvalet är inte alla SD-ärenden och olika personer och utfall hålls isär."
       },
       {
         "party": "V",
-        "note": "Lokalt Alingsåsfall: Sveriges Radio och Göteborgs-Posten rapporterade den 28 april 2026 att tingsrätten dömt en tidigare V-topp, tidigare rapporterad som gruppledare och kassör, för 11 fall av förskingring och 35 fall av trolöshet mot huvudman. GP beskriver användning av ett bankkort knutet till partiet; åtalsrapporteringen skiljer förskingringsbrotten kopplade till en tidigare arbetsgivare. Personen namnges inte i källorna. Originaldom, exakt gärningsfördelning och överklagande/laga kraft är inte verifierade. Ärendet gäller lokala partimedel, inte kommunala skattemedel eller kollektiv skuld. Inget regionalt V-fall är färdigverifierat."
+        "note": "Lokalt Alingsåsfall: Sveriges Radio och Göteborgs-Posten rapporterade den 28 april 2026 att tingsrätten dömt en tidigare V-topp för 11 fall av förskingring och 35 fall av trolöshet mot huvudman; originaldom och laga kraft är inte verifierade och ärendet gäller lokala partimedel, inte kommunala skattemedel eller kollektiv skuld. Regionalt ärende i Region Jämtland Härjedalen där V ingick i det styrande S/KD/V-samarbetet när revisorerna avstyrkte ansvarsfrihet för regionstyrelsen 2024 men fullmäktige beviljade ansvarsfrihet 30–21 (kommunalrättslig styrningskritik, inte brott eller korruption)."
       }
     ],
     "cases": [
@@ -8479,19 +8551,19 @@
         "party_context": "Jonny Emtin (SD) var kommunalråd och kommunstyrelsens ordförande. SVT rapporterade att han beställde installationsarbetet samtidigt som han hade en funktion i företaget som fick uppdraget. Partikopplingen gäller den granskade företrädaren, inte SD kollektivt.",
         "level": "local",
         "place": "Skinnskatteberg",
-        "period": "Inköp och installation i slutet av 2024; extern granskning och kommunstyrelsens beslut den 14 april 2026",
+        "period": "Inköp och installation i slutet av 2024; extern granskning och kommunstyrelsens beslut den 14 april 2026; ansvarsprövning i kommunfullmäktige den 4 maj 2026",
         "category": "interests",
         "legal_status": "oversight",
-        "status_date": "2026-04-14",
+        "status_date": "2026-05-05",
         "summary": "Skinnskattebergs kommun köpte och installerade en begagnad ishockeyrink för 280 000 kronor. SVT återgav den externt beställda granskningens bedömning att Emtins roller innebar både intressejäv och delikatessjäv enligt kommunallagen. Kommunstyrelsens protokoll visar samtidigt att Emtin anmälde jäv och inte deltog i ärendets behandling eller beslut.",
-        "legal_summary": "Detta är kritik från en extern granskning, inte ett åklagarbeslut eller en dom. Kommunstyrelsen beslutade den 14 april 2026, med röstsiffrorna 6–5, att inte lämna in en polisanmälan. De citerade källorna fastställer inte straffrättsligt ansvar.",
+        "legal_summary": "Detta är kritik från en extern granskning och kommunrevisionen, inte ett åklagarbeslut eller en dom. Kommunstyrelsen beslutade den 14 april 2026, med röstsiffrorna 6–5, att inte lämna in en polisanmälan. I maj 2026 riktade kommunrevisorerna enligt SVT allvarlig kritik och en anmärkning mot kommunstyrelsen för 2025 men rekommenderade ansvarsfrihet, som kommunfullmäktige också beviljade. De citerade källorna fastställer inte straffrättsligt ansvar.",
         "accountability": "Ärendet gäller jäv och kommunens inköps- och kontrollrutiner. Protokollet visar att kommunstyrelsen ändå gav förvaltningen i uppdrag att ta fram åtgärdspunkter utifrån rapportens kritik. Beslutet att inte polisanmäla är inte ett frikännande eller ett besked om att kritiken saknade grund.",
         "response": "Emtin sade till SVT att jävsfrågan var en tolkningsfråga och att han tog till sig av kritiken. Han deltog inte i kommunstyrelsens behandling av ärendet efter att ha anmält jäv.",
-        "outcome": "Kommunstyrelsen avstod från att lämna in en polisanmälan och gav separat förvaltningen i uppdrag att ta fram åtgärdspunkter. Källorna här innehåller ingen brottmålsdom eller något åklagaravgörande om Emtin.",
+        "outcome": "Kommunstyrelsen avstod från att lämna in en polisanmälan och gav separat förvaltningen i uppdrag att ta fram åtgärdspunkter. Den 4 maj 2026 beviljade kommunfullmäktige enligt SVT kommunstyrelsen ansvarsfrihet för 2025 efter oenig debatt, trots revisorernas anmärkning om bristande styrning och intern kontroll. Källorna här innehåller ingen brottmålsdom eller något åklagaravgörande om Emtin.",
         "limits": [
           "Granskningens jävbedömning återges genom SVT:s rapportering; hela Conectura-rapporten har inte självständigt lästs i denna genomgång.",
           "Kommunstyrelsens protokoll visar att Emtin anmälde jäv och inte deltog. Den proceduråtgärden avgör inte om kritiken i sak var riktig.",
-          "Kommunstyrelsens beslut att inte göra en polisanmälan är varken en dom, ett åklagarbeslut eller ett frikännande.",
+          "Kommunstyrelsens beslut att inte göra en polisanmälan och fullmäktiges ansvarsfrihetsbeslut i maj 2026 är varken en dom, ett åklagarbeslut eller ett frikännande.",
           "SVT rapporterade också om en bredare utredning av flera personer utan att identifiera Emtin som en av dem. Detta ärende påstår inte att han utreddes.",
           "De citerade källorna fastställer inte personlig ersättning eller straffrättsligt ansvar för Emtin.",
           "Kritiken gäller en kommunal företrädare och innebär inte kollektiv skuld för SD."
@@ -8517,6 +8589,13 @@
             "date": "2026-04-14",
             "kind": "reporting",
             "supports": "Kommunstyrelsens beslut och den politiska hanteringen efter granskningen; protokollet är primärkällan för röstsiffror och åtgärdspunkter."
+          },
+          {
+            "name": "SVT Nyheter Västmanland – Jonny Emtin (SD) får ansvarsfrihet av kommunfullmäktige i Skinnskatteberg",
+            "url": "https://www.svt.se/nyheter/lokalt/vastmanland/efter-rinkaffaren-jonny-emtin-sd-far-ansvarsfrihet-av-kommunfullmaktige-i-skinnskatteberg",
+            "date": "2026-05-05",
+            "kind": "reporting",
+            "supports": "Kommunfullmäktiges beslut om ansvarsfrihet för 2025 samt kommunrevisorernas anmärkning om bristande styrning, uppföljning och intern kontroll."
           }
         ]
       },
@@ -8715,6 +8794,100 @@
             "date": "2026-09-02",
             "kind": "reporting",
             "supports": "Hans tidigare partiuppdrag, partiets besked att han lämnade på egen begäran efter att partiet fick kännedom om misstankarna, och den tidsmässiga osäkerheten. Artikeln innehåller även en separat odlingsmisstanke som inte behandlas som fastställd här."
+          }
+        ]
+      },
+      {
+        "id": "region-jamtland-harjedalen-ansvarsprovning-2024",
+        "title": "Region Jämtland Härjedalen: avstyrkt ansvarsfrihet för regionstyrelsen",
+        "parties": [
+          "KD",
+          "S",
+          "V"
+        ],
+        "party_context": "Region Jämtland Härjedalen styrdes under 2024 av majoritetssamarbetet Socialdemokraterna (S), Kristdemokraterna (KD) och Vänsterpartiet (V), med Bengt Bergqvist (S) som regionstyrelsens ordförande och Lars-Erik Olofsson (KD) som förste vice ordförande. I fullmäktiges votering den 30 april 2025 kom samtliga 30 ja-röster för ansvarsfrihet från S, KD och V, medan 21 oppositionsledamöter från M, C, SD och MP röstade nej och reserverade sig. Fullmäktiges presidium betonade samtidigt att regionstyrelsens ansvar är kollektivt över hela styrelsen, där även M, C, SD och MP satt.",
+        "level": "regional",
+        "place": "Region Jämtland Härjedalen",
+        "period": "Verksamhetsåret 2024; revisorernas utlåtande och regionfullmäktiges ansvarsprövning den 30 april 2025",
+        "category": "conduct",
+        "legal_status": "oversight",
+        "status_date": "2025-04-30",
+        "summary": "Region Jämtland Härjedalens folkvalda revisorer avstyrkte att regionfullmäktige beviljade ansvarsfrihet för regionstyrelsen för 2024. Enligt protokollet bedömde revisorerna att styrelsen inte vidtagit tillräckligt kraftfulla åtgärder för att nå de finansiella målen, brustit i sin uppsiktsplikt gentemot hälso- och sjukvårdsnämnden samt brustit i beredningen av Regionplan 2025–2027 (underbalanserad budget) och ärendet hösten 2024 om hälso- och sjukvårdsnämndens underskott utan beloppsgräns. Den interna kontrollen bedömdes delvis tillräcklig men inte helt enligt tillämpningsanvisningarna. Fullmäktige gick emot revisorerna och beviljade ansvarsfrihet med röstsiffrorna 30–21.",
+        "legal_summary": "Detta är formell kommunalrättslig revisionskritik och en politisk ansvarsprövning enligt kommunallagen, inte en brottmålsdom, brottsmisstanke eller ett korruptionsfynd. Regionstyrelsens ledamöter anmälde jäv och deltog inte i beslutet. Regionfullmäktige beviljade ansvarsfrihet den 30 april 2025 trots revisorernas avstyrkande.",
+        "accountability": "Ärendet prövar regionstyrelsens ekonomiska styrning, uppsiktsplikt över hälso- och sjukvårdsnämnden och formella ärendeberedning enligt kommunallagen. Att en fullmäktigemajoritet beviljar ansvarsfrihet mot revisorernas rekommendation visar hur den politiska ansvarsprövningen fungerar i praktiken — det upphäver inte revisorernas sakliga kritik och fastställer heller inget brott.",
+        "response": "I sin förklaring enligt 5 kap. 32 § kommunallagen delade regionstyrelsen bedömningen att det ekonomiska läget var mycket svårt men framhöll att man prioriterat en långsiktig strategi med effektivisering, samordning och digitalisering framför kortsiktiga vårdnedskärningar. Styrelsen och fullmäktiges presidium pekade på kraftigt ökade pensionskostnader (164 mkr 2023 och 457 mkr 2024) och negativa resultat i 16 av 21 regioner 2024. I debatten uppgav Jenny Sellsve (S) till SVT att man inte enbart kan titta på ekonomin.",
+        "outcome": "Regionfullmäktige beviljade regionstyrelsen och dess ledamöter ansvarsfrihet för 2024 med 30 ja-röster (S, KD, V) mot 21 nej-röster (M, C, SD, MP) och 0 avstår. Samtliga 21 oppositionsledamöter reserverade sig. Presidiet underströk samtidigt i beslutsmotiveringen att regionstyrelsen måste fullfölja planerade åtgärder och hålla budget.",
+        "limits": [
+          "Kommunal revision och ansvarsprövning gäller styrning, budgetansvar och uppsiktsplikt — detta är varken brottsmisstanke, åtal eller korruptionsfynd.",
+          "Regionfullmäktiges presidium bedömde regionstyrelsens formella ansvar som kollektivt för hela styrelsen, inklusive oppositionsledamöter från M, C, SD och MP. Partitaggarna (KD, S, V) speglar den styrande majoritet som protokollet anger och samtliga 30 ja-röster för ansvarsfrihet, medan M, C, SD och MP röstade nej och reserverade sig.",
+          "Fullmäktiges beslutsmotivering hänvisar till sektorövergripande kostnadschocker under 2023–2024 med negativa resultat i 16 av 21 regioner; regionala underskott har både politiska och yttre orsaker.",
+          "Revisorernas revisionsberättelse och redogörelse (REV-39-2024) återges via regionfullmäktiges protokoll och SVT:s rapportering; de separata revisionsbilagorna har inte lästs i original här.",
+          "Senare ansvarsprövningar eller utfall för verksamhetsåret 2025 ingår inte i detta ärende."
+        ],
+        "sources": [
+          {
+            "name": "Region Jämtland Härjedalen – Regionfullmäktiges protokoll § 37 (RS/67/2025), 30 april 2025, s. 1–10",
+            "url": "https://diariet.regionjh.se/diariet/files/90c0e20f-fba1-4b11-bab3-0f81c17c08cf.pdf",
+            "date": "2025-04-30",
+            "kind": "primary",
+            "supports": "Revisorernas avstyrkande och kritikpunkter, regionstyrelsens och oppositionspartiernas förklaringar, presidiets motivering, jävsanmälningar, reservationer samt voteringslistan (30 ja från S/KD/V mot 21 nej från M/C/SD/MP)."
+          },
+          {
+            "name": "SVT Nyheter Jämtland – Ansvarsfrihet för regionstyrelsen i Region Jämtland Härjedalen trots hård revisorskritik",
+            "url": "https://www.svt.se/nyheter/lokalt/jamtland/ansvarsfrihet-for-regionstyrelsen-i-region-jamtland-harjedalen-trots-hard-revisorskritik",
+            "date": "2025-04-30",
+            "kind": "reporting",
+            "supports": "Uttalanden från revisorernas ordförande Jan Rönngren om underskottet på nästan en miljard på två år, Jenny Sellsve (S) och Thomas Andersson (C), samt kontexten att revisorerna avstyrkt sju gånger på elva år."
+          }
+        ]
+      },
+      {
+        "id": "region-skane-helsingborg-vardgaranti-2025",
+        "title": "Region Skåne: anmärkning mot Sjukhusstyrelse Helsingborg",
+        "parties": [
+          "KD",
+          "M",
+          "SD"
+        ],
+        "party_context": "Sjukhusstyrelse Helsingborg leddes av ordförande Anders Lundström (KD) med Richard Lundberg (M) som tjänstgörande ordförande i styrelseprotokoll. I Region Skånes regionfullmäktigeprotokoll den 10 juni 2025 yrkade oppositionen (MP, S, C) att anmärkningen skulle riktas specifikt mot ledamöterna från KD, M och SD; fullmäktige beslutade dock att rikta anmärkningen mot hela sjukhusstyrelsen. Region Skåne styrdes övergripande av M, KD och L i samverkan med SD.",
+        "level": "regional",
+        "place": "Region Skåne",
+        "period": "Besparingsbeslut 2024; revisorernas anmärkning våren 2025; regionfullmäktiges ansvarsprövning den 10 juni 2025",
+        "category": "conduct",
+        "legal_status": "oversight",
+        "status_date": "2025-06-10",
+        "summary": "Patientnämnden i Skåne larmade IVO i slutet av 2024 om att patienter vid Helsingborgs lasarett systematiskt nekats samordning till andra vårdgivare när vårdgarantin inte uppfylldes, efter ett sparbeting på 70 miljoner kronor. Region Skånes revisorer riktade under våren 2025 skarp kritik och en anmärkning mot Sjukhusstyrelse Helsingborg. Den 10 juni 2025 ställde sig regionfullmäktige bakom en formell anmärkning mot sjukhusstyrelsen men beviljade samtidigt styrelsen och dess enskilda ledamöter ansvarsfrihet för 2024.",
+        "legal_summary": "Detta är kommunalrättslig revisionskritik och en formell anmärkning från regionfullmäktige enligt kommunallagen, inte en brottmålsdom, misstanke om brott eller ett korruptionsfynd. Fullmäktige riktade anmärkningen mot hela sjukhusstyrelsen men beviljade ansvarsfrihet för 2024.",
+        "accountability": "Ärendet gäller politisk styrning av lagstadgad vårdgaranti, patientinformation och patientsäkerhet vid besparingar. Både regionens revisorer och regionfullmäktige riktade formell anmärkning, samtidigt som ansvarsfrihet beviljades.",
+        "response": "I sitt skriftliga svar till regionfullmäktige i maj 2025 uppgav Sjukhusstyrelse Helsingborg att det var allvarligt och oacceptabelt att patienter drabbats och att samma misstag inte ska kunna ske igen. Ordförande Anders Lundström (KD) sade till P4 Kristianstad: ”Vi är ödmjukt medvetna om att vi har brustit i agerande.”",
+        "outcome": "Regionfullmäktige i Region Skåne riktade den 10 juni 2025 en formell anmärkning mot Sjukhusstyrelse Helsingborg och beviljade samtidigt styrelsen samt enskilda ledamöter ansvarsfrihet för 2024. Ledamöter i sjukhusstyrelsen deltog inte i beslutet. Oppositionspartier (MP, S, C) reserverade sig mot att anmärkningen riktades mot hela styrelsen i stället för enbart majoritetens företrädare.",
+        "limits": [
+          "Formell revisions- och fullmäktigeanmärkning gäller vårdgarantistyrning och hälso- och sjukvårdslagstiftning — detta är inte en brottmålsdom eller ett korruptionsfynd.",
+          "Regionfullmäktige riktade anmärkningen mot hela Sjukhusstyrelse Helsingborg; partitaggarna (KD, M, SD) följer de ledamöter som oppositionens yrkande i protokollet pekade ut som styrande majoritet i styrelsen (och ordförandeposterna), medan Region Skånes övergripande styre utgjordes av M, KD och L med SD-samverkan.",
+          "Region Skånes original-PDF på skane.se returnerade HTTP 403 vid direkt automatisk nedladdning; protokollets lydelse och beslutsmeningar bygger på indexerad officiell protokollstext kompletterad med Läkartidningens och P4 Kristianstads rapportering.",
+          "Eventuella senare beslut från Inspektionen för vård och omsorg (IVO) har inte verifierats i detta underlag."
+        ],
+        "sources": [
+          {
+            "name": "Region Skåne – Regionfullmäktiges protokoll 2025-06-10 (ansvarsprövning och anmärkning mot Sjukhusstyrelse Helsingborg)",
+            "url": "https://www.skane.se/namndshandlingar/85390337/",
+            "date": "2025-06-10",
+            "kind": "primary",
+            "supports": "Beslutet att rikta anmärkning mot Sjukhusstyrelse Helsingborg och bevilja ansvarsfrihet för 2024, jäv för styrelsens ledamöter samt MP:s, S:s och C:s yrkande och reservation om KD-, M- och SD-ledamöterna (indexerat officiellt textutdrag)."
+          },
+          {
+            "name": "Läkartidningen – Ansvarsfrihet och anmärkning för Helsingborgs sjukhusstyrelse",
+            "url": "https://lakartidningen.se/nyheter/ansvarsfrihet-och-anmarkning-for-helsingborgs-sjukhusstyrelse/",
+            "date": "2025-06-11",
+            "kind": "reporting",
+            "supports": "Regionfullmäktiges beslut den 10 juni 2025, patientnämndens IVO-larm och revisorernas kritik mot rutinerna kring vårdgarantisamordning."
+          },
+          {
+            "name": "Sveriges Radio P4 Kristianstad – Ångerfull sjukhusstyrelse: ”Ska inte hända igen”",
+            "url": "https://www.sverigesradio.se/artikel/angerfull-sjukhusstyrelse-ska-inte-handa-igen",
+            "date": "2025-05-09",
+            "kind": "reporting",
+            "supports": "Sjukhusstyrelsens skriftliga svar till regionfullmäktige och ordförande Anders Lundströms (KD) uttalande."
           }
         ]
       }

@@ -107,11 +107,13 @@ function policySource(host,source,key) {
   else if(policyPack().provenance?.verification === 'delegated_source_review')host.append(el('span','† Delegerad källgranskning, inte ny oberoende verifiering','evidence-badge'));
   if(source?.recheck)host.append(el('p',source.recheck.note,source.recheck.blocked ? 'freshness error policy-source-recheck' : 'freshness policy-source-recheck'));
 }
-function policySection(host,id,title) {
+function policySection(host,id,title,hasHeading = false) {
   const section = el('details',undefined,'policy-section'),summary = el('summary',title);
   section.id = id;section.dataset.focusKey = `policy:section:${id}`;
   summary.dataset.focusKey = `policy:section:${id}:summary`;
-  section.append(summary);host.append(section);return section;
+  section.append(summary);
+  if(!hasHeading)section.append(el('h4',title,'sr-only'));
+  host.append(section);return section;
 }
 function researchPackError(pack) {
   if(!pack)return 'Forskningsunderlag saknas i denna hämtning. Ingen bedömning av förslagen kan visas.';
@@ -585,9 +587,9 @@ function updatePartyPolicyView(force = false, code = $('policy-dossier').open &&
   const scopeNote = el('p',scope,'meta');scopeNote.id = 'policy-view-context';host.append(scopeNote);
   renderCurrentLeaderBackgrounds(policySection(host,'policy-leader-backgrounds','Ledningens utbildning & arbetsliv'),code);
   renderPolicyStatements(host,code);
-  renderPolicyShifts(policySection(host,'policy-shifts','Daterade förändringar · före och efter'),code);
+  renderPolicyShifts(policySection(host,'policy-shifts','Daterade förändringar · före och efter',true),code);
   renderPolicyMatrix(host,code);
-  renderPolicyJuxtapositions(policySection(host,'policy-observations','Säger jämfört med driver · beräknade observationer'),code);
+  renderPolicyJuxtapositions(policySection(host,'policy-observations','Säger jämfört med driver · beräknade observationer',true),code);
   const legacy = policySection(host,'policy-legacy','Tidigare granskade sakfrågereferat');
   legacy.append(el('p','Äldre referat är ett separat källager, inte nya 2026-prioriteringar.','meta'));
   const issues = legacyPartyIssues(code),list = el('ul',undefined,'statement-list');
@@ -1016,12 +1018,12 @@ function leaderFinancePackError(pack) {
 function renderLeaderFinances() {
   const host = $('leader-finances'),coverage = $('leader-finances-coverage'),
     coverageMetrics = $('leader-finances-coverage-metrics'),coverageLimits = $('leader-finances-coverage-limits'),mix = $('leader-finance-mix'),
-    filter = $('leader-finance-kind'),search = $('leader-finance-search'),status = $('leader-finance-status'),
+    filter = $('leader-finance-kind'),search = $('leader-finance-search'),reset = $('leader-finance-reset'),status = $('leader-finance-status'),
     pack = evidence?.economy?.leader_finances,error = leaderFinancePackError(pack);
   host.replaceChildren();mix.replaceChildren();
   const unavailable = message => {
     coverage.hidden = true;coverageMetrics.replaceChildren();coverageLimits.textContent = '';
-    filter.disabled = true;filter.replaceChildren(new Option('Filter inte tillgängligt','all'));search.disabled = true;
+    filter.disabled = true;filter.replaceChildren(new Option('Filter inte tillgängligt','all'));search.disabled = true;if(reset)reset.disabled = true;
     leaderFinanceKind = 'all';status.textContent = `Filtrering inte tillgänglig. ${message}`;
     economicError(host,message);
   };
@@ -1065,6 +1067,7 @@ function renderLeaderFinances() {
   filter.append(new Option(`Alla typer (${Object.values(kindCounts).reduce((sum,count)=>sum+count,0)})`,'all'));
   kinds.forEach(kind => filter.append(new Option(`${financialInterestKinds[kind]} (${kindCounts[kind]})`,kind)));
   filter.value = leaderFinanceKind;
+  if(reset)reset.disabled = !query && leaderFinanceKind === 'all';
   const visiblePeople = matchingPeople.filter(person => !person.profile || leaderFinanceKind === 'all' ||
     searchedInterests(person).some(item => item.kind === leaderFinanceKind));
   host.append(curatedAge(pack.reviewed_at));
@@ -1662,6 +1665,7 @@ function renderHistoryLanes(pack) { // H1: who led and who governed, one shared 
     spans.forEach((span,i) => {
       const person = meta[index][i];if(!person)return;
       if(person.count > 1) { // concurrent leaders (MP språkrör) share one lane, stacked
+        row.style.setProperty('--subs',person.count);
         span.classList.add('is-stacked');span.style.setProperty('--sub',person.index);span.style.setProperty('--subs',person.count);
       }
       span.dataset.historyLane = person.value;span.classList.toggle('is-selected',selected === person.value);
@@ -1742,10 +1746,15 @@ function renderHistoryRecords(pack) {
     item.append(el('dt',label),count);kinds.append(item);
   }
   const typeFilter = el('label','Typ av underlag','history-record-type-filter'),select = el('select');
+  typeFilter.htmlFor = 'history-record-kind';
+  select.id = 'history-record-kind';
+  select.setAttribute('aria-controls','history-records');
+  select.title = 'Dubbelklick, Backsteg/Delete eller långtryck återställer till alla typer';
   select.dataset.focusKey = 'history:records:kind';
   select.append(new Option('Alla typer','all'),...Object.entries(historyKinds).map(([kind,label]) => new Option(label,kind)));
   select.value = historyRecordKind;
   select.addEventListener('change',() => { historyRecordKind = select.value;renderPartyHistory(); });
+  resettable(select,null,() => { historyRecordKind = 'all';renderPartyHistory(); });
   typeFilter.append(select);
   overview.append(kinds,typeFilter);host.append(overview);
   let previousYear = null;
@@ -1945,6 +1954,13 @@ leaderFinanceSearch.addEventListener('keydown',event => {
   event.stopPropagation();
   leaderFinanceSearch.value = '';
   renderPartyEconomy();
+});
+$('leader-finance-reset')?.addEventListener('click',() => {
+  leaderFinanceKind = 'all';
+  $('leader-finance-kind').value = 'all';
+  leaderFinanceSearch.value = '';
+  renderPartyEconomy();
+  leaderFinanceSearch.focus();
 });
 $('influence-person-role').addEventListener('change',renderInfluencePeople);
 $('influence-person-role').title = 'Dubbelklick, Backsteg/Delete eller långtryck återställer till alla roller';

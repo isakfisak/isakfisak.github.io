@@ -59,6 +59,31 @@
       }
     },
     {
+      "id": "elin-wagner-namninsamling-1914",
+      "title": "Elin Wägner och namninsamlingen för kvinnlig rösträtt",
+      "kind": "Fotografi",
+      "date_label": "1914",
+      "date_precision": "year",
+      "institution": "Alvin",
+      "collection": "Kvinnohistoriska samlingarna, Göteborgs universitetsbibliotek (via Wikimedia Commons)",
+      "identifier": "alvin-record:116640",
+      "description": "Författaren och rösträttsaktivisten Elin Wägner framför de 30 banden med 351 454 namnunderskrifter som samlades in 1913–1914 med krav på kvinnlig rösträtt. Fotografiets exakta dag och fotograf är inte kända; bilden visar rösträttsrörelsens opinionsarbete före reformen 1919–1921.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Elin_W%C3%A4gner_och_namninsamlingen_1914.jpg",
+      "metadata_url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:Elin_W%C3%A4gner_och_namninsamlingen_1914.jpg&prop=imageinfo&iiprop=extmetadata&format=json",
+      "metadata_rights": null,
+      "image": {
+        "path": "/assets/photos/elin-wagner-namninsamling-1914.jpg",
+        "width": 960,
+        "height": 1797,
+        "alt": "Elin Wägner står i profil i vit blus, mörk kjol och hatt med en uppslagen bok i händerna framför en golvhög trave av 30 länsmärkta band med rösträttsunderskrifter, 1914.",
+        "credit": "Okänd fotograf. Kvinnohistoriska samlingarna, Göteborgs universitet (Alvin 116640), via Wikimedia Commons.",
+        "license": "Public domain (PD-Sweden-photo)",
+        "license_url": "https://commons.wikimedia.org/wiki/Template:PD-Sweden-photo",
+        "original_url": "https://commons.wikimedia.org/wiki/File:Elin_W%C3%A4gner_och_namninsamlingen_1914.jpg",
+        "changes": "Wikimedia Commons JPEG-miniatyr, 960 × 1797 bildpunkter, av originalet (1291 × 2416). Ingen innehållsändring."
+      }
+    },
+    {
       "id": "rostratt-huskvarna-1915",
       "title": "Rösträttsmöte i Huskvarna",
       "kind": "Fotografi",

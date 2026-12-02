@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-02T10:55:05.243636+00:00">
+<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-02T12:31:46.611452+00:00">
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://www.socialdemokraterna.se https://www.mp.se https://www.sd.se; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; connect-src &#x27;self&#x27;">
   <meta name="referrer" content="no-referrer">
@@ -63,7 +63,7 @@
       <p id="theme-status" role="status"></p>
     </div>
   </nav>
-  <main class="shell" id="main">
+  <main class="shell" id="main" tabindex="-1">
     <section id="overview" aria-labelledby="overview-title">
       <header class="section-heading"><div class="eyebrow">Det parlamentariska läget</div><h2 id="overview-title">Läget just nu</h2><p class="section-lead">Mandaten, regeringsläget och vad som har förändrats i underlaget.</p></header>
       <div class="overview-dashboard"><div class="overview-context">
@@ -88,7 +88,7 @@
     </section>
     <section id="opinion" aria-labelledby="polling-title">
       <header class="section-heading"><div class="eyebrow">Väljarstöd / inte en prognos</div><h2 id="polling-title">Opinion över tid</h2><p class="section-lead">Följ väljarstödet över tid och jämför med valresultat och enskilda mätningar.</p></header>
-      <div class="controls"><label for="opinion-range">Visa sedan</label><select id="opinion-range"><option value="2022" selected>Valet 2022</option><option value="2026">Valet 2026</option><option value="2018">Valet 2018</option><option value="all">Hela underlaget</option></select><button id="range-value" type="button" title="Återställ till valet 2022">Valet 2022</button></div>
+      <div class="controls"><label for="opinion-range">Visa sedan</label><select id="opinion-range" title="Dubbelklick, Backsteg/Delete eller långtryck återställer till valet 2022"><option value="2022" selected>Valet 2022</option><option value="2026">Valet 2026</option><option value="2018">Valet 2018</option><option value="all">Hela underlaget</option></select><button id="range-value" type="button" title="Återställ till valet 2022">Valet 2022</button></div>
       <p id="poll-method" class="meta">Opinionsunderlag saknas ännu.</p>
       <details id="poll-method-disclosure"><summary>Metod och begrepp · trend, felmarginal och 4 %-spärren</summary><p id="poll-method-body" class="meta"></p>
         <p><strong>Valet 2014.</strong> Välj ”Hela underlaget” för att se valresultatet den 14 september som diamanter, inte som en mätning. L hette då Folkpartiet liberalerna (FP). Andelarna avser alla 6&nbsp;231&nbsp;573 giltiga röster, även de på FI (3,12 %) och övriga partier (0,97 %). <a href="https://historik.val.se/val/val2014/slutresultat/R/rike/" target="_blank" rel="noopener noreferrer">Valmyndigheten: slutliga röster</a> · <a href="https://historik.val.se/val/val2014/slutresultat/R/rike/valda.html" target="_blank" rel="noopener noreferrer">349 mandat</a></p>
@@ -250,6 +250,7 @@
           <label for="leader-finance-search">Sök ledare eller intresseposter<input id="leader-finance-search" type="search" placeholder="Namn, period, källa eller text" autocomplete="off" aria-describedby="leader-finance-search-help" data-focus-key="economy:finance:search"></label>
           <span id="leader-finance-search-help" class="sr-only">Sök i ledarnamn, posternas titel, period, text och källnamn eller källstöd. Tryck Escape för att tömma sökningen utan att ändra övriga filter.</span>
           <label for="leader-finance-kind">Typ av post<select id="leader-finance-kind" data-focus-key="economy:finance:kind"><option value="all">Alla typer</option><option value="holding">Ägaruppgift</option><option value="board">Styrelse / organ</option><option value="employment">Tidigare yrkesroll</option><option value="fee">Redovisat arvode</option></select></label>
+          <button id="leader-finance-reset" type="button" data-focus-key="economy:finance:reset" disabled>Återställ filter</button>
         </div>
         <p id="leader-finance-status" class="meta" role="status" aria-live="polite"></p>
         <div id="leader-finances"></div>
@@ -264,7 +265,7 @@
         <p>Partiledningar, organisationsledare och politiska opinionsbildare. En belagd roll eller stor synlighet är inte samma sak som bevisad påverkan på väljare eller beslut.</p>
         <div class="knowledge-controls">
           <label for="influence-person-role">Påverkansväg<select id="influence-person-role"><option value="all">Alla roller</option><option value="party">Partiledning</option><option value="organisation">Organisationsledning</option><option value="opinion">Opinionsbildning</option></select></label>
-          <label for="influence-person-search">Namn eller organisation<input id="influence-person-search" type="search" placeholder="Namn, organisation, roll…" autocomplete="off"></label>
+          <label for="influence-person-search">Namn eller organisation<input id="influence-person-search" type="search" placeholder="Namn, organisation, roll…" autocomplete="off" title="Tryck Escape för att tömma sökningen"></label>
           <button id="influence-person-reset" type="button">Återställ roll och sökning</button>
         </div>
         <p id="influence-people-status" class="meta" role="status"></p>
@@ -279,7 +280,7 @@
       <div class="integrity-entry">
       <div id="integrity-source-state" class="meta"></div>
       <p class="evidence-boundary">Kurerat urval, inte korruptionsgrad. <a href="#integrity-concepts">Anklagelse ≠ dom</a>. Rättsläge vid källdatum, inte idag.</p>
-      <label class="integrity-search" for="integrity-search">Sök ort, person eller ärende<input id="integrity-search" type="search" placeholder="Kommun, region, person eller ärende" autocomplete="off"></label>
+      <label class="integrity-search" for="integrity-search">Sök ort, person eller ärende<input id="integrity-search" type="search" placeholder="Kommun, region, person eller ärende" autocomplete="off" title="Tryck Escape för att tömma sökningen"></label>
       <div class="integrity-filter-tools">
       <details id="integrity-filters"><summary id="integrity-filter-summary">Fler filter</summary>
       <div class="integrity-filters" role="group" aria-label="Filtrera ansvarsärenden">
@@ -341,7 +342,7 @@
           <summary id="authority-filter-summary">Fler filter · underlagstyp och söktext</summary>
           <div class="integrity-filters">
             <label for="authority-kind">Underlagstyp<select id="authority-kind"><option value="all">Alla underlagstyper</option><option value="legal">Rättsliga ärenden</option><option value="oversight">Tillsyn & revision</option></select></label>
-            <label for="authority-search">Sök i underlagen<input id="authority-search" type="search" placeholder="Jäv, inköp, yttrandefrihet…" autocomplete="off"></label>
+            <label for="authority-search">Sök i underlagen<input id="authority-search" type="search" placeholder="Jäv, inköp, yttrandefrihet…" autocomplete="off" title="Tryck Escape för att tömma sökningen"></label>
           </div>
         </details>
         <div class="controls"><button id="authority-reset" type="button">Återställ myndighetsurval</button></div>
@@ -462,7 +463,7 @@
         <details id="stat-table"><summary>Visa valda tidsserier som tabell</summary><div id="stat-table-body"></div></details>
         <details id="stat-comparison"><summary>Jämför alla platser · samma år och nyckeltal</summary>
           <div class="knowledge-controls">
-            <label for="stat-place-search">Sök plats<input id="stat-place-search" type="search" placeholder="Kommun eller region…" autocomplete="off"></label>
+            <label for="stat-place-search">Sök plats<input id="stat-place-search" type="search" placeholder="Kommun eller region…" autocomplete="off" title="Tryck Escape för att tömma sökningen"></label>
             <label for="stat-place-type">Geografisk nivå<select id="stat-place-type"><option value="K">Kommuner</option><option value="L">Regioner</option></select></label>
             <label for="stat-sort">Sortera<select id="stat-sort"><option value="name">Namn A–Ö</option><option value="high">Högst värde först</option><option value="low">Lägst värde först</option></select></label>
           </div>
@@ -475,7 +476,7 @@
           <summary id="stat-catalogue-summary">Hitta fler nyckeltal i hela katalogen</summary>
           <p id="stat-catalogue-help" class="meta">Sök i namn, definitioner och ursprung. Katalogposter är inte importerade mätvärden; en ny serie hämtas när du väljer den.</p>
           <form id="stat-search-form" class="knowledge-controls" role="search" aria-label="Sök statistiska nyckeltal">
-            <label for="stat-search">Sök nyckeltal<input id="stat-search" type="search" maxlength="200" placeholder="Vårdkö, skola, utsläpp…" autocomplete="off"></label>
+            <label for="stat-search">Sök nyckeltal<input id="stat-search" type="search" maxlength="200" placeholder="Vårdkö, skola, utsläpp…" autocomplete="off" title="Tryck Escape för att tömma sökningen"></label>
             <label for="stat-area">Verksamhetsområde<select id="stat-area"><option value="">Alla områden</option></select></label>
             <button type="submit">Sök i katalogen</button>
           </form>
@@ -488,7 +489,7 @@
         <h3 id="documents-title" tabindex="-1">Dokumentarkivet · fråga originalkällan</h3>
         <p id="document-intro">Sök bland motioner, propositioner, utredningar, granskningsrapporter och riksdagens frågor och svar. Dokumentdag och riksmöte visas separat.</p>
         <form id="document-search-form" class="knowledge-controls" role="search" aria-label="Sök i Riksdagens dokumentarkiv">
-          <label for="document-search">Sökord<input id="document-search" type="search" maxlength="200" placeholder="Sjukvård, klimat, jäv…" autocomplete="off"></label>
+          <label for="document-search">Sökord<input id="document-search" type="search" maxlength="200" placeholder="Sjukvård, klimat, jäv…" autocomplete="off" title="Tryck Escape för att tömma sökningen"></label>
           <label for="document-type">Dokumenttyp<select id="document-type">
             <option value="mot">Motioner</option><option value="prop">Propositioner</option><option value="bet">Betänkanden</option>
             <option value="ip">Interpellationer</option><option value="fr">Skriftliga frågor</option><option value="frs">Svar på skriftliga frågor</option>
@@ -510,7 +511,7 @@
       <div class="knowledge-part" id="knowledge-sources">
         <h3 id="source-guide-title" tabindex="-1">Källguiden · gå vidare med rätt underlag</h3>
         <p>Primärkällor för den som vill kontrollera, fördjupa och ställa fler frågor. En länkad portal betyder inte att hela dess databas har importerats.</p>
-        <label class="knowledge-featured" for="source-guide-search">Hitta källa eller ämne<input id="source-guide-search" type="search" placeholder="Vård, klimat, ekonomi, granskning…" autocomplete="off"></label>
+        <label class="knowledge-featured" for="source-guide-search">Hitta källa eller ämne<input id="source-guide-search" type="search" placeholder="Vård, klimat, ekonomi, granskning…" autocomplete="off" title="Tryck Escape för att tömma sökningen"></label>
         <p id="source-guide-status" role="status" class="meta"></p>
         <div id="source-guide-list" class="research-coverage-grid"></div>
       </div>
