@@ -876,14 +876,16 @@ function renderPartyWealth() {
   host.append(comparisons);
   if(known.length) {
     const comparable = row => row.year === pack.year && row.comparison_scope === 'central_party';
+    const dotsWrap = el('div',undefined,'two-col wealth-dots');
     [['assets_sek','Tillgångar'],['revenue_sek','Årsintäkter']].forEach(([field,name]) => {
       const all = ranked.filter(row => comparable(row) && finite(row[field]));
       if(!all.length)return;
       const top = Math.ceil(Math.max(...all.map(row => row[field])) / 1e8) * 100;
       const rows = shown.map(row => ({key:row.party,code:row.party,label:brand(row.party).name,value:comparable(row) && finite(row[field]) ? row[field] / 1e6 : null}))
         .sort((a,b) => (finite(b.value) ? b.value : -1) - (finite(a.value) ? a.value : -1));
-      host.append(dotScale(rows,{min:0,max:top,ticks:[0,top / 2,top].map(v => ({value:v,label:`${fmt(v,0)} mkr`})),unit:'mkr',digits:1,key:`economy:${field}`,label:`${name} ${pack.year} · miljoner kronor · samma riksorganisationer, skala från hela underlaget`}));
+      dotsWrap.append(dotScale(rows,{min:0,max:top,ticks:[0,top / 2,top].map(v => ({value:v,label:`${fmt(v,0)} mkr`})),unit:'mkr',digits:1,key:`economy:${field}`,label:`${name} ${pack.year} · miljoner kronor · samma riksorganisationer, skala från hela underlaget`}));
     });
+    if(dotsWrap.childElementCount)host.append(dotsWrap);
   }
   const rows = shown.map(row => [
     economicParty(row.party,`economy:wealth:${row.party}`),row.rank === null ? 'Placering saknas' : String(row.rank),
@@ -935,6 +937,9 @@ function partyPayPackError(pay) {
 function reportedPartyPay(row) { return row?.current_reported_total || row?.reported_total || (row?.basis === 'exact_total' ? row : null); }
 function renderPartyPay() {
   const host = $('economy-pay'),pay = evidence?.economy?.pay,error = partyPayPackError(pay);
+  const openDetails = new Set([...host.querySelectorAll('details[open][data-focus-key]')].map(node => node.dataset.focusKey));
+  const openRows = new Set([...host.querySelectorAll('button.pay-detail-toggle[aria-expanded="true"][data-focus-key]')].map(node => node.dataset.focusKey));
+  const focus = host.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
   host.replaceChildren();
   if(error){economicError(host,error);return;}
   host.append(el('h4','Senast källbelagda löneuppgifter'),
@@ -953,31 +958,81 @@ function renderPartyPay() {
     host.append(dotScale(rows,{min:0,max:top,ticks,unit:'kr',digits:0,key:'economy:pay-dots',label:'Brutto per månad · ● daterad löneuppgift · ○ bara offentligt befattningsarvode'}),
       el('p',`Alfabetisk partiordning, inte en löneranking. Skalstrecken är offentliga referensarvoden: ${pay.roles.map(row => `${row.name} ${money(row.monthly_sek)}`).join(' · ')}. De räknar inte upp historiska totaler; saknat belopp ritas inte som noll.`,'meta'));
   }
-  const citationCell = (row,key) => {const cell = el('div');economicSources(cell,row.sources,key);return cell;};
+  const attachExpanders = (wrap,colspan,specs) => {
+    const bodyRows = [...wrap.querySelectorAll('tbody > tr')];
+    bodyRows.forEach((tr,index) => {
+      tr.classList.add('pay-main-row');
+      const spec = specs[index];if(!spec)return;
+      const btn = tr.querySelector('button.pay-detail-toggle');if(!btn)return;
+      const detailRow = el('tr',undefined,'pay-detail-row'),cell = el('td'),grid = el('div',undefined,'pay-detail-grid');
+      detailRow.id = spec.panelId;cell.colSpan = colspan;
+      if(spec.note) {
+        const noteCol = el('div',undefined,'pay-detail-note');
+        noteCol.append(el('p','Avgränsning','eyebrow'),el('p',spec.note));
+        grid.append(noteCol);
+      }
+      const srcCol = el('div',undefined,'pay-detail-sources');
+      srcCol.append(el('p',spec.sources.length === 1 ? 'Källa' : `Källor (${spec.sources.length})`,'eyebrow'));
+      economicSources(srcCol,spec.sources,spec.key);
+      grid.append(srcCol);cell.append(grid);detailRow.append(cell);
+      const isOpen = openRows.has(spec.focusKey);
+      btn.setAttribute('aria-expanded',String(isOpen));
+      btn.setAttribute('aria-controls',spec.panelId);
+      detailRow.hidden = !isOpen;
+      btn.addEventListener('click',() => {
+        const next = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded',String(next));
+        detailRow.hidden = !next;
+      });
+      tr.after(detailRow);
+    });
+  };
+  const leaderSpecs = [];
   const rows = CODES.filter(isPartyVisible).flatMap(code => {
     const leaders = pay.leaders.filter(row => row.party === code);
-    if(!leaders.length)return [[brand(code).name,'Total ej verifierad','—','—','—','Inget individuellt löneunderlag i paketet.','—']];
+    if(!leaders.length){leaderSpecs.push(null);return [[brand(code).name,'Total ej verifierad','—','—','—','Inget individuellt löneunderlag i paketet.']];}
     return leaders.map((row,index) => {
       const total = reportedPartyPay(row);
       const previous = row.current_reported_total ? row.reported_total || (row.basis === 'exact_total' ? row : null) : null;
       const officeComponent = total ? total.office_monthly_sek : row.basis === 'office_rate' ? row.monthly_sek : null;
       const partyComponent = total ? total.party_extra_sek : row.party_extra_sek;
       const sources = [...new Map([...(total?.sources || []),...(previous?.sources || []),...row.sources].map(source => [source.url,source])).values()];
-      return [`${brand(code).name} · ${row.name}`,
-        total ? `${money(total.monthly_sek)} · redovisad löneuppgift` : `${money(row.monthly_sek)} · befattningsarvode, inte total lön`,
-        money(officeComponent),money(partyComponent),
-        total?.as_of || row.as_of || 'Datum ej verifierat',
-        `${row.role}. ${total ? total.note + ' ' : ''}${previous ? `Tidigare rapport: ${money(previous.monthly_sek)}/mån · ${previous.as_of}. ` : ''}${row.note}`,
-        citationCell({sources},`economy:leader:${code}:${index}`)];
+      const who = el('div',undefined,'pay-leader-cell');
+      who.append(el('strong',`${brand(code).name} · ${row.name}`),el('span',row.role,'meta'));
+      const reported = el('div',undefined,'pay-total-cell'),headline = el('span',undefined,'pay-total-line');
+      headline.append(el('strong',money(total ? total.monthly_sek : row.monthly_sek),'pay-amount'),
+        el('span',total ? ' · redovisad löneuppgift' : ' · befattningsarvode, inte total lön','meta'));
+      reported.append(headline);
+      if(previous)reported.append(el('span',`Tidigare rapport: ${money(previous.monthly_sek)}/mån · ${previous.as_of}`,'meta pay-prior'));
+      const note = `${row.role}. ${total ? total.note + ' ' : ''}${previous ? `Tidigare rapport: ${money(previous.monthly_sek)}/mån · ${previous.as_of}. ` : ''}${row.note}`;
+      const key = `economy:leader:${code}:${index}`,focusKey = `${key}:toggle`;
+      const btn = el('button',`Underlag (${sources.length})`,'pay-detail-toggle');
+      btn.type = 'button';btn.dataset.focusKey = focusKey;
+      btn.setAttribute('aria-label',`Avgränsning och källor för ${row.name} (${sources.length})`);
+      leaderSpecs.push({key,focusKey,panelId:`pay-leader-detail-${code}-${index}`,note,sources});
+      return [who,reported,money(officeComponent),money(partyComponent),total?.as_of || row.as_of || 'Datum ej verifierat',btn];
     });
   });
-  host.append(table('Partiledare / språkrör · senaste redovisade löneuppgift',['Parti / företrädare','Rapporterad lön / månad','Offentligt arvode','Partiersättning','Datum','Avgränsning','Källor'],rows));
-  host.append(table('Offentliga uppdrag · publicerad bruttoersättning per månad, inte en individuell total lön',['Uppdrag','Brutto/månad','Gäller från','Avgränsning','Källor'],pay.roles.map(row => [
-    row.name,money(row.monthly_sek),row.effective_from,row.note,citationCell(row,`economy:pay-role:${row.id}`)
-  ])));
+  const leaderTable = table('Partiledare / språkrör · senaste redovisade löneuppgift',['Parti / företrädare','Rapporterad lön / månad','Offentligt arvode','Partiersättning','Datum','Underlag & källor'],rows);
+  leaderTable.classList.add('pay-leaders-table');
+  attachExpanders(leaderTable,6,leaderSpecs);
+  const roleSpecs = [];
+  const roleTable = table('Offentliga uppdrag · publicerad bruttoersättning per månad, inte en individuell total lön',['Uppdrag','Brutto/månad','Gäller från','Avgränsning','Källor'],pay.roles.map(row => {
+    const key = `economy:pay-role:${row.id}`,focusKey = `${key}:toggle`;
+    const btn = el('button',row.sources.length === 1 ? 'Källa (1)' : `Källor (${row.sources.length})`,'pay-detail-toggle');
+    btn.type = 'button';btn.dataset.focusKey = focusKey;
+    btn.setAttribute('aria-label',`Källor för ${row.name} (${row.sources.length})`);
+    roleSpecs.push({key,focusKey,panelId:`pay-role-detail-${row.id}`,note:null,sources:row.sources});
+    return [row.name,money(row.monthly_sek),row.effective_from,row.note,btn];
+  }));
+  roleTable.classList.add('pay-roles-table');
+  attachExpanders(roleTable,5,roleSpecs);
+  host.append(leaderTable,roleTable);
   const method = el('details'),methodSummary = el('summary','Lönebegrepp, perioder och källbegränsningar');
   method.dataset.focusKey = 'economy:pay-method';methodSummary.dataset.focusKey = 'economy:pay-method:summary';
   method.append(methodSummary,el('p',pay.method));host.append(method);
+  host.querySelectorAll('details[data-focus-key]').forEach(node => { node.open = openDetails.has(node.dataset.focusKey); });
+  if(focus)restoreDataFocus(focus);
 }
 const financialInterestKinds = {holding:'Ägaruppgift',property:'Bostad / fastighet',income:'Inkomst & kapital',board:'Styrelse / organ',employment:'Tidigare yrkesroll',fee:'Redovisat arvode'};
 const financialInterestStates = {

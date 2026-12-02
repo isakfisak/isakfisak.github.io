@@ -626,23 +626,21 @@ function knowledgeDocumentPreview(item) {
 }
 function knowledgeDocumentCard(item) {
   const card = el('article', null, 'knowledge-result'); card.dataset.documentId = item.id;
+  const head = el('div', null, 'doc-card-head'), body = el('div', null, 'doc-card-body');
   const kind = [item.type_label, item.subtype !== item.type_label && item.subtype !== item.type ? item.subtype : ''].filter(Boolean);
   const title = el('h4'); title.append(safeLink(item.title, item.url));
   const when = el('p', null, 'meta');
   const date = el('time', item.date || 'Dokumentdag saknas');
   if (/^\d{4}-\d{2}-\d{2}$/.test(item.date || '')) date.dateTime = item.date;
   when.append(date, document.createTextNode(` · ${item.term || 'Riksmöte saknas'}${item.reference ? ':' + item.reference : ''} · ${item.organ || 'Organ ej angivet'}`));
-  card.append(el('p', kind.join(' · '), 'eyebrow'), title, when);
+  head.append(el('p', kind.join(' · '), 'eyebrow'), title, when);
   const tags = el('p', null, 'doc-record-tags');
   if (item.type === 'ku-anm') tags.append(el('span', 'Anmälan · inte ett fastställt fel', 'evidence-badge'));
   else if (['mot', 'prop', 'bet'].includes(item.type)) tags.append(el('span', 'Förslag · inte beslut eller genomförande', 'evidence-badge'));
-  if (tags.childNodes.length) card.append(tags);
-  const preview = knowledgeDocumentPreview(item);
-  card.append(el('p', preview ? 'Källans utdrag · inte en sammanfattning' : 'Kort beskrivning saknas i källans metadata.', 'meta'));
-  if (preview) card.append(el('p', preview, 'knowledge-excerpt'));
+  if (tags.childNodes.length) head.append(tags);
   const authors = Array.isArray(item.authors) ? item.authors : [];
   const authorText = author => `${author.name || 'Namn saknas'}${author.source_party ? ' (' + author.source_party + ')' : ''}${author.role ? ' · ' + author.role : ''}`;
-  card.append(el('p', authors.length
+  head.append(el('p', authors.length
     ? `Personkoppling: ${authors.slice(0, 2).map(authorText).join('; ')}${authors.length > 2 ? `; ytterligare ${authors.length - 2} i källuppgifterna.` : ''}`
     : 'Person- och partiattribution saknas i denna metadatapost.', 'meta'));
   const parties = [...new Set(item.parties || [])].filter(code => CODES.includes(code));
@@ -650,9 +648,12 @@ function knowledgeDocumentCard(item) {
     const marks = el('p', null, 'doc-record-tags');
     marks.append(...parties.map(code => mark(code, false)),
       el('span', `Personkoppling enligt källan: ${parties.join(', ')}.`, 'sr-only'));
-    card.append(marks);
+    head.append(marks);
   }
-  card.append(el('p', item.source_status
+  const preview = knowledgeDocumentPreview(item);
+  body.append(el('p', preview ? 'Källans utdrag · inte en sammanfattning' : 'Kort beskrivning saknas i källans metadata.', 'meta'));
+  if (preview) body.append(el('p', preview, 'knowledge-excerpt'));
+  body.append(el('p', item.source_status
     ? `Källans dokumentstatus: ${item.source_status}. Metadata, inte ett verifierat beslut.`
     : 'Källans dokumentstatus saknas i denna metadatapost.', 'meta'));
   const details = el('details'); details.dataset.focusKey = `document:${item.id}`;
@@ -661,7 +662,8 @@ function knowledgeDocumentCard(item) {
     el('p', authors.length ? authors.map(authorText).join('; ') : 'Personkopplingar saknas i källans metadata.', 'meta'),
     el('p', `Källans systemdatum: ${item.updated || 'saknas'}. Skiljt från dokumentdagen ${item.date || 'som saknas'}.`, 'meta'),
     safeLink('Originalmetadata · Sveriges riksdag', item.metadata_url, 'source-chip'));
-  card.append(details);
+  body.append(details);
+  card.append(head, body);
   return card;
 }
 

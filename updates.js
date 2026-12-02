@@ -395,6 +395,7 @@ function renderCohesion() {
   if (data) $('cohesion-age').append(el('p',`${data.riksmote || 'Riksmöte saknas'} · ${data.covered_votes ?? 'okänt antal'} täckta omröstningar${data.total_votes === null || data.total_votes === undefined ? '' : ' av ' + data.total_votes} · ${data.complete && isFreshUpdate(source) ? 'källans inventering komplett' : 'delunderlag eller inaktuellt källsvar, inte fullständig aktuell riksmötesstatistik'}. ${data.method || ''}`,'meta'));
   if (data?.rows_fetched_at) $('cohesion-age').append(el('p',`Röstrader hämtade ${stamp(data.rows_fetched_at)}; inventeringen kontrollerad ${stamp(data.coverage?.inventory_checked_at)}. Oförändrad inventering kan återanvända rader i högst sex timmar.`,'freshness'));
   renderVerifiedWildcards();
+  const openDissent = new Set([...$('cohesion-cards').querySelectorAll('button[aria-expanded="true"][data-focus-key]')].map(btn => btn.dataset.focusKey));
   $('cohesion-cards').replaceChildren();
   const visibleCodes = parties().filter(code => CODES.includes(code) && isPartyVisible(code));
   // D4: leader tenure on one shared time axis. Unverified dates get no bar — never an implied short tenure.
@@ -451,8 +452,30 @@ function renderCohesion() {
       card.append(details);
     } else card.append(el('p','Inga jämförbara individuella voteringsdata tillgängliga. Noll avvikelser antas inte.','empty'));
     card.append(el('h4','Rapporterad intern oenighet'));
-    if (!p?.dissent?.length) card.append(el('p','Inga källgranskade poster registrerade här. Detta belägger inte frånvaro av konflikt.','meta'));
-    (p?.dissent || []).forEach(item => card.append(renderDissent(item)));
+    const dissentItems = p?.dissent || [];
+    if (!dissentItems.length) card.append(el('p','Inga källgranskade poster registrerade här. Detta belägger inte frånvaro av konflikt.','meta'));
+    else {
+      card.append(renderDissent(dissentItems[0]));
+      if (dissentItems.length > 1) {
+        const extra = el('div',undefined,'cohesion-dissent-extra');
+        extra.id = `cohesion-dissent-extra-${code}`;
+        dissentItems.slice(1).forEach(item => extra.append(renderDissent(item)));
+        const key = `cohesion:dissent-more:${code}`;
+        const wasOpen = openDissent.has(key);
+        const btn = el('button',wasOpen ? `Dölj fler rapporterade poster (${dissentItems.length - 1})` : `Visa fler rapporterade poster (${dissentItems.length - 1})`,'pay-detail-toggle');
+        btn.type = 'button';btn.dataset.focusKey = key;
+        btn.setAttribute('aria-expanded',String(wasOpen));
+        btn.setAttribute('aria-controls',extra.id);
+        extra.hidden = !wasOpen;
+        btn.addEventListener('click',() => {
+          const next = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded',String(next));
+          btn.textContent = next ? `Dölj fler rapporterade poster (${dissentItems.length - 1})` : `Visa fler rapporterade poster (${dissentItems.length - 1})`;
+          extra.hidden = !next;
+        });
+        card.append(btn,extra);
+      }
+    }
     $('cohesion-cards').append(card);
   });
   const signals = (state?.split_signals?.items || []).filter(item=>!selectedPartyCodes().length || (item.parties || []).some(isPartyVisible));
