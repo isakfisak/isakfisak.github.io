@@ -156,7 +156,7 @@ function renderAnalysis() {
   verdict.id = `analys-${topic.id}`;verdict.dataset.tone = 'context';
   verdict.dataset.fx = 'rise';verdict.dataset.fxKey = `analysis:${topic.id}:verdict`;
   const heading = el('h4',topic.title);heading.id = 'analysis-question-title';heading.tabIndex = -1;
-  verdict.append(toneLabel('context','Politix · avgränsad slutsats'),heading,
+  verdict.append(toneLabel('context','Maktkvitto · avgränsad slutsats'),heading,
     el('p',topic.conclusion.text,'analysis-answer'),el('p',topic.scope,'meta'));
   const boundary = el('details',null,'analysis-boundary');
   boundary.dataset.focusKey = `analysis:${topic.id}:boundary`;
@@ -298,7 +298,7 @@ $('analysis-export').addEventListener('click',() => {
   try {
     const result = analysisExport(evidence?.analysis,analysisUI.topic);
     const url = URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
-    const link = el('a');link.href = url;link.download = `politix-analys-${analysisUI.topic}.json`;
+    const link = el('a');link.href = url;link.download = `maktkvitto-analys-${analysisUI.topic}.json`;
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     $('analysis-status').textContent = 'JSON-hämtning startad: vald fråga, premisser, källor, värdekonflikter och metod. Inga personliga partival ingår.';
   } catch(error) {

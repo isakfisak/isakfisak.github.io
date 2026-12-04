@@ -2,7 +2,7 @@
   "analysis": {
     "schema_version": 1,
     "reviewed_at": "2026-11-29",
-    "method": "Fråga → källbundet underlag → avgränsad slutsats → motperspektiv → omprövning → etisk prövning. Politix redovisar en redaktionell syntes, inte en automatisk sanningsmotor. Frågorna använder samma struktur oavsett parti. Metoden är inspirerad av GRADE Evidence to Decision, kausal studiedesign och W3C:s proveniensbegrepp; den är varken en formell GRADE-bedömning eller en PROV-certifierad datamodell. Tre ingångar är inte en heltäckande genomgång av svensk politik. Värdekonflikter redovisas öppet och får inget sammanvägt moralbetyg.",
+    "method": "Fråga → källbundet underlag → avgränsad slutsats → motperspektiv → omprövning → etisk prövning. Maktkvitto redovisar en redaktionell syntes, inte en automatisk sanningsmotor. Frågorna använder samma struktur oavsett parti. Metoden är inspirerad av GRADE Evidence to Decision, kausal studiedesign och W3C:s proveniensbegrepp; den är varken en formell GRADE-bedömning eller en PROV-certifierad datamodell. Tre ingångar är inte en heltäckande genomgång av svensk politik. Värdekonflikter redovisas öppet och får inget sammanvägt moralbetyg.",
     "method_sources": [
       "method-grade-etd-2016",
       "method-target-trial-2016",
@@ -20,7 +20,7 @@
         "observed_on": "2026-11-29",
         "kind": "method",
         "supports": "Avsnitten Summary points, Structure of the frameworks och Formulating the question beskriver en uttrycklig fråga, prövning av evidens och redovisade slutsatser. Perspektiv, berörda grupper, utfall, kostnader, genomförbarhet och fördelning behöver synliggöras.",
-        "limit": "Utvecklat för hälso- och sjukvårdsbeslut. Politix lånar en struktur, inte ett kvalitetssigill. Korta frågekort är inte systematiska översikter och ger inte rätt att sätta GRADE-nivåer."
+        "limit": "Utvecklat för hälso- och sjukvårdsbeslut. Maktkvitto lånar en struktur, inte ett kvalitetssigill. Korta frågekort är inte systematiska översikter och ger inte rätt att sätta GRADE-nivåer."
       },
       {
         "id": "method-target-trial-2016",
@@ -31,7 +31,7 @@
         "observed_on": "2026-11-29",
         "kind": "method",
         "supports": "Abstract och tabell 1 skiljer beskrivande registeranalys från kausala jämförelser. Målgrupp, jämförda strategier, tilldelning, uppföljning, utfall och analys behöver specificeras innan en effektfråga besvaras.",
-        "limit": "En tydligt formulerad jämförelse undanröjer inte automatiskt sammanblandning, urvalsfel eller mätfel. Politix räknar inte fram behandlingseffekter ur kommunskillnader eller före–efter-tal."
+        "limit": "En tydligt formulerad jämförelse undanröjer inte automatiskt sammanblandning, urvalsfel eller mätfel. Maktkvitto räknar inte fram behandlingseffekter ur kommunskillnader eller före–efter-tal."
       },
       {
         "id": "method-w3c-prov-o-2013",
@@ -42,7 +42,7 @@
         "observed_on": "2026-11-29",
         "kind": "method",
         "supports": "Avsnitt 2–3.1 beskriver entiteter, aktiviteter, ansvariga aktörer och kopplingar för härledning och tillskrivning. Här används principen att en syntes ska kunna följas tillbaka till namngivna uppgifter och källor.",
-        "limit": "Proveniens visar ursprung och bearbetning, inte sanningshalt. JSON-exporten är Politix eget format, inte RDF eller ett påstående om PROV-överensstämmelse."
+        "limit": "Proveniens visar ursprung och bearbetning, inte sanningshalt. JSON-exporten är Maktkvittos eget format, inte RDF eller ett påstående om PROV-överensstämmelse."
       },
       {
         "id": "precedent-argdown",
@@ -9581,7 +9581,7 @@
     },
     "leader_finances": {
       "reviewed_at": "2026-12-01",
-      "method": "Nettoförmögenhet är en persons tillgångar minus skulder vid en angiven tidpunkt. Ingen sådan totalsumma har verifierats för någon av de nio ledarna. Sverige har inget offentligt förmögenhetsregister, och lån och andra skulder är inte offentliga. Därför visas tillgångarna som separata, daterade poster. Under Ägaruppgift skiljer vi på vad ett innehav var värt, vad någon investerade och vad som låg över en redovisningsgräns. Under Bostad / fastighet skiljer vi på köpepris, taxeringsvärde och Boolis modellvärdering; inget av dem är ett försäljningspris eller minskat med lån. Under Inkomst & kapital visas taxerad förvärvsinkomst och över- eller underskott av kapital; ett underskott beror ofta på ränteutgifter och mäter inte förmögenhet. Läs datum och källa för varje belopp. Vi räknar inte om beloppen till dagens värde och lägger inte ihop dem med varandra, med lön eller med bolagets kapital. Underlaget omfattar officiella biografier, bolagskällor, Aftonbladets kartläggning av partiledarnas tillgångar den 12 september 2026 och andra daterade mediegranskningar. Täckningen varierar mellan personer. För de två ledarna med skyddad identitet är de flesta uppgifter inte offentliga, och Politix söker inte fram fler. Adresser, bostadsområden och barn utelämnas. En odaterad bolagssida intygar inte ett aktuellt uppdrag. Ett innehav är inte i sig belägg för jäv eller korruption. Politix har inte inhämtat några individuella registerutdrag eller statsrådsdeklarationer. Riksdagens register täcker vissa anmälningspliktiga intressen, inte all egendom.",
+      "method": "Nettoförmögenhet är en persons tillgångar minus skulder vid en angiven tidpunkt. Ingen sådan totalsumma har verifierats för någon av de nio ledarna. Sverige har inget offentligt förmögenhetsregister, och lån och andra skulder är inte offentliga. Därför visas tillgångarna som separata, daterade poster. Under Ägaruppgift skiljer vi på vad ett innehav var värt, vad någon investerade och vad som låg över en redovisningsgräns. Under Bostad / fastighet skiljer vi på köpepris, taxeringsvärde och Boolis modellvärdering; inget av dem är ett försäljningspris eller minskat med lån. Under Inkomst & kapital visas taxerad förvärvsinkomst och över- eller underskott av kapital; ett underskott beror ofta på ränteutgifter och mäter inte förmögenhet. Läs datum och källa för varje belopp. Vi räknar inte om beloppen till dagens värde och lägger inte ihop dem med varandra, med lön eller med bolagets kapital. Underlaget omfattar officiella biografier, bolagskällor, Aftonbladets kartläggning av partiledarnas tillgångar den 12 september 2026 och andra daterade mediegranskningar. Täckningen varierar mellan personer. För de två ledarna med skyddad identitet är de flesta uppgifter inte offentliga, och Maktkvitto söker inte fram fler. Adresser, bostadsområden och barn utelämnas. En odaterad bolagssida intygar inte ett aktuellt uppdrag. Ett innehav är inte i sig belägg för jäv eller korruption. Maktkvitto har inte inhämtat några individuella registerutdrag eller statsrådsdeklarationer. Riksdagens register täcker vissa anmälningspliktiga intressen, inte all egendom.",
       "benefit_receipts_note": "Detta är villkor för olika offentliga uppdrag, inte en lista över vad respektive person får. Individuella bostadsersättningar, resor, pensionsvärden och avgångsersättningar har inte verifierats. Takbelopp är inte automatiska utbetalningar och läggs inte till de daterade löneuppgifterna ovan. Tidigare styrelsearvoden redovisas separat med sitt år.",
       "registers": [
         {
@@ -9974,7 +9974,7 @@
               "status": "historical",
               "title": "Fonder · 175 479 kr",
               "period": "7 april 2026 · tidigare 27 oktober 2025",
-              "text": "Aftonbladet listar tio fonder ur Regeringskansliets förteckning daterad 7 april 2026: Aktiespararna Direktavkastning A 21 503 kr, Avanza Emerging Markets 17 891 kr, Avanza Europa 9 953 kr, Avanza USA 10 631 kr, DNB Europe Indeks S 9 256 kr, Länsförsäkringar Tillväxtmarknad Index A 16 859 kr, Skandia Global Exponering A 22 596 kr, Spiltan Aktiefond Investmentbolag 23 136 kr, Storebrand USA A 10 772 kr och Swedbank Robur Access Global A 32 882 kr. Summan 175 479 kr är Politix addition. Placeras tabell visade 186 520 kr i november 2024 och 133 383 kr i oktober 2025; skillnaderna kan bero på både kurser och insättningar eller uttag.",
+              "text": "Aftonbladet listar tio fonder ur Regeringskansliets förteckning daterad 7 april 2026: Aktiespararna Direktavkastning A 21 503 kr, Avanza Emerging Markets 17 891 kr, Avanza Europa 9 953 kr, Avanza USA 10 631 kr, DNB Europe Indeks S 9 256 kr, Länsförsäkringar Tillväxtmarknad Index A 16 859 kr, Skandia Global Exponering A 22 596 kr, Spiltan Aktiefond Investmentbolag 23 136 kr, Storebrand USA A 10 772 kr och Swedbank Robur Access Global A 32 882 kr. Summan 175 479 kr är Maktkvittos addition. Placeras tabell visade 186 520 kr i november 2024 och 133 383 kr i oktober 2025; skillnaderna kan bero på både kurser och insättningar eller uttag.",
               "sources": [
                 {
                   "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
@@ -10362,7 +10362,7 @@
               "status": "historical",
               "title": "Andel 5,56 % i fritidsfastighet",
               "period": "Rapporterat 12 september 2026",
-              "text": "Helldén är en av 13 ägare och hans andel är 5,56 procent. Hela fastighetens taxeringsvärde är 2,7 miljoner kr. Andelen motsvarar cirka 150 000 kr av taxeringsvärdet (Politix räkning: 5,56 % × 2,7 mkr), inte ett marknadsvärde.",
+              "text": "Helldén är en av 13 ägare och hans andel är 5,56 procent. Hela fastighetens taxeringsvärde är 2,7 miljoner kr. Andelen motsvarar cirka 150 000 kr av taxeringsvärdet (Maktkvittos räkning: 5,56 % × 2,7 mkr), inte ett marknadsvärde.",
               "sources": [
                 {
                   "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
@@ -10377,7 +10377,7 @@
               "status": "historical",
               "title": "Aktier 2023 · Handelsbanken, Industrivärden, Essity, Nibe",
               "period": "Senast registrerat 2023",
-              "text": "Varje innehav var vid registreringen värt mer än två prisbasbelopp för 2022, alltså 96 600 kr. Tillsammans var de alltså värda mer än 386 400 kr (Politix räkning), men exakta värden anges inte. Miljöpartiets presstjänst svarade inte på frågan om fonder och andra värdepapper.",
+              "text": "Varje innehav var vid registreringen värt mer än två prisbasbelopp för 2022, alltså 96 600 kr. Tillsammans var de alltså värda mer än 386 400 kr (Maktkvittos räkning), men exakta värden anges inte. Miljöpartiets presstjänst svarade inte på frågan om fonder och andra värdepapper.",
               "sources": [
                 {
                   "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 10",
@@ -10409,7 +10409,7 @@
               "period": "29 november 2026",
               "text": "Expressen fann 540 aktier i Essitys aktiebok och angav värdet till cirka 158 000 kr vid publiceringen. Beloppet gäller aktierna i just Essity och räknas inte om med dagens kurs.",
               "sources": [
-                {"name":"Expressen · granskning av Essitys aktiebok","url":"https://www.expressen.se/nyheter/sverige/mp-sprakroret-daniel-helldens-aktier-i-utpekad-miljobov/","date":"2026-11-29","supports":"Tidningen anger både antal och ungefärligt värde samt att innehavet hade anmälts till riksdagsförvaltningen. Politix har inte själv inhämtat registerutdraget."}
+                {"name":"Expressen · granskning av Essitys aktiebok","url":"https://www.expressen.se/nyheter/sverige/mp-sprakroret-daniel-helldens-aktier-i-utpekad-miljobov/","date":"2026-11-29","supports":"Tidningen anger både antal och ungefärligt värde samt att innehavet hade anmälts till riksdagsförvaltningen. Maktkvitto har inte själv inhämtat registerutdraget."}
               ]
             },
             {
@@ -10457,7 +10457,7 @@
               "status": "historical",
               "title": "Villa och lägenhet · värde ej angivet",
               "period": "Rapporterat 12 september 2026",
-              "text": "Aftonbladet anger att Andersson äger en villa och en lägenhet. Hon har skyddad identitet, så tidningen byggde till stor del på partiets presstjänst och tidigare rapportering. Varken köpepris, taxeringsvärde, marknadsvärde eller lån anges. Politix söker inte fram fler uppgifter om hennes bostad.",
+              "text": "Aftonbladet anger att Andersson äger en villa och en lägenhet. Hon har skyddad identitet, så tidningen byggde till stor del på partiets presstjänst och tidigare rapportering. Varken köpepris, taxeringsvärde, marknadsvärde eller lån anges. Maktkvitto söker inte fram fler uppgifter om hennes bostad.",
               "sources": [
                 {
                   "name": "Aftonbladet · kartläggning av partiledarnas tillgångar, s. 8",

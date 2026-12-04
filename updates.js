@@ -1265,7 +1265,7 @@ function authorityRecord(record, agency, model) {
     el('p',`Händelse / observationsperiod: ${record.period}`,'meta'),
     el('p',`${authorityRoles[subject.role]}: ${subject.note}`,'notice'),el('p',record.summary),
     toneCallout(authorityTone(record),{title:'Vad är faktiskt prövat?',body:record.legal_note}),
-    toneCallout('context',{title:'Politix · etisk prövningsfråga',body:record.ethics.question,meta:record.ethics.counterweight}),
+    toneCallout('context',{title:'Maktkvitto · etisk prövningsfråga',body:record.ethics.question,meta:record.ethics.counterweight}),
     toneCallout(['unknown','recommended'].includes(record.response.status) ? 'context' : 'fact',
       {title:authorityResponses[record.response.status],body:record.response.text}));
   card.append(el('h5','Vad underlaget inte avgör'));
@@ -1352,7 +1352,7 @@ function renderAuthorities() {
   const method=$('authority-method-body');
   method.replaceChildren(curatedAge(pack.reviewed_at),el('p',pack.method),
     el('p','Myndigheterna står i alfabetisk ordning. Samma underlag kan beröra flera myndigheter men räknas bara en gång i urvalets total. En berörd motpart eller ett nämnt exempel är inte automatiskt föremål för samma kritik.','notice'),
-    el('p','Etiska frågor är Politix redaktionella prövningsfrågor, inte rättsliga fynd eller påståenden om dolda motiv. Åtgärder, myndigheters egna uppgifter och verifierade förbättringar hålls isär.','meta'));
+    el('p','Etiska frågor är Maktkvittos redaktionella prövningsfrågor, inte rättsliga fynd eller påståenden om dolda motiv. Åtgärder, myndigheters egna uppgifter och verifierade förbättringar hålls isär.','meta'));
   pack.method_sources.forEach(key=>authoritySource(method,model.sources.get(key),'method'));
   host.dataset.authorityFingerprint=fingerprint;
   queueSiteSearch();
