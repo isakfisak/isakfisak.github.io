@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-04T13:28:50.459038+00:00">
+<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-04T14:00:32.887816+00:00">
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://www.socialdemokraterna.se https://www.mp.se https://www.sd.se; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; connect-src &#x27;self&#x27;">
   <meta name="referrer" content="no-referrer">
@@ -50,7 +50,7 @@
         <p class="sidebar-scope">Gäller hela sidan. Partiknappar inne i ett avsnitt filtrerar bara det avsnittet. Aktivera jämförelse för att välja flera.</p>
       </details>
     </div>
-    <div class="shell nav-inner" id="section-links"><a href="#overview">Läget</a><a href="#opinion">Opinion</a><a href="#voters">Vilka röstar?</a><a href="#spectrum">Spektrum</a><a href="#party-policy">Partierna</a><a href="#policy-research">Forskning & förslag</a><a href="#power">Maktskiftet</a><a href="#cabinet">Regeringen</a><a href="#wildcards">Jokrar</a><a href="#talman">Talmannen</a><a href="#history">Historik & ledarskap</a><a href="#economy">Pengar & påverkan</a><a href="#integrity">Korruption & ansvar</a><a href="#news">Nyhetsbild</a><a href="#comparison-summary">Analys & slutsatser</a><a href="#knowledge">Data & källor</a><a href="#method">Metod</a></div>
+    <div class="shell nav-inner" id="section-links"><a href="#overview">Läget</a><a href="#cabinet">Regeringen</a><a href="#opinion">Opinion</a><a href="#voters">Vilka röstar?</a><a href="#spectrum">Spektrum</a><a href="#party-policy">Partierna</a><a href="#policy-research">Forskning & förslag</a><a href="#power">Maktskiftet</a><a href="#wildcards">Jokrar</a><a href="#talman">Talmannen</a><a href="#history">Historik & ledarskap</a><a href="#economy">Pengar & påverkan</a><a href="#integrity">Korruption & ansvar</a><a href="#news">Nyhetsbild</a><a href="#comparison-summary">Analys & slutsatser</a><a href="#knowledge">Data & källor</a><a href="#method">Metod</a></div>
     <div id="site-search-results" hidden><p id="site-search-status" role="status"></p><ol id="site-search-list" aria-label="Sökträffar"></ol></div>
     <div class="shell nav-tools">
       <details id="section-contents"><summary><span class="contents-caption">Innehåll</span><span id="current-section">Läget</span></summary><div id="contents-links"></div></details>
@@ -85,6 +85,28 @@
       <div class="subheading"><h3 id="conclusions-title" tabindex="-1">Slutsatser som underlaget stöder</h3><span class="meta">Observationer — inte prognoser</span></div>
       <div id="conclusions" class="conclusion-grid"><p class="empty">Regelbaserade slutsatser läses…</p></div>
       <div id="previous-conclusions"></div>
+    </section>
+    <section id="cabinet" aria-labelledby="cabinet-title">
+      <header class="section-heading"><div class="eyebrow">Regeringen / statsråd och departement</div><h2 id="cabinet-title" tabindex="-1">Regeringen &amp; ministrar</h2><p class="section-lead">Se vilka statsråd som ingår i regeringen, hur posterna fördelas mellan partierna och vad som framgår av offentliga register.</p></header>
+      <div id="cabinet-overview"></div>
+      <div id="cabinet-controls" class="knowledge-controls cabinet-controls">
+        <label for="cabinet-search">Sök minister, titel eller bakgrund<input id="cabinet-search" type="search" placeholder="Namn, titel, departement…" autocomplete="off" aria-describedby="cabinet-search-help" data-focus-key="cabinet:search"></label>
+        <span id="cabinet-search-help" class="sr-only">Söker i namn, titel, departement, ansvarsområde, ersättare och registrerad bakgrund. Tryck Escape för att tömma sökningen.</span>
+        <label for="cabinet-department">Departement<select id="cabinet-department" aria-describedby="cabinet-select-help" data-focus-key="cabinet:department"><option value="all">Alla departement</option></select></label>
+        <label for="cabinet-role">Roll och riksdagsstatus<select id="cabinet-role" aria-describedby="cabinet-select-help" data-focus-key="cabinet:role"><option value="all">Alla statsråd</option><option value="lead">Statsminister &amp; departementschefer</option><option value="consultative">Övriga statsråd</option><option value="mp">Riksdagsledamöter (tjänstlediga / i kammaren)</option><option value="non-mp">Ej riksdagsledamöter</option></select></label>
+        <span id="cabinet-select-help" class="sr-only">Dubbelklick, Backsteg, Delete eller långtryck återställer filtret.</span>
+        <button id="cabinet-reset" type="button" data-focus-key="cabinet:reset" disabled>Återställ filter</button>
+      </div>
+      <p id="cabinet-status" class="meta" role="status" aria-live="polite"></p>
+      <div id="cabinet-departments" class="comparison-grid cabinet-departments"></div>
+      <details id="cabinet-table-disclosure" data-focus-key="cabinet:table"><summary data-focus-key="cabinet:table:summary">Visa som tabell · alla statsråd</summary><div id="cabinet-table"></div></details>
+      <details id="cabinet-rules" data-focus-key="cabinet:rules"><summary data-focus-key="cabinet:rules:summary">Så fungerar regeringen · kollektivt beslut, inget ministerstyre, ersättare och KU-granskning</summary>
+        <p><strong>Statsministern utser statsråden.</strong> Riksdagen prövar bara statsministerförslaget; därefter utser och entledigar statsministern övriga statsråd och bestämmer vilka departement de leder. En regering tillträder formellt vid skifteskonselj. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/" target="_blank" rel="noopener noreferrer">Regeringsformen 6 kap. 1 och 6–8 §§</a></p>
+        <p><strong>Kollektivt beslutsfattande.</strong> Regeringsärenden avgörs av regeringen gemensamt vid regeringssammanträde, inte av enskilda ministrar var för sig. Minst fem statsråd måste närvara för beslutsförhet. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/" target="_blank" rel="noopener noreferrer">Regeringsformen 7 kap. 3–4 §§</a></p>
+        <p><strong>Förbud mot ministerstyre.</strong> Varken regeringen eller ett enskilt statsråd får bestämma hur en förvaltningsmyndighet ska besluta i ett särskilt fall som rör myndighetsutövning mot enskild eller tillämpning av lag. Regeringen styr myndigheter genom lagar, förordningar och regleringsbrev. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/" target="_blank" rel="noopener noreferrer">Regeringsformen 12 kap. 2 §</a></p>
+        <p><strong>Riksdagsledighet, ersättare och granskning.</strong> Ett statsråd som också är riksdagsledamot är tjänstledigt från kammaren medan en ersättare utövar mandatet (RF 4 kap. 11 §). Konstitutionsutskottet (KU) granskar statsrådens tjänsteutövning och regeringsärendenas handläggning, och riksdagen kan pröva misstroendeförklaring mot ett enskilt statsråd eller hela regeringen (RF 13 kap. 1–4 §§). Se även <a href="#power-rules" class="history-link">Mandat, misstroende och extra val</a> och <a href="#economy-pay" class="history-link">Statsrådsarvoden</a>.</p>
+      </details>
+      <details id="cabinet-sources-disclosure" data-focus-key="cabinet:sources"><summary data-focus-key="cabinet:sources:summary">Källor, uppdateringsrytm och vad registren inte visar</summary><div id="cabinet-sources"></div></details>
     </section>
     <section id="opinion" aria-labelledby="polling-title">
       <header class="section-heading"><div class="eyebrow">Väljarstöd / inte en prognos</div><h2 id="polling-title">Opinion över tid</h2><p class="section-lead">Följ väljarstödet över tid och jämför med valresultat och enskilda mätningar.</p></header>
@@ -171,28 +193,6 @@
           <details><summary>Visa som tabell · mandat</summary><div id="seat-table"></div></details>
         </div>
       </div>
-    </section>
-    <section id="cabinet" aria-labelledby="cabinet-title">
-      <header class="section-heading"><div class="eyebrow">Regeringen / statsråd och departement</div><h2 id="cabinet-title" tabindex="-1">Regeringen &amp; ministrar</h2><p class="section-lead">Se vilka statsråd som ingår i regeringen, hur posterna fördelas mellan partierna och vad som framgår av offentliga register.</p></header>
-      <div id="cabinet-overview"></div>
-      <div id="cabinet-controls" class="knowledge-controls cabinet-controls">
-        <label for="cabinet-search">Sök minister, titel eller bakgrund<input id="cabinet-search" type="search" placeholder="Namn, titel, departement…" autocomplete="off" aria-describedby="cabinet-search-help" data-focus-key="cabinet:search"></label>
-        <span id="cabinet-search-help" class="sr-only">Söker i namn, titel, departement, ansvarsområde, ersättare och registrerad bakgrund. Tryck Escape för att tömma sökningen.</span>
-        <label for="cabinet-department">Departement<select id="cabinet-department" aria-describedby="cabinet-select-help" data-focus-key="cabinet:department"><option value="all">Alla departement</option></select></label>
-        <label for="cabinet-role">Roll och riksdagsstatus<select id="cabinet-role" aria-describedby="cabinet-select-help" data-focus-key="cabinet:role"><option value="all">Alla statsråd</option><option value="lead">Statsminister &amp; departementschefer</option><option value="consultative">Övriga statsråd</option><option value="mp">Riksdagsledamöter (tjänstlediga / i kammaren)</option><option value="non-mp">Ej riksdagsledamöter</option></select></label>
-        <span id="cabinet-select-help" class="sr-only">Dubbelklick, Backsteg, Delete eller långtryck återställer filtret.</span>
-        <button id="cabinet-reset" type="button" data-focus-key="cabinet:reset" disabled>Återställ filter</button>
-      </div>
-      <p id="cabinet-status" class="meta" role="status" aria-live="polite"></p>
-      <div id="cabinet-departments" class="comparison-grid cabinet-departments"></div>
-      <details id="cabinet-table-disclosure" data-focus-key="cabinet:table"><summary data-focus-key="cabinet:table:summary">Visa som tabell · alla statsråd</summary><div id="cabinet-table"></div></details>
-      <details id="cabinet-rules" data-focus-key="cabinet:rules"><summary data-focus-key="cabinet:rules:summary">Så fungerar regeringen · kollektivt beslut, inget ministerstyre, ersättare och KU-granskning</summary>
-        <p><strong>Statsministern utser statsråden.</strong> Riksdagen prövar bara statsministerförslaget; därefter utser och entledigar statsministern övriga statsråd och bestämmer vilka departement de leder. En regering tillträder formellt vid skifteskonselj. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/" target="_blank" rel="noopener noreferrer">Regeringsformen 6 kap. 1 och 6–8 §§</a></p>
-        <p><strong>Kollektivt beslutsfattande.</strong> Regeringsärenden avgörs av regeringen gemensamt vid regeringssammanträde, inte av enskilda ministrar var för sig. Minst fem statsråd måste närvara för beslutsförhet. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/" target="_blank" rel="noopener noreferrer">Regeringsformen 7 kap. 3–4 §§</a></p>
-        <p><strong>Förbud mot ministerstyre.</strong> Varken regeringen eller ett enskilt statsråd får bestämma hur en förvaltningsmyndighet ska besluta i ett särskilt fall som rör myndighetsutövning mot enskild eller tillämpning av lag. Regeringen styr myndigheter genom lagar, förordningar och regleringsbrev. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/" target="_blank" rel="noopener noreferrer">Regeringsformen 12 kap. 2 §</a></p>
-        <p><strong>Riksdagsledighet, ersättare och granskning.</strong> Ett statsråd som också är riksdagsledamot är tjänstledigt från kammaren medan en ersättare utövar mandatet (RF 4 kap. 11 §). Konstitutionsutskottet (KU) granskar statsrådens tjänsteutövning och regeringsärendenas handläggning, och riksdagen kan pröva misstroendeförklaring mot ett enskilt statsråd eller hela regeringen (RF 13 kap. 1–4 §§). Se även <a href="#power-rules" class="history-link">Mandat, misstroende och extra val</a> och <a href="#economy-pay" class="history-link">Statsrådsarvoden</a>.</p>
-      </details>
-      <details id="cabinet-sources-disclosure" data-focus-key="cabinet:sources"><summary data-focus-key="cabinet:sources:summary">Källor, uppdateringsrytm och vad registren inte visar</summary><div id="cabinet-sources"></div></details>
     </section>
     <section id="wildcards" aria-labelledby="wildcards-title">
       <header class="section-heading"><div class="eyebrow">Verifierade röster / partilösa / rapporterade besked</div><h2 id="wildcards-title">Jokrar och politiska vildar</h2><p class="section-lead">Se registrerade röstavvikelser och <a href="#wildcard-concepts">partilösa ledamöter</a>. Nyhetssignaler visas separat, inte som bevis för konflikt.</p></header>
