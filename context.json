@@ -117,5 +117,64 @@
     "Alla talmansmöten är inte inventerade. Aviserad bordläggning är inte likställt med verifierat genomförande.",
     "Datumsatta källor kan publiceras efter den händelse som de beskriver.",
     "S och MP använder visuellt verifierade, fristående symboler från de officiella hemsidornas 180×180-px-ikoner. Originalfilerna återges utan omritning eller beskärning; inga ordmärken blandas in i partimärkena."
-  ]
+  ],
+  "cabinet": {
+    "name": "Regeringen Kristersson II",
+    "coalition_parties": ["M", "C", "KD", "L"],
+    "announced_at": "2026-12-04",
+    "sworn_in_at": "2026-12-04T11:30:00+01:00",
+    "status": "announced",
+    "verified_at": "2026-12-04",
+    "source": {
+      "name": "Regeringskansliet · Sveriges nya regering",
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/sveriges-nya-regering/",
+      "date": "2026-12-04"
+    },
+    "party_source": {
+      "name": "SVT Nyheter · partifördelning i den nya regeringen",
+      "url": "https://www.svt.se/nyheter/inrikes/nya-regeringen-presenterad-har-ar-alla-nya-ministrar",
+      "date": "2026-12-04"
+    },
+    "limits": "Förteckningen återger Regeringskansliets tillkännagivande den 4 december 2026 (11 M, 5 C, 5 KD, 4 L). Biografiska uppgifter, tjänstledighet och riksdagsersättare hämtas separat från Riksdagens öppna personregister; under ett regeringsskifte kan nya statsråd och departementsuppdrag dröja innan de syns där.",
+    "departments": [
+      {"code": "SB", "name": "Statsrådsberedningen", "mandate": "Leder och samordnar regeringens arbete samt EU-samordningen."},
+      {"code": "A", "name": "Arbetsmarknadsdepartementet", "mandate": "Arbetsmarknad, arbetsrätt, arbetsmiljö och etablering i arbetslivet."},
+      {"code": "Fi", "name": "Finansdepartementet", "mandate": "Statens budget, skatter, finansmarknad, konsument- och kommunekonomi."},
+      {"code": "Fö", "name": "Försvarsdepartementet", "mandate": "Militärt försvar, civilt försvar och samhällets krisberedskap."},
+      {"code": "LI", "name": "Jordbruks-, landsbygds- och infrastrukturdepartementet", "mandate": "Jord- och skogsbruk, landsbygd, transporter, infrastruktur och bostäder."},
+      {"code": "Ju", "name": "Justitiedepartementet", "mandate": "Rättsväsende, polis, kriminalvård, grundlagar och migrationspolitik."},
+      {"code": "KN", "name": "Klimat- och näringslivsdepartementet", "mandate": "Näringsliv, energi, klimat, miljö och biologisk mångfald."},
+      {"code": "Ku", "name": "Kulturdepartementet", "mandate": "Kultur, medier, demokrati, nationella minoriteter, barn- och idrottspolitik."},
+      {"code": "S", "name": "Socialdepartementet", "mandate": "Hälso- och sjukvård, äldreomsorg, socialtjänst och socialförsäkringar."},
+      {"code": "U", "name": "Utbildningsdepartementet", "mandate": "Förskola, skola, högskola, forskning, integration och jämställdhet."},
+      {"code": "UD", "name": "Utrikesdepartementet", "mandate": "Utrikes- och säkerhetspolitik, internationellt bistånd och utrikeshandel."}
+    ],
+    "ministers": [
+      {"id": "0222691314314", "name": "Ulf Kristersson", "party": "M", "title": "Statsminister", "department": "SB", "is_pm": true, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": "0476336341120", "name": "Anna Tenje", "party": "M", "title": "EU-minister", "department": "SB", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0635278379626", "name": "Magnus Demervall", "party": "C", "title": "Arbetsmarknadsminister", "department": "A", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": "0899112324519", "name": "Elisabeth Svantesson", "party": "M", "title": "Finansminister", "department": "Fi", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": "0493288854424", "name": "Niklas Wykman", "party": "M", "title": "Finansmarknadsminister", "department": "Fi", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0642224351118", "name": "Pål Jonson", "party": "M", "title": "Försvarsminister", "department": "Fö", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": null, "name": "Tobias Karlström", "party": "KD", "title": "Minister för civilt försvar", "department": "Fö", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0168348837024", "name": "Peter Kullgren", "party": "KD", "title": "Jord- och skogsbruksminister", "department": "LI", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": "0647668663722", "name": "Parisa Liljestrand", "party": "M", "title": "Infrastruktur- och bostadsminister", "department": "LI", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": null, "name": "Hanna Wagenius", "party": "C", "title": "Landsbygdsminister", "department": "LI", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0897334717419", "name": "Gunnar Strömmer", "party": "M", "title": "Justitieminister", "department": "Ju", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": "0910272619521", "name": "Benjamin Dousa", "party": "M", "title": "Migrationsminister", "department": "Ju", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0602744999917", "name": "Elisabeth Thand Ringqvist", "party": "C", "title": "Näringsminister och vice statsminister", "department": "KN", "is_pm": false, "is_deputy_pm": true, "is_dept_head": true},
+      {"id": null, "name": "Emma Ytterell", "party": "C", "title": "Miljö- och klimatminister", "department": "KN", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0108109641223", "name": "Carl-Oskar Bohlin", "party": "M", "title": "Energiminister", "department": "KN", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0587736055221", "name": "Niels Paarup-Petersen", "party": "C", "title": "Kultur- och demokratiminister", "department": "Ku", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": "05634168328", "name": "Nike Örbrink", "party": "KD", "title": "Barn- och idrottsminister", "department": "Ku", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0161616238120", "name": "Lina Nordquist", "party": "L", "title": "Socialminister", "department": "S", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": "0982795248728", "name": "Jakob Forssmed", "party": "KD", "title": "Sjukvårds- och äldreminister", "department": "S", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0992420223820", "name": "Jessica Rosencrantz", "party": "M", "title": "Socialförsäkringsminister", "department": "S", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0277853016020", "name": "Simona Mohamsson", "party": "L", "title": "Utbildningsminister", "department": "U", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": "023001325318", "name": "Lotta Edholm", "party": "L", "title": "Högskole- och forskningsminister", "department": "U", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0875693083423", "name": "Romina Pourmokhtari", "party": "L", "title": "Integrations- och jämställdhetsminister", "department": "U", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0512510717328", "name": "Ebba Busch", "party": "KD", "title": "Utrikesminister", "department": "UD", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
+      {"id": "0126797549328", "name": "Johan Forssell", "party": "M", "title": "Bistånds- och utrikeshandelsminister", "department": "UD", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false}
+    ]
+  }
 }

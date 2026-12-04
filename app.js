@@ -245,18 +245,29 @@ function fxMark(node, code) {
   return node;
 }
 const VIS_STYLES = new Set(['solid', 'hollow', 'dashed', 'empty']);
-function unitStrip(segments, total, {rule = null, ruleLabel = '', label = '', legend = true, key} = {}) {
+function unitStrip(segments, total, {rule = null, ruleLabel = '', label = '', legend = true, groupGap = false, key} = {}) {
   const root = el('div', undefined, 'unit-strip'), track = el('div', undefined, 'unit-track');
   const rows = segments.filter(s => finite(s.n) && s.n > 0), sum = rows.reduce((n, s) => n + s.n, 0);
   const discrete = total <= 60;
   root.dataset.fx = 'wipe'; if (key) root.dataset.fxKey = key;
   root.classList.add(discrete ? 'is-units' : 'is-proportional');
   track.setAttribute('aria-hidden', 'true');
-  if (discrete) { track.style.setProperty('--units', total); }
+  if (discrete) {
+    track.style.setProperty('--units', total);
+    if (groupGap) {
+      const gaps = Math.max(0, rows.length - 1);
+      track.style.setProperty('--group-gaps', gaps);
+      root.classList.add('has-group-gaps');
+    }
+  }
   const style = s => VIS_STYLES.has(s.style) ? s.style : 'solid';
   const filled = [...rows, ...(sum < total ? [{n: total - sum, code: null, style: 'empty', filler: true}] : [])];
-  filled.forEach(s => {
-    if (discrete) for (let i = 0; i < s.n; i++) track.append(fxMark(el('span', undefined, `unit is-${style(s)}`), s.code));
+  filled.forEach((s, idx) => {
+    if (discrete) for (let i = 0; i < s.n; i++) {
+      const unit = fxMark(el('span', undefined, `unit is-${style(s)}`), s.code);
+      if (groupGap && idx > 0 && i === 0 && !s.filler) unit.classList.add('is-group-start');
+      track.append(unit);
+    }
     else { const seg = fxMark(el('span', undefined, `unit-seg is-${style(s)}`), s.code); seg.style.width = `${100 * s.n / total}%`; track.append(seg); }
   });
   if (label) root.append(el('p', label, 'unit-strip-label'));
@@ -860,6 +871,7 @@ function applySelection() {
     if(typeof updatePartyPolicyView === 'function')updatePartyPolicyView();
     if(typeof renderIntegrity === 'function')renderIntegrity();
     if(typeof renderAuthorities === 'function')renderAuthorities();
+    if(typeof renderCabinet === 'function')renderCabinet();
     if(typeof renderPartyEconomy === 'function')renderPartyEconomy();
     if(typeof renderPartyHistory === 'function')renderPartyHistory();
   } finally { insightsDeferred = nested; }
@@ -1083,7 +1095,17 @@ function renderOverview() {
       current.append(sourceChip({url:latest.source_url,date:latest.date}),sourceBox(state.sources.votes,'speaker-vote'));
       background.append(...$('government').childNodes);
       $('government').append(current,background);
-    } else $('government').append(background);
+    } else {
+      if (context?.cabinet?.ministers?.length) {
+        const jump = el('div', undefined, 'government-jump');
+        const link = el('a', `Se ${context.cabinet.name} · ${context.cabinet.ministers.length} statsråd (${context.cabinet.coalition_parties.join(', ')}) →`, 'history-link');
+        link.href = '#cabinet';
+        link.dataset.focusKey = 'overview:cabinet-jump';
+        jump.append(link);
+        $('government').append(jump);
+      }
+      $('government').append(background);
+    }
     const counter = rejectionCounter(gov, newer ? latest : null);
     // After a registered approval the rejection count is closed formation history, so it moves into the background.
     if (counter && (newer ? !latest.rejected : gov.status === 'completed')) background.append(counter);
@@ -1154,22 +1176,43 @@ function renderOverviewHero() {
   if (!seats || total !== 349) { unavailable(host, `Mandatfördelningen kan inte visas: ${seats ? `källan summerar till ${total}, inte 349` : 'ingen lyckad hämtning från riksdagen'}.`); return; }
   const gov = context?.government, latest = recordedPMVotes().at(-1), threshold = context?.rules?.threshold;
   const proposed = gov?.status === 'proposed' && !(latest && latest.date >= gov.source?.date) ? (gov.proposed_parties || []).filter(c => finite(seats[c])) : [];
-  const ours = proposed.reduce((n, c) => n + seats[c], 0), rest = total - ours;
+  const cabinet = !proposed.length ? context?.cabinet : null;
+  const cabinetCurrent = cabinet?.coalition_parties?.length && !(latest && latest.date > (cabinet.verified_at || cabinet.announced_at || ''));
+  const coalition = cabinetCurrent ? cabinet.coalition_parties.filter(c => finite(seats[c])) : [];
+  const highlight = proposed.length ? proposed : coalition;
+  const ours = highlight.reduce((n, c) => n + seats[c], 0), rest = total - ours;
   const width = strip.clientWidth || host.parentElement?.clientWidth || 320, wide = width >= 560; // host is display:none while :empty
   const cw = Math.round(wide ? Math.max(240, Math.min(420, width * .36)) : Math.min(width, 340));
   const chamber = el('div', undefined, 'hero-chamber');
   chamber.style.width = `${cw}px`;
-  const svg = hemicycle(seats, order, {width: cw, compact: true, ring: proposed.length ? order.filter(c => !proposed.includes(c)) : [],
-    label: proposed.length ? `Riksdagens 349 mandat; förslagets partier ${proposed.join(', ')} fyllda` : 'Riksdagens 349 mandat',
-    desc: 'Varje punkt är ett tjänstgörande mandat i senaste CHES-ordning vänster–höger, inte verklig sittordning. Ofyllda punkter: röstbesked okänt.'});
+  const svg = hemicycle(seats, order, {width: cw, compact: true, ring: highlight.length ? order.filter(c => !highlight.includes(c)) : [],
+    label: proposed.length ? `Riksdagens 349 mandat; förslagets partier ${proposed.join(', ')} fyllda`
+      : coalition.length ? `Riksdagens 349 mandat; regeringspartierna ${coalition.join(', ')} fyllda (${ours} mandat)` : 'Riksdagens 349 mandat',
+    desc: proposed.length
+      ? 'Varje punkt är ett tjänstgörande mandat i senaste CHES-ordning vänster–höger, inte verklig sittordning. Ofyllda punkter: röstbesked okänt.'
+      : coalition.length
+        ? 'Varje punkt är ett tjänstgörande mandat i senaste CHES-ordning vänster–höger, inte verklig sittordning. Ofyllda punkter: övriga partier i riksdagen, inte röstbesked.'
+        : 'Varje punkt är ett tjänstgörande mandat i senaste CHES-ordning vänster–höger, inte verklig sittordning.'});
   svg.dataset.fx = 'seats'; svg.dataset.fxKey = 'overview-hero|chamber';
   chamber.append(svg);
   const facts = el('div', undefined, 'hero-facts');
   host.classList.toggle('is-wide', wide);
   host.append(chamber, facts);
-  if (!proposed.length) {
+  if (!highlight.length) {
     facts.append(heroStat(total, 'tjänstgörande mandat', {key: 'overview-hero|total'}),
       el('p', gov ? 'Förslagets mandat visas inte: inget aktuellt, daterat statsministerförslag finns i kontexten.' : 'Regeringskontext saknas; bara mandatfördelningen visas.', 'meta'));
+  } else if (coalition.length) {
+    const majority = finite(threshold) ? threshold : 175;
+    const govKind = ours < majority ? 'Minoritetsregering' : 'Majoritetsregering';
+    const kicker = el('p', undefined, 'hero-kicker');
+    kicker.append(el('strong', cabinet.name), el('span', ` · ${coalition.join(', ')} · ${cabinet.ministers?.length || 0} statsråd · ${govKind}${cabinet.status === 'announced' && cabinet.announced_at ? ` · tillkännagiven ${cabinet.announced_at}` : ''}`));
+    const stats = el('div', undefined, 'hero-stats');
+    stats.append(heroStat(ours, 'regeringspartiernas mandat', {count: true, note: `av ${total}`, key: 'overview-hero|coalition'}),
+      heroStat(rest, 'övriga mandat i riksdagen', {count: true, key: 'overview-hero|others'}));
+    const others = order.filter(c => !coalition.includes(c)), sorted = [...others, ...order.filter(c => coalition.includes(c))];
+    const bar = unitStrip(sorted.map(c => ({n: seats[c], code: c, short: c, style: coalition.includes(c) ? 'solid' : 'hollow'})), total,
+      {rule: finite(threshold) ? threshold : null, ruleLabel: finite(threshold) ? `${threshold} = egen majoritet` : '', legend: true, key: 'overview-hero|bloc', label: ''});
+    facts.append(kicker, stats, bar, el('p', `Fyllt: regeringspartiernas tjänstgörande mandat (${ours} av ${total}). Ofyllt: övriga partier (${rest}). Partiernas mandat är inte garanterade röster i enskilda omröstningar.`, 'meta hero-note'));
   } else {
     const kicker = el('p', undefined, 'hero-kicker');
     kicker.append(el('strong', gov.candidate ? `Förslag: ${gov.candidate}` : 'Statsministerförslag'), el('span', ` · ${proposed.join(', ')} · ${gov.scheduled_vote ? `prövning ${stamp(gov.scheduled_vote)}` : 'prövningsdatum saknas'}`));
@@ -2326,6 +2369,7 @@ const navigationIcons = {
   economy:'M4 21V11h4v10 M10 21V3h4v18 M16 21V7h4v14',
   voters:'M8 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M16 5a3 3 0 0 1 0 6 M2 21v-5a6 6 0 0 1 12 0v5 M17 13a5 5 0 0 1 5 5v3',
   power:'M3 21h18 M5 21V10 M10 21V10 M14 21V10 M19 21V10 M2 8l10-5 10 5z',
+  cabinet:'M4 20h16 M6 20v-7h12v7 M9 13V9h6v4 M12 9V5 M9 5h6',
   wildcards:'M4 3h16v18H4z M13 6l-4 6h6l-4 6',
   talman:'M5 21v-8h14v8 M3 13h18 M12 13V6a3 3 0 0 1 3-3h2',
   news:'M3 4h15v16H3z M18 8h3v12h-3 M6 8h8 M6 12h3v4H6z M12 12h3 M12 16h3',
@@ -2503,6 +2547,7 @@ function captureDataFocus() {
     : active?.closest('.cohesion-card')?.querySelector('h3')?.id
       || (active?.closest('#vote-controls,#wildcard-scenarios') ? 'vote-title'
         : active?.closest('#talman') ? 'talman-title'
+          : active?.closest('#cabinet') ? 'cabinet-title'
           : active?.closest('#policy-research') ? 'research-title'
             : active?.closest('#history') ? 'history-title'
             : active?.closest('#knowledge') ? 'knowledge-title'

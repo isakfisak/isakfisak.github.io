@@ -1,11 +1,13 @@
 'use strict';
 
 renderConclusions = inPartyScope('overview', renderConclusions);
+renderLatestInfo = inPartyScope('overview', renderLatestInfo);
 renderScenarios = inPartyScope('power', renderScenarios);
 renderCohesion = inPartyScope('wildcards', renderCohesion);
 renderVerifiedWildcards = inPartyScope('wildcards', renderVerifiedWildcards);
 renderTalman = inPartyScope('talman', renderTalman);
 renderIntegrity = inPartyScope('integrity', renderIntegrity);
+renderCabinet = inPartyScope('cabinet', renderCabinet);
 
 const visitStorageKey = 'swedish-politics:visit:v1';
 let previousVisit = null, visitStorageError = '', visitReadBlocked = false;
@@ -113,34 +115,202 @@ function renderVisitStatus(conclusions) {
   const motions = [...new Set((state?.motions?.data?.newest || []).map(item => item.id))].filter(id => isNewUpdate('motions',id)).length;
   $('visit-status').textContent = `${polls} ${polls === 1 ? 'ny mätning' : 'nya mätningar'}, ${headlines} ${headlines === 1 ? 'ny rubrik' : 'nya rubriker'}, ${events} ${events === 1 ? 'ny händelse' : 'nya händelser'}, ${motions} ${motions === 1 ? 'ny motion' : 'nya motioner'} och ${changes} ${changes === 1 ? 'ny/ändrad slutsats' : 'nya/ändrade slutsatser'} sedan ${stamp(previousVisit.last_visit)}. NY betyder nytt i underlaget, inte nödvändigtvis nypublicerat. Motionsjämförelsen gäller den begränsade listan över nyaste partikrediter.`;
 }
-function latestCard(title) { const card = el('article',undefined,'info-card'); card.append(el('h4',title)); return card; }
+function latestCard(title, extraClass = '') { const card = el('article',undefined,`info-card${extraClass ? ' ' + extraClass : ''}`); card.append(el('h4',title)); return card; }
+function compactNewsTime(iso) {
+  if (!Number.isFinite(Date.parse(iso))) return 'tid saknas';
+  const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
+  const itemDay = new Date(iso).toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
+  const full = stamp(iso);
+  return itemDay === today ? `Idag ${full.slice(-5)}` : full;
+}
+function headlineTokens(title) {
+  return new Set(searchText(title).split(/[^a-z0-9]+/).filter(w => w.length >= 4));
+}
+function isNearDuplicateTitle(tokens, chosenTokens) {
+  if (tokens.size < 3) return false;
+  return chosenTokens.some(other => {
+    if (other.size < 3) return false;
+    let shared = 0;
+    tokens.forEach(w => { if (other.has(w)) shared++; });
+    return shared / Math.min(tokens.size, other.size) >= 0.6;
+  });
+}
+function selectOverviewHeadlines(items, limit = 6) {
+  const ordered = [...items].sort((a,b) => b.published_at.localeCompare(a.published_at) || a.source.localeCompare(b.source) || a.url.localeCompare(b.url));
+  const picked = [], pickedIds = new Set(), pickedTokens = [], seenSources = new Set();
+  const take = item => {
+    picked.push(item); pickedIds.add(updateHeadlineId(item));
+    pickedTokens.push(headlineTokens(item.title)); seenSources.add(item.source);
+  };
+  // Pass 1: newest non-duplicate headline per outlet for breadth without editorial ranking.
+  for (const item of ordered) {
+    if (picked.length >= limit) break;
+    if (seenSources.has(item.source)) continue;
+    if (isNearDuplicateTitle(headlineTokens(item.title), pickedTokens)) continue;
+    take(item);
+  }
+  // Pass 2: fill remaining slots chronologically with non-duplicate headlines.
+  for (const item of ordered) {
+    if (picked.length >= limit) break;
+    if (pickedIds.has(updateHeadlineId(item))) continue;
+    if (isNearDuplicateTitle(headlineTokens(item.title), pickedTokens)) continue;
+    take(item);
+  }
+  // Pass 3: if archive is very small, fill remaining chronologically.
+  for (const item of ordered) {
+    if (picked.length >= limit) break;
+    if (pickedIds.has(updateHeadlineId(item))) continue;
+    take(item);
+  }
+  return picked;
+}
+function newsAggregateFreshness() {
+  const keys = Object.keys(OUTLETS);
+  let ok = 0, errors = 0, stale = 0, newest = null;
+  keys.forEach(key => {
+    const src = state?.sources?.[key];
+    const ts = Date.parse(src?.fetched_at);
+    const valid = Number.isFinite(ts) && Date.now() >= ts;
+    if (src?.error) errors++;
+    else if (valid) ok++;
+    if (!valid || Date.now() - ts > (src?.max_age_seconds || 1800) * 1000) stale++;
+    if (valid && (!newest || ts > Date.parse(newest))) newest = src.fetched_at;
+  });
+  const ageMin = newest ? Math.max(0, Math.floor((Date.now() - Date.parse(newest)) / 60000)) : null;
+  const bad = errors > 0 || stale > 0 || !updatesConnected;
+  const text = newest
+    ? `${ok}/${keys.length} redaktioner hämtade · senast ${stamp(newest)} (${ageMin} min sedan)${errors ? ` · ${errors} källfel` : ''}${stale && !errors ? ` · ${stale} äldre` : ''}${!updatesConnected ? ' · lokalt underlag ej verifierat' : ''}`
+    : `0/${keys.length} redaktioner har giltig hämtningstid.`;
+  return el('p', text, `freshness${bad ? ' error' : ''}`);
+}
 function renderLatestInfo() {
+  const filter = selectedPartyCodes('overview');
+  const actual2026 = election(2026);
+
+  // Card 1: Latest polls with concrete top-line figures & election comparison
   const pollCard = latestCard('Senaste mätningar');
   const data = state?.sources?.polls?.data;
-  const latest = (data?.polls || []).filter(p => p.kind !== 'exit_poll').slice(-2).reverse();
-  if (!latest.length) pollCard.append(el('p','Inga daterade mätningar tillgängliga.','empty'));
-  latest.forEach(p => {
-    if (isNewUpdate('polls',p.id)) pollCard.append(updateBadge());
-    pollCard.append(el('p',`${p.date} · ${p.company}${p.company !== p.house ? ' / ' + p.house : ''} · n=${p.sample ?? 'saknas'}`));
-  });
-  pollCard.append(updateAge(state?.sources?.polls),safeLink('Alla mätningar',state?.sources?.polls?.url,'source-chip'));
+  const latestPolls = (data?.polls || []).filter(p => p.kind !== 'exit_poll').slice(-2).reverse();
+  if (!latestPolls.length) {
+    pollCard.append(el('p','Inga daterade mätningar tillgängliga.','empty'));
+  } else {
+    const primary = latestPolls[0];
+    const head = el('p',undefined,'latest-poll-head');
+    if (isNewUpdate('polls',primary.id)) head.append(updateBadge(),' ');
+    head.append(el('strong',`${primary.date} · ${primary.company}${primary.company !== primary.house ? ' / ' + primary.house : ''}`),el('span',` · n=${primary.sample ?? 'saknas'}`,'meta'));
+    pollCard.append(head);
+    const shareEntries = Object.entries(primary.shares || {}).filter(([c,v]) => CODES.includes(c) && finite(v)).sort((a,b) => b[1] - a[1]);
+    const shownCodes = filter.length
+      ? shareEntries.filter(([c]) => filter.includes(c))
+      : shareEntries.slice(0,4);
+    if (shownCodes.length) {
+      const strip = el('ul',undefined,'latest-poll-shares');
+      shownCodes.forEach(([code,val]) => {
+        const li = el('li');
+        const delta = finite(actual2026?.shares?.[code]) ? val - actual2026.shares[code] : null;
+        const m = mark(code,false);
+        m.style.setProperty('--party-line',brand(code).line);
+        li.append(m,el('span',`${brand(code).name}: `,'sr-only'),el('strong',`${fmt(val)}\u00a0%`),el('span',', ','sr-only'),
+          delta !== null ? el('span',`${delta >= 0 ? '+' : '−'}${fmt(Math.abs(delta))}\u00a0pp`,'meta') : el('span','–','meta'));
+        strip.append(li);
+      });
+      pollCard.append(strip,el('p','Förändring (±pp) jämför punktestimatet med valet 2026. Enskild mätning har felmarginal.','meta'));
+    }
+    if (latestPolls[1]) {
+      const prev = latestPolls[1];
+      const top3 = Object.entries(prev.shares || {}).filter(([c,v]) => CODES.includes(c) && finite(v)).sort((a,b) => b[1] - a[1]).slice(0,3);
+      const line = el('p',undefined,'meta latest-poll-prev');
+      if (isNewUpdate('polls',prev.id)) line.append(updateBadge(),' ');
+      line.append(document.createTextNode(`Föregående: ${prev.date} · ${prev.company}${prev.company !== prev.house ? ' / ' + prev.house : ''} (n=${prev.sample ?? 'saknas'})${top3.length ? ` · ${top3.map(([c,v]) => `${c}\u00a0${fmt(v)}\u00a0%`).join(', ')}` : ''}`));
+      pollCard.append(line);
+    }
+  }
+  const pollFooter = el('div',undefined,'latest-card-footer');
+  const opinionLink = el('a','Fler mätningar i Opinion →','history-link');
+  opinionLink.href = '#opinion'; opinionLink.dataset.focusKey = 'latest:opinion-link';
+  pollFooter.append(opinionLink,safeLink('Alla mätningar',state?.sources?.polls?.url,'source-chip'));
+  pollCard.append(updateAge(state?.sources?.polls),pollFooter);
+
+  // Card 2: Latest verified decisions & cabinet announcement (latest 3)
   const eventCard = latestCard('Senast verifierade besked');
-  const events = updateEvents().filter(e => !e.scheduled && Date.parse(e.date) <= Date.now()).sort((a,b) => b.date.localeCompare(a.date));
-  const event = events[0];
-  if (event) {
-    if (isNewUpdate('events',updateEventId(event))) eventCard.append(updateBadge());
-    eventCard.append(el('p',`${day(event.date)} · ${event.title}`),sourceChip(event.source));
+  const baseEvents = updateEvents().filter(e => !e.scheduled && Date.parse(e.date) <= Date.now());
+  const cab = context?.cabinet;
+  if (cab?.announced_at && cab?.source?.url && !baseEvents.some(e => e.source?.url === cab.source.url)) {
+    baseEvents.push({
+      date:cab.announced_at,
+      title:`${cab.name}: ${cab.ministers?.length || 0} statsråd anmälda (${(cab.coalition_parties || []).join(', ')})`,
+      source:cab.source,
+      verified_at:cab.verified_at || cab.announced_at
+    });
+  }
+  const recentEvents = baseEvents.sort((a,b) => b.date.localeCompare(a.date)).slice(0,3);
+  if (recentEvents.length) {
+    const list = el('ul',undefined,'latest-events');
+    recentEvents.forEach((ev,idx) => {
+      const li = el('li');
+      const row = el('div',undefined,'latest-event-row');
+      const dateSpan = el('span',undefined,'latest-event-date');
+      if (isNewUpdate('events',updateEventId(ev))) dateSpan.append(updateBadge(),el('span',' · ','sr-only'));
+      dateSpan.append(document.createTextNode(day(ev.date)));
+      row.append(dateSpan,el('span',' · ','sr-only'),el('span',ev.title,'latest-event-title'));
+      li.append(row);
+      const chip = sourceChip(ev.source);
+      if (chip instanceof Node) chip.dataset.focusKey = `latest:event:${idx}`;
+      li.append(chip);
+      list.append(li);
+    });
+    eventCard.append(list);
   } else eventCard.append(el('p','Inget daterat besked verifierat.','empty'));
-  if(event?.recorded_at)eventCard.append(updateAge({...state.sources.votes,fetched_at:event.recorded_at}));
-  else eventCard.append(el('p','Kurerat besked; inte automatisk bevakning av alla beslut.','meta'),curatedAge(event?.verified_at || context?.as_of));
-  const newsCard = latestCard('Nyast i nyhetsarkivet');
-  updateHeadlines().filter(i => i.published_at).sort((a,b) => b.published_at.localeCompare(a.published_at)).slice(0,3).forEach(item => {
-    if (isNewUpdate('headlines',updateHeadlineId(item))) newsCard.append(updateBadge());
-    newsCard.append(safeLink(`${OUTLETS[item.source] || item.source} · ${item.title}`,item.url),el('p',stamp(item.published_at),'meta'));
-  });
-  if (!newsCard.querySelector('a')) newsCard.append(el('p','Inga publiceringsdaterade rubriker insamlade.','empty'));
-  Object.keys(OUTLETS).forEach(key => newsCard.append(updateAge(state?.sources?.[key])));
-  const next = latestCard('Nästa verifierade plan');
+  const newestEvent = recentEvents[0];
+  if (newestEvent?.recorded_at) eventCard.append(updateAge({...state.sources.votes,fetched_at:newestEvent.recorded_at}));
+  else eventCard.append(curatedAge(newestEvent?.verified_at || context?.as_of));
+  const eventFooter = el('div',undefined,'latest-card-footer');
+  const tlLink = el('a','Hela tidslinjen →','history-link'); tlLink.href = '#power'; tlLink.dataset.focusKey = 'latest:timeline-link';
+  const cabLink = el('a','Regeringen & ministrar →','history-link'); cabLink.href = '#cabinet'; cabLink.dataset.focusKey = 'latest:cabinet-link';
+  eventFooter.append(tlLink,cabLink);
+  eventCard.append(eventFooter);
+
+  // Card 3 (:nth-child(3)): Outlet-diversified current news headlines (first <a> MUST be an archive headline!)
+  const newsCard = latestCard('Nyast i nyhetsarkivet','info-card-news');
+  const datedHeadlines = updateHeadlines().filter(i => i.published_at);
+  const scopedHeadlines = filter.length
+    ? datedHeadlines.filter(i => (i.parties || []).some(c => filter.includes(c)))
+    : datedHeadlines;
+  const picked = selectOverviewHeadlines(scopedHeadlines, 6);
+  if (filter.length) {
+    newsCard.append(el('p',`Urval efter partifilter: ${filter.map(c => brand(c).name).join(', ')} (${scopedHeadlines.length} rubriker i arkivet).`,'meta'));
+  }
+  if (picked.length) {
+    const list = el('ul',undefined,'latest-news-list');
+    picked.forEach(item => {
+      const li = el('li');
+      const link = safeLink(item.title,item.url,'latest-news-link');
+      const meta = el('div',undefined,'latest-news-meta');
+      if (isNewUpdate('headlines',updateHeadlineId(item))) meta.append(updateBadge(),el('span',' · ','sr-only'));
+      meta.append(el('span',OUTLETS[item.source] || item.source,'latest-news-outlet'),el('span',' · ','sr-only'),el('span',compactNewsTime(item.published_at),'meta'));
+      (item.parties || []).filter(c => CODES.includes(c)).forEach((c,idx) => {
+        const m = mark(c,false);
+        m.style.setProperty('--party-line',brand(c).line);
+        meta.append(m,el('span',`${idx === 0 ? ' · ' : ', '}${brand(c).name}`,'sr-only'));
+      });
+      if (item.topics?.[0]) meta.append(el('span',' · ','sr-only'),el('span',item.topics[0],'latest-topic'));
+      li.append(link,meta);
+      list.append(li);
+    });
+    newsCard.append(list);
+  } else {
+    newsCard.append(el('p',filter.length ? 'Inga publiceringsdaterade rubriker i arkivet matchar valt parti.' : 'Inga publiceringsdaterade rubriker insamlade.','empty'));
+  }
+  newsCard.append(el('p','Senast publicerad rubrik per redaktion visas först (dubbletter hoppas över), därefter kronologiskt — ingen redaktionell rangordning.','meta latest-news-note'));
+  const newsFooter = el('div',undefined,'latest-card-footer');
+  newsFooter.append(newsAggregateFreshness());
+  const allNews = el('a','Fler nyheter i Nyhetsbild →','history-link');
+  allNews.href = '#news'; allNews.dataset.focusKey = 'latest:news-link';
+  newsFooter.append(allNews);
+  newsCard.append(newsFooter);
+
+  // Card 4: Next verified scheduled event + compact live institutional snapshot when none scheduled
+  const next = latestCard('Nästa verifierade plan','info-card-next');
   next.id = 'next-event-card';
   $('latest-info').replaceChildren(pollCard,eventCard,newsCard,next);
   updateCountdown();
@@ -158,8 +328,27 @@ function updateCountdown() {
   const focus = host.contains(document.activeElement) ? captureDataFocus() : null;
   const heading = el('h4','Nästa verifierade plan');heading.id = 'next-event-heading';heading.tabIndex = -1;
   host.replaceChildren(heading);host.dataset.eventId = eventId;
-  if (next) host.append(el('p',next.title),el('p',next.date.length === 10 ? next.date : stamp(next.date)),el('strong',text,'countdown-value'),sourceChip(next.source),el('p','Aviserad plan, inte garanti eller verifierat genomförande.','meta'));
-  else host.append(el('p','Inget kommande daterat steg verifierat. Ett passerat datum bekräftar inte ett utfall.','meta'));
+  if (next) {
+    host.append(el('p',next.title),el('p',next.date.length === 10 ? next.date : stamp(next.date)),el('strong',text,'countdown-value'),sourceChip(next.source),el('p','Aviserad plan, inte garanti eller verifierat genomförande.','meta'));
+  } else {
+    host.append(el('p','Inget kommande daterat steg verifierat. Ett passerat datum bekräftar inte ett utfall.','meta'));
+    const snap = el('div',undefined,'latest-live-snapshot');
+    const bits = [];
+    if (context?.cabinet?.ministers?.length) {
+      bits.push(`${context.cabinet.name}: ${context.cabinet.ministers.length} statsråd (${context.cabinet.coalition_parties.join(', ')})`);
+    }
+    const voteData = state?.sources?.votes?.data;
+    if (voteData?.covered_votes) {
+      bits.push(`Riksmötet ${voteData.riksmote || ''}: ${voteData.covered_votes} registrerade omröstningar`);
+    }
+    if (bits.length) snap.append(el('p',bits.join(' · ')));
+    const links = el('div',undefined,'latest-card-footer');
+    const cLink = el('a','Utforska Regeringen & ministrar →','history-link'); cLink.href = '#cabinet'; cLink.dataset.focusKey = 'next:cabinet-link';
+    const kLink = el('a','Sök riksdagsdokument →','history-link'); kLink.href = '#knowledge'; kLink.dataset.focusKey = 'next:knowledge-link';
+    links.append(cLink,kLink);
+    snap.append(links);
+    host.append(snap);
+  }
   if (focus) restoreDataFocus(focus);
 }
 function renderConclusions(items,visitItems = currentVisitConclusions()) {
@@ -687,7 +876,7 @@ function markNewExistingItems() {
 }
 function renderUpdates(force = false, restore = true) {
   const visitItems = currentVisitConclusions();
-  const key = JSON.stringify([updatesConnected,state?.conclusions,visitItems.map(item => [item.id,updateConclusionFingerprint(item)]),state?.scenarios,state?.split_signals,state?.sources,context?.party_statuses,context?.declared_stances,evidence?.talman,Math.floor(Date.now()/60000)]);
+  const key = JSON.stringify([updatesConnected,selectedPartyCodes('overview'),state?.conclusions,visitItems.map(item => [item.id,updateConclusionFingerprint(item)]),state?.scenarios,state?.split_signals,state?.sources,context?.party_statuses,context?.declared_stances,context?.cabinet?.verified_at,evidence?.talman,Math.floor(Date.now()/60000)]);
   if (!force && key === updatesRevision) { updateCountdown();return; }
   const focus = restore ? captureDataFocus() : null;
   const open = [...document.querySelectorAll('#conclusions details[open],#previous-conclusions details[open],#wildcard-scenarios details[open],#cohesion-cards details[open],#talman details[open]')].map(d => d.dataset.focusKey);
@@ -1182,3 +1371,432 @@ $('authority-reset').addEventListener('click',()=>{
   $('authority-search').value='';renderAuthorities();
 });
 renderAuthorities();
+
+function cabinetSlug(name) {
+  return searchText(name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'statsrad';
+}
+
+function cabinetModel() {
+  const curated = context?.cabinet || null;
+  const source = state?.sources?.ministers || null;
+  const liveData = source?.data || null;
+  const liveActive = Array.isArray(liveData?.active_ministers) ? liveData.active_ministers : [];
+  const bioMatches = liveData?.bio_matches || {};
+  const mode = liveActive.length && !source?.error ? 'live'
+    : curated?.ministers?.length ? (source?.error || !liveData ? 'offline' : 'handover')
+      : 'unavailable';
+  if (mode === 'unavailable') return {mode,error:'Varken aktiva statsråd i Riksdagens register eller kurerad regeringsförteckning kunde läsas.',ministers:[],departments:[],coalitionParties:[],source,curated};
+
+  const deptByCode = new Map((curated?.departments || []).map((d,index) => [d.code,{...d,order:index}]));
+  const deptByName = new Map((curated?.departments || []).map(d => [d.name.toLowerCase(),d.code]));
+  const curatedByName = new Map((curated?.ministers || []).map(m => [m.name.toLowerCase(),m]));
+
+  const normalizeMp = profile => {
+    if (!profile) return {kind:'unregistered',isMp:false,label:source?.error || !liveData ? 'Riksdagens register ej hämtat' : 'Ej i Riksdagens personregister ännu',substitute:null};
+    const leave = profile.mp_leave;
+    if (leave?.status === 'Ledig') return {kind:'leave',isMp:true,label:leave.substitute ? `Tjänstledig riksdagsledamot · ersättare: ${leave.substitute}` : 'Tjänstledig riksdagsledamot',substitute:leave.substitute || null,from:leave.from,to:leave.to};
+    if (leave?.status) return {kind:'serving_mp',isMp:true,label:`Riksdagsledamot (${leave.status.toLowerCase()} i senaste registret)`,substitute:leave.substitute || null,from:leave.from,to:leave.to};
+    return {kind:'non_mp',isMp:false,label:'Ej riksdagsledamot',substitute:null};
+  };
+
+  let ministers;
+  if (mode === 'live') {
+    ministers = liveActive.map(profile => {
+      const primary = profile.active_departments[0] || {};
+      const match = curatedByName.get(profile.name.toLowerCase());
+      const deptCode = deptByCode.has(primary.organ_kod) ? primary.organ_kod
+        : deptByName.get((primary.department || '').toLowerCase()) || primary.organ_kod || match?.department || 'Övrigt';
+      if (!deptByCode.has(deptCode)) {
+        deptByCode.set(deptCode,{code:deptCode,name:primary.department || deptCode,mandate:'',order:deptByCode.size});
+      }
+      const isPm = primary.role === 'Statsminister' || !!match?.is_pm;
+      const isDeputyPm = !!match?.is_deputy_pm || /vice statsminister/i.test(primary.role || '');
+      return {
+        slug:cabinetSlug(profile.name),
+        id:profile.id,
+        name:profile.name,
+        party:profile.party || match?.party || '',
+        title:isDeputyPm && !/vice statsminister/i.test(primary.role || '') ? `${primary.role} och vice statsminister` : (primary.role || match?.title || 'Statsråd'),
+        department:deptCode,
+        isPm,
+        isDeputyPm,
+        isDeptHead:isPm || !!match?.is_dept_head,
+        since:primary.from || null,
+        order:primary.order ?? 99,
+        mp:normalizeMp(profile),
+        profile,
+        provenance:'live'
+      };
+    });
+  } else {
+    ministers = curated.ministers.map((row,index) => {
+      const profile = bioMatches[row.name] || null;
+      return {
+        slug:cabinetSlug(row.name),
+        id:profile?.id || row.id || null,
+        name:row.name,
+        party:row.party,
+        title:row.title,
+        department:row.department,
+        isPm:!!row.is_pm,
+        isDeputyPm:!!row.is_deputy_pm,
+        isDeptHead:!!row.is_dept_head || !!row.is_pm,
+        since:curated.announced_at || null,
+        order:index + 1,
+        mp:normalizeMp(profile),
+        profile,
+        provenance:'curated'
+      };
+    });
+  }
+
+  const coalitionParties = mode === 'live'
+    ? [...new Set(ministers.map(m => m.party).filter(code => CODES.includes(code)))]
+    : (curated?.coalition_parties || []);
+  const departments = [...deptByCode.values()]
+    .sort((a,b) => a.order - b.order)
+    .map(dept => ({
+      ...dept,
+      ministers:ministers.filter(m => m.department === dept.code)
+        .sort((a,b) => Number(b.isPm) - Number(a.isPm) || Number(b.isDeptHead) - Number(a.isDeptHead) || a.order - b.order)
+    }))
+    .filter(dept => dept.ministers.length);
+
+  let deltaNote = '';
+  if (mode === 'live' && curated?.ministers?.length) {
+    const liveNames = new Set(ministers.map(m => m.name.toLowerCase()));
+    const curNames = new Set(curated.ministers.map(m => m.name.toLowerCase()));
+    const added = ministers.filter(m => !curNames.has(m.name.toLowerCase())).map(m => m.name);
+    const removed = curated.ministers.filter(m => !liveNames.has(m.name.toLowerCase())).map(m => m.name);
+    if (added.length || removed.length) {
+      deltaNote = `Riksdagens aktiva register skiljer sig från tillkännagivandet ${curated.announced_at}${added.length ? ` · tillkomna: ${added.join(', ')}` : ''}${removed.length ? ` · inte i aktivt register: ${removed.join(', ')}` : ''}.`;
+    }
+  }
+  return {mode,error:'',ministers,departments,coalitionParties,source,curated,deltaNote};
+}
+
+function cabinetMinisterRow(minister, dept, model, isOpen) {
+  const details = el('details',undefined,`cabinet-minister${minister.isPm || minister.isDeputyPm ? ' is-lead' : ''}${minister.isDeptHead ? '' : ' is-consultative'}`);
+  details.dataset.focusKey = `cabinet:minister:${minister.slug}`;
+  details.dataset.minister = minister.slug;
+  details.open = isOpen;
+  if (minister.party && CODES.includes(minister.party)) {
+    details.style.setProperty('--party-line',brand(minister.party).line);
+  }
+  const summary = el('summary');
+  summary.dataset.focusKey = `cabinet:minister:${minister.slug}:summary`;
+
+  const line = el('span',undefined,'cabinet-minister-line');
+  if (minister.party && CODES.includes(minister.party)) {
+    line.append(mark(minister.party,false),el('span',`${brand(minister.party).name}, `,'sr-only'));
+  }
+  line.append(el('span',minister.name,'cabinet-minister-name'),el('span',', ','sr-only'),el('span',minister.title,'cabinet-minister-title'));
+  if (minister.isPm || minister.isDeputyPm) {
+    const badgeText = minister.isPm ? 'Statsminister' : 'Vice statsminister';
+    const badge = el('span',badgeText,'evidence-badge');
+    if (minister.title.toLowerCase().includes(badgeText.toLowerCase())) badge.setAttribute('aria-hidden','true');
+    else line.append(el('span',', ','sr-only'));
+    line.append(badge);
+  }
+
+  const meta = el('span',undefined,'cabinet-minister-meta');
+  const roleLabel = minister.isPm ? 'Regeringschef' : minister.isDeptHead ? 'Departementschef' : 'Statsråd';
+  const dot = el('span','·','meta');
+  dot.setAttribute('aria-hidden','true');
+  const statusWrap = el('span',undefined,'cabinet-status-mark');
+  const swatch = el('span',undefined,`unit-swatch ${minister.mp.isMp ? 'is-solid' : 'is-hollow'}`);
+  swatch.style.setProperty('--mark',minister.mp.isMp ? 'var(--ink)' : 'var(--control-line)');
+  swatch.setAttribute('aria-hidden','true');
+  statusWrap.append(swatch,el('span',minister.mp.label));
+  meta.append(el('span',', ','sr-only'),el('span',roleLabel),dot,el('span',', ','sr-only'),statusWrap);
+  summary.append(line,meta);
+
+  const body = el('div',undefined,'cabinet-minister-body');
+  const portrait = typeof leaderPortrait === 'function' ? leaderPortrait(minister.name) : null;
+  const regBlock = el('div',undefined,'cabinet-dossier-block');
+  regBlock.append(el('p',minister.provenance === 'live'
+    ? `Riksdagens departementsregister · hämtat ${stamp(model.source?.fetched_at)}`
+    : `Regeringskansliet · tillkännagivet ${model.curated?.announced_at || 'datum saknas'}`,'eyebrow'));
+  const regHead = el('div',undefined,portrait ? 'cabinet-minister-body-head' : '');
+  const regFacts = el('dl',undefined,'poll-facts');
+  regFacts.append(
+    el('dt','Uppdrag'),el('dd',`${minister.title} (${minister.party && CODES.includes(minister.party) ? `${brand(minister.party).name}` : minister.party || 'parti ej angivet'})`),
+    el('dt','Departement'),el('dd',`${dept.name}${dept.mandate ? ` — ${dept.mandate}` : ''}`),
+    el('dt','Roll i departementet'),el('dd',minister.isPm ? 'Statsminister och chef för Statsrådsberedningen' : minister.isDeptHead ? 'Departementschef' : 'Statsråd (konsultativt statsråd i departementet)')
+  );
+  if (minister.since) regFacts.append(el('dt',minister.provenance === 'live' ? 'Registrerat från' : 'Anmäld'),el('dd',minister.since));
+  if (portrait) regHead.append(portrait,regFacts); else regHead.append(regFacts);
+  regBlock.append(regHead);
+
+  const bioBlock = el('div',undefined,'cabinet-dossier-block');
+  bioBlock.append(el('p',model.source?.fetched_at
+    ? `Riksdagens personregister · hämtat ${stamp(model.source.fetched_at)}`
+    : 'Riksdagens personregister · ej hämtat','eyebrow'));
+  const p = minister.profile;
+  if (p) {
+    const bioFacts = el('dl',undefined,'poll-facts');
+    bioFacts.append(el('dt','Riksdagsstatus'),el('dd',minister.mp.label));
+    if (p.born_year || p.constituency) {
+      bioFacts.append(el('dt','Personuppgifter'),el('dd',[p.born_year ? `Född ${p.born_year}` : null,p.constituency ? `Valkrets: ${p.constituency}` : null].filter(Boolean).join(' · ')));
+    }
+    if (p.past_departments?.length) {
+      const uniquePast = [...new Map(p.past_departments.map(d => [`${d.role}|${d.from}|${d.to || ''}`,d])).values()].slice(0,5);
+      bioFacts.append(el('dt','Tidigare statsrådsposter'),el('dd',uniquePast.map(d => `${d.role} (${d.from}${d.to ? `–${d.to}` : '–'})`).join(' · ')));
+    }
+    bioBlock.append(bioFacts);
+    const bioSections = [
+      ['Utbildning',p.bio?.education],
+      ['Tidigare anställningar',p.bio?.employment],
+      ['Uppdrag i riksdag och regering',p.bio?.parliamentary],
+      ['Kommunala uppdrag',p.bio?.municipal]
+    ].filter(([,items]) => Array.isArray(items) && items.length);
+    if (bioSections.length) {
+      bioSections.forEach(([heading,items]) => {
+        const list = el('ul',undefined,'cabinet-bio-list');
+        items.forEach(item => list.append(el('li',item)));
+        bioBlock.append(el('p',heading,'meta'),list);
+      });
+    } else {
+      bioBlock.append(el('p','Inga biografiska fält (utbildning/anställningar) är registrerade i Riksdagens öppna personregister för denna post.','meta'));
+    }
+  } else {
+    bioBlock.append(el('p',model.source?.error || !model.source?.data
+      ? 'Riksdagens öppna personregister kunde inte läsas. Avsaknad av uppgifter här betyder inte att personen saknar bakgrund.'
+      : 'Ingen matchad post i Riksdagens personregister ännu. Nya statsråd utan tidigare riksdagsuppdrag läggs ofta in efter regeringsskiftet.','meta'));
+  }
+
+  const links = el('div',undefined,'cabinet-sources-row');
+  if (model.curated?.source?.url) {
+    const l = safeLink(`${model.curated.source.name} · ${model.curated.source.date}`,model.curated.source.url,'source-chip');
+    l.dataset.focusKey = `cabinet:minister:${minister.slug}:src:gov`;
+    links.append(l);
+  }
+  if (p?.profile_url) {
+    const l = safeLink('Riksdagen · personpost',p.profile_url,'source-chip');
+    l.dataset.focusKey = `cabinet:minister:${minister.slug}:src:rd`;
+    links.append(l);
+  }
+  if (p?.bio?.website) {
+    const l = safeLink('Registrerad webbsida',p.bio.website,'source-chip');
+    l.dataset.focusKey = `cabinet:minister:${minister.slug}:src:web`;
+    links.append(l);
+  }
+  const payLink = el('a','Statsrådsarvoden i Pengar & påverkan →','history-link');
+  payLink.href = '#economy-pay';
+  payLink.dataset.focusKey = `cabinet:minister:${minister.slug}:pay`;
+  links.append(payLink);
+  bioBlock.append(links);
+
+  body.append(regBlock,bioBlock);
+  details.append(summary,body);
+  return details;
+}
+
+function renderCabinet() {
+  const overview = $('cabinet-overview'), host = $('cabinet-departments'), tableHost = $('cabinet-table');
+  const sourcesHost = $('cabinet-sources'), status = $('cabinet-status');
+  if (!overview || !host) return;
+  const focus = $('cabinet')?.contains(document.activeElement) ? captureDataFocus() : null;
+  const open = new Set([...host.querySelectorAll('details[open]')].map(node => node.dataset.minister));
+  const model = cabinetModel();
+  const deptSelect = $('cabinet-department'), roleSelect = $('cabinet-role'), searchInput = $('cabinet-search'), resetBtn = $('cabinet-reset');
+
+  overview.replaceChildren(); host.replaceChildren(); tableHost.replaceChildren(); sourcesHost.replaceChildren();
+  [deptSelect,roleSelect,searchInput].forEach(node => { node.disabled = !!model.error; });
+  if (model.error) {
+    overview.append(el('p',model.error,'error'));
+    setLive(status,model.error);
+    resetBtn.disabled = true;
+    if (focus) restoreDataFocus({...focus,fallbackId:'cabinet-title'});
+    return;
+  }
+
+  // Keep department options synced without resetting user's selection.
+  const deptChoices = [['all',`Alla ${model.departments.length} departement`],...model.departments.map(d => [d.code,`${d.name} (${d.ministers.length})`])];
+  const deptSig = JSON.stringify(deptChoices);
+  if (deptSelect.dataset.options !== deptSig) {
+    const prev = deptSelect.value;
+    deptSelect.replaceChildren(...deptChoices.map(([v,label]) => { const o = el('option',label); o.value = v; return o; }));
+    deptSelect.dataset.options = deptSig;
+    deptSelect.value = deptChoices.some(([v]) => v === prev) ? prev : 'all';
+  }
+
+  // Macro KPIs + 25-unit proportional bar + scoped party buttons + epistemic boundary
+  const stack = el('div',undefined,'cabinet-overview-stack');
+  const partyCounts = model.coalitionParties
+    .map(code => ({code,n:model.ministers.filter(m => m.party === code).length}))
+    .filter(row => row.n > 0)
+    .sort((a,b) => b.n - a.n);
+  const seats = liveSeats() || election(2026)?.seats || null;
+  const coalSeats = seats ? model.coalitionParties.reduce((sum,code) => sum + (finite(seats[code]) ? seats[code] : 0),0) : null;
+  const mpCount = model.ministers.filter(m => m.mp.isMp).length;
+
+  const metrics = el('div',undefined,'knowledge-metrics');
+  const addMetric = (label,value,note) => {
+    const card = el('div',undefined,'knowledge-metric');
+    card.append(el('span',label,'knowledge-metric-label'),el('strong',value,'knowledge-metric-value'),el('span',note,'meta'));
+    metrics.append(card);
+  };
+  addMetric(model.curated?.name || 'Regeringen',`${model.ministers.length} statsråd`,
+    model.mode === 'live' ? 'Aktivt riksdagsregister' : `Tillkännagiven ${model.curated?.announced_at || 'datum saknas'}`);
+  addMetric('Departement',`${model.departments.length} st`,'Inkl. Statsrådsberedningen');
+  addMetric('Regeringspartiernas mandat',coalSeats !== null ? `${coalSeats} / 349` : '–',
+    coalSeats !== null ? `${coalSeats >= 175 ? 'Majoritetsregering' : 'Minoritetsregering'} · 175 nej fäller` : 'Mandatlista saknas');
+  addMetric('Riksdagsregister',model.mode === 'live' ? `${model.ministers.length} aktiva` : `${Object.keys(model.source?.data?.bio_matches || {}).length} / ${model.ministers.length}`,
+    model.mode === 'live' ? `${mpCount} med registrerat riksdagsmandat` : model.mode === 'handover' ? 'Matchade poster · 0 aktiva under skiftet' : 'Källfel · kurerad lista visas');
+  stack.append(metrics);
+
+  stack.append(unitStrip(
+    partyCounts.map(r => ({n:r.n,code:r.code,short:r.code,label:`${brand(r.code).name} (${Math.round(100 * r.n / model.ministers.length)} %)`})),
+    model.ministers.length,
+    {label:`Fördelning av ${model.ministers.length} statsrådsposter efter parti (1 ruta = 1 statsråd)`,legend:true,groupGap:true,key:'cabinet|parties'}
+  ));
+
+  const partyBar = el('div',undefined,'cabinet-parties');
+  partyBar.setAttribute('role','group');
+  partyBar.setAttribute('aria-label','Filtrera statsråd efter regeringsparti');
+  partyCounts.forEach(r => {
+    const btn = partyButton(r.code,`${r.code} · ${r.n} — filtrera statsråd från ${brand(r.code).name}`);
+    btn.dataset.focusKey = `cabinet:party:${r.code}`;
+    btn.append(el('span',`${r.code} · ${r.n}`));
+    partyBar.append(btn);
+  });
+  stack.append(partyBar);
+
+  const boundaryBody = model.mode === 'live'
+    ? `Aktiva statsrådsposter, tjänstledighet och ersättare hämtas från Riksdagens öppna personregister. Departementsbeskrivningar och markering av vice statsminister kompletteras från Regeringskansliets underlag.${model.deltaNote ? ' ' + model.deltaNote : ''}`
+    : model.mode === 'handover'
+      ? `Förteckningen visar Regeringskansliets tillkännagivande ${model.curated.announced_at} (${model.curated.name}). Riksdagens öppna departementsregister visar ännu 0 aktiva statsråd under regeringsskiftet; biografier och ersättare kommer från matchade poster i samma register.`
+      : `Riksdagens öppna personregister kunde inte hämtas just nu. Förteckningen visar Regeringskansliets daterade tillkännagivande ${model.curated.announced_at}; biografier och ersättare kan därför saknas tillfälligt.`;
+  stack.append(toneCallout('context',{title:model.mode === 'live' ? 'Källgräns · levande riksdagsregister' : 'Källgräns · tillkännagiven regering + matchat riksdagsregister',body:boundaryBody}));
+  overview.append(stack);
+
+  // Filter logic
+  const selectedParties = selectedPartyCodes();
+  const query = searchInput.value.trim();
+  const words = searchText(query).split(/\s+/).filter(Boolean);
+  const deptFilter = deptSelect.value, roleFilter = roleSelect.value;
+  resetBtn.disabled = !query && deptFilter === 'all' && roleFilter === 'all';
+
+  const matchesMinister = (m, dept) => {
+    if (selectedParties.length && !selectedParties.includes(m.party)) return false;
+    if (deptFilter !== 'all' && dept.code !== deptFilter) return false;
+    if (roleFilter === 'lead' && !m.isDeptHead && !m.isPm) return false;
+    if (roleFilter === 'consultative' && (m.isDeptHead || m.isPm)) return false;
+    if (roleFilter === 'mp' && !m.mp.isMp) return false;
+    if (roleFilter === 'non-mp' && m.mp.isMp) return false;
+    if (words.length) {
+      const haystack = searchText([
+        m.name,m.title,m.party,brand(m.party).name,dept.name,dept.mandate,
+        m.mp.label,m.mp.substitute || '',m.profile?.constituency || '',
+        ...(m.profile?.bio?.education || []),...(m.profile?.bio?.employment || []),
+        ...(m.profile?.bio?.parliamentary || []),...(m.profile?.bio?.municipal || []),
+        ...(m.profile?.past_departments || []).map(d => d.role)
+      ].join(' '));
+      if (!words.every(w => haystack.includes(w))) return false;
+    }
+    return true;
+  };
+
+  const filteredDepts = model.departments
+    .map(dept => ({...dept,shown:dept.ministers.filter(m => matchesMinister(m,dept))}))
+    .filter(dept => dept.shown.length);
+  const shownMinisters = filteredDepts.flatMap(d => d.shown);
+
+  const nonCoalition = selectedParties.filter(code => !model.coalitionParties.includes(code));
+  if (!shownMinisters.length) {
+    const emptyMsg = nonCoalition.length === selectedParties.length && selectedParties.length && !query && deptFilter === 'all' && roleFilter === 'all'
+      ? `${selectedParties.map(code => brand(code).name).join(', ')} ingår inte i ${model.curated?.name || 'regeringen'} (0 statsråd).`
+      : 'Inga statsråd matchar aktuella filter eller sökord.';
+    host.append(el('p',emptyMsg,'empty'));
+    setLive(status,emptyMsg);
+  } else {
+    filteredDepts.forEach(dept => {
+      const block = el('div',undefined,`cabinet-dept${dept.code === 'SB' && deptFilter === 'all' && filteredDepts.length > 1 ? ' is-lead' : ''}`);
+      block.dataset.department = dept.code;
+      const head = el('div',undefined,'cabinet-dept-head');
+      head.append(el('h3',dept.name),el('span',`${dept.shown.length} statsråd`,'cabinet-dept-count'));
+      block.append(head);
+      if (dept.mandate) block.append(el('p',dept.mandate,'cabinet-dept-mandate'));
+      const list = el('div',undefined,'cabinet-dept-list');
+      dept.shown.forEach(m => list.append(cabinetMinisterRow(m,dept,model,open.has(m.slug))));
+      block.append(list);
+      host.append(block);
+    });
+    const suffix = nonCoalition.length ? ` · ${nonCoalition.join(', ')} har 0 statsråd` : '';
+    setLive(status,`Visar ${shownMinisters.length} av ${model.ministers.length} statsråd i ${filteredDepts.length} av ${model.departments.length} departement${suffix}.`);
+  }
+
+  // Flat comparison table inside native disclosure
+  if (shownMinisters.length) {
+    tableHost.append(table(
+      `Statsråd i urvalet (${shownMinisters.length} av ${model.ministers.length})`,
+      ['Statsråd','Parti','Titel','Departement','Riksdagsstatus','Källa'],
+      shownMinisters.map(m => {
+        const dept = model.departments.find(d => d.code === m.department);
+        const isRd = !!m.profile?.profile_url;
+        const link = isRd ? safeLink('Riksdagen',m.profile.profile_url)
+          : model.curated?.source?.url ? safeLink('Regeringen',model.curated.source.url) : '–';
+        if (link instanceof Node) {
+          link.dataset.focusKey = `cabinet:table:${m.slug}:src`;
+          const arrow = el('span',' ↗');
+          arrow.setAttribute('aria-hidden','true');
+          link.append(el('span',` — ${m.name}`,'sr-only'),arrow);
+        }
+        return [m.name,m.party || '–',m.title,dept?.name || m.department,m.mp.label,link];
+      })
+    ));
+  } else {
+    tableHost.append(el('p','Inga statsråd i aktuellt urval.','empty'));
+  }
+
+  // Sources & limits disclosure
+  if (model.curated?.verified_at) sourcesHost.append(curatedAge(model.curated.verified_at));
+  if (model.source) sourcesHost.append(sourceBox(model.source,'cabinet-ministers'));
+  if (model.curated?.limits) sourcesHost.append(el('p',model.curated.limits,'notice'));
+  const srcRow = el('div',undefined,'cabinet-sources-row');
+  if (model.curated?.source?.url) {
+    const l = safeLink(`${model.curated.source.name} · ${model.curated.source.date}`,model.curated.source.url,'source-chip');
+    l.dataset.focusKey = 'cabinet:sources:gov';
+    srcRow.append(l);
+  }
+  if (model.curated?.party_source?.url) {
+    const l = safeLink(`${model.curated.party_source.name} · ${model.curated.party_source.date}`,model.curated.party_source.url,'source-chip');
+    l.dataset.focusKey = 'cabinet:sources:party';
+    srcRow.append(l);
+  }
+  const portal = safeLink('Regeringskansliet · Sveriges regering','https://www.regeringen.se/sveriges-regering/','source-chip');
+  portal.dataset.focusKey = 'cabinet:sources:portal';
+  srcRow.append(portal);
+  sourcesHost.append(srcRow);
+
+  queueSiteSearch();
+  if (focus) restoreDataFocus({...focus,fallbackId:'cabinet-title'});
+}
+
+['department','role'].forEach(key => {
+  const select = $('cabinet-' + key);
+  if (!select) return;
+  select.title = 'Dubbelklick, Backsteg/Delete eller långtryck för att återställa';
+  select.addEventListener('change',renderCabinet);
+  resettable(select,null,() => { select.value = 'all'; renderCabinet(); });
+});
+if ($('cabinet-search')) {
+  $('cabinet-search').addEventListener('input',renderCabinet);
+  $('cabinet-search').addEventListener('keydown',event => {
+    if (event.key === 'Escape' && $('cabinet-search').value) {
+      event.preventDefault(); event.stopPropagation();
+      $('cabinet-search').value = ''; renderCabinet();
+    }
+  });
+}
+if ($('cabinet-reset')) {
+  $('cabinet-reset').addEventListener('click',() => {
+    $('cabinet-search').value = '';
+    $('cabinet-department').value = 'all';
+    $('cabinet-role').value = 'all';
+    renderCabinet();
+  });
+}
+renderCabinet();
+

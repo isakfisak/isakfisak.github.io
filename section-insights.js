@@ -6,7 +6,7 @@
  * A collapsed native disclosure keeps the first chart close to its heading.
  */
 function buildSectionInsights({state = null,context = null,evidence = null,spectrum = null,ui = {},filters = {},errors = {},connected = true,now = null} = {}) {
-  const result = Object.fromEntries(['overview','spectrum','opinion','party-policy','history','policy-research','integrity','economy','voters','power','wildcards','talman','news','method'].map(id => [id,[]]));
+  const result = Object.fromEntries(['overview','spectrum','opinion','party-policy','history','policy-research','integrity','economy','voters','power','cabinet','wildcards','talman','news','method'].map(id => [id,[]]));
   const list = value => Array.isArray(value) ? value : [];
   const text = value => typeof value === 'string' ? value : '';
   const number = value => typeof value === 'number' && Number.isFinite(value);
@@ -451,6 +451,43 @@ function buildSectionInsights({state = null,context = null,evidence = null,spect
     `${lastVote.totals.no} nej av 349 platser · ${lastVote.totals.no >= threshold ? 'förkastat' : 'godkänt'} förslag`,
     `${lastVote.candidate || 'Kandidat ej primärverifierad'}: ja ${lastVote.totals.yes}, avstår ${lastVote.totals.abstain}, frånvarande ${lastVote.totals.absent}. Ett godkänt förslag verifierar inte i sig en tillträdd regering.`,
     'Hela kammaren, inte enbart markerat parti',lastVote.date,[lastVote.source],'#timeline');
+
+  const cabinet = context?.cabinet;
+  const ministerSource = live.ministers;
+  const liveActive = list(ministerSource?.data?.active_ministers);
+  const cabinetList = liveActive.length ? liveActive.map(row => ({party:row.party,department:row.active_departments?.[0]?.organ_kod || ''})) : list(cabinet?.ministers);
+  const cabinetParties = liveActive.length ? [...new Set(liveActive.map(row => row.party).filter(Boolean))] : list(cabinet?.coalition_parties);
+  if (cabinetList.length) {
+    const byParty = cabinetParties.map(code => [code,cabinetList.filter(row => row.party === code).length]).filter(([,n]) => n > 0).sort((a,b) => b[1] - a[1]);
+    const deptCount = liveActive.length ? new Set(liveActive.map(row => row.active_departments?.[0]?.organ_kod || row.active_departments?.[0]?.department).filter(Boolean)).size : list(cabinet?.departments).length;
+    const partyShare = selected ? cabinetList.filter(row => row.party === selected).length : null;
+    const cabinetRefs = liveActive.length && https(ministerSource?.url) ? [ministerSource] : [cabinet?.source,cabinet?.party_source].filter(Boolean);
+    const cabinetCard = add('cabinet','composition','fact',selected ? `${name(selected)} i regeringen` : 'Statsrådsfördelning',
+      selected ? `${partyShare} av ${cabinetList.length} statsråd${partyShare ? '' : ' (ingår inte i regeringen)'}` : `${cabinetList.length} statsråd i ${deptCount} departement`,
+      `${byParty.map(([code,n]) => `${code} ${n}`).join(' · ')}. ${liveActive.length ? liveAge(ministerSource,3600) : `Daterat tillkännagivande (${date(cabinet?.announced_at)}).`}`,
+      selected ? `${name(selected)} · ${cabinet?.name || 'Regeringen'}` : `${cabinet?.name || 'Regeringen'} · ${cabinetParties.join(', ')}`,
+      liveActive.length ? time(ministerSource.fetched_at) : date(cabinet?.announced_at),cabinetRefs,'#cabinet-overview',
+      selected ? `${selected}: ${partyShare}/${cabinetList.length} statsråd` : `${cabinetList.length} statsråd · ${byParty.map(([c,n]) => `${c} ${n}`).join(', ')}`);
+    compare(cabinetCard,{key:'cabinet-ministers',unit:'statsråd',digits:0,
+      rows:codes.map(code => ({party:code,value:cabinetList.filter(row => row.party === code).length})),
+      detail:'Antal statsråd per parti i regeringen. Antal poster är inte samma sak som riksdagsmandat.'});
+    if (seatValues && cabinetParties.length) {
+      const coalSeats = cabinetParties.reduce((sum,code) => sum + (count(seatValues[code]) ? seatValues[code] : 0),0);
+      add('cabinet','parliamentary-base','fact','Regeringspartiernas mandat i riksdagen',
+        `${coalSeats} av 349 mandat (${coalSeats >= 175 ? 'majoritetsregering' : 'minoritetsregering'})`,
+        `${cabinetParties.map(code => `${code} ${seatValues[code] ?? '–'}`).join(' · ')}. ${coalSeats < 175 ? 'Minst 175 nej krävs vid statsministeromröstning eller misstroendeförklaring; budget- och lagbeslut kräver stöd i kammaren.' : 'Regeringspartierna samlar egen majoritet i kammaren.'}`,
+        `${cabinetParties.join(' + ')} · ${seatValues === seats ? liveAge(live.riksdag) : `valet ${seatElection?.year}`}`,
+        seatValues === seats ? time(live.riksdag.fetched_at) : date(seatElection?.date),
+        seatValues === seats ? [live.riksdag] : [seatElection?.source].filter(Boolean),'#cabinet-overview');
+    }
+    if (!liveActive.length) {
+      limit('cabinet','register-sync',
+        ministerSource?.error ? 'Riksdagens personregister kunde inte hämtas' : 'Riksdagens departementsregister visar ännu 0 aktiva statsråd',
+        ministerSource?.error ? 'Kurerad ministerförteckning från Regeringskansliet visas. Biografier och ersättare kan saknas tills källan svarar.' : 'Under ett regeringsskifte kan nya statsrådsuppdrag dröja i Riksdagens öppna data. Listan visar Regeringskansliets tillkännagivande berikat med matchade personposter.',
+        '#cabinet-sources-disclosure',live.ministers?.fetched_at ? time(live.ministers.fetched_at) : date(cabinet?.verified_at),
+        `${cabinet?.name || 'Regeringen'} · registerstatus`,cabinetRefs);
+    }
+  } else limit('cabinet','missing-cabinet','Regeringsunderlag saknas','Varken aktiva statsrådsposter i Riksdagens register eller en verifierad ministerförteckning finns tillgängliga.','#cabinet-sources-disclosure');
 
   const cohesion = live.votes?.data;
   const comparable = Object.entries(cohesion?.parties || {}).filter(([code,row]) => visible(code) && codes.includes(code) &&
