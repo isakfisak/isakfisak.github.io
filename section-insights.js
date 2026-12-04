@@ -75,8 +75,9 @@ function buildSectionInsights({state = null,context = null,evidence = null,spect
     const value = (high ? Math.max : Math.min)(...valid.map(get));
     return valid.filter(row => get(row) === value);
   };
-  const completeSeats = seats => seats && Object.keys(seats).length > 0 && Object.values(seats).every(count) &&
-    Object.values(seats).reduce((sum,value) => sum + value,0) === 349;
+  const seatSum = seats => seats && Object.keys(seats).length > 0 && Object.values(seats).every(count)
+    ? Object.values(seats).reduce((sum,value) => sum + value,0) : 0;
+  const completeSeats = seats => { const sum = seatSum(seats); return sum >= 335 && sum <= 349; };
   const completeVote = totals => totals && ['yes','no','abstain','absent'].every(key => count(totals[key])) &&
     ['yes','no','abstain','absent'].reduce((sum,key) => sum + totals[key],0) === 349;
   const elections = list(context?.elections).filter(row => pastDay(row.date) && https(row.source?.url)).sort((a,b) => a.date.localeCompare(b.date));
@@ -92,13 +93,13 @@ function buildSectionInsights({state = null,context = null,evidence = null,spect
     const chosen = selected ? entries : leaders;
     if (chosen.length) {
       const value = chosen[0][1],who = chosen.map(([code]) => code).join(' / ');
-      const isLive = seatValues === seats;
+      const isLive = seatValues === seats, vacant = isLive ? 349 - seatSum(seats) : 0;
       const card = add('overview','seats','fact',isLive ? 'Senast hämtade mandatlista' : 'Valmandat · inte en aktuell lista',
-        `${who}: ${value} av 349 mandat`,selected ? `${name(selected)} i ${isLive ? 'tjänstgörandelistan' : 'det officiella valresultatet'}.` :
-          `${leaders.length > 1 ? 'Delat störst' : 'Störst'} mandatgrupp bland ${shortScope}. ${isLive ? 'Tjänstgörande partibeteckningar är inte exakt samma mått som valmandat.' : 'Levande tjänstgörandelista saknas.'}`,
+        `${who}: ${value} av 349 mandat`,selected ? `${name(selected)} i ${isLive ? 'tjänstgörandelistan' : 'det officiella valresultatet'}.${vacant ? ` ${vacant} plats tillfälligt vakant i registret.` : ''}` :
+          `${leaders.length > 1 ? 'Delat störst' : 'Störst'} mandatgrupp bland ${shortScope}. ${isLive ? `Tjänstgörande partibeteckningar är inte exakt samma mått som valmandat.${vacant ? ` ${vacant} plats tillfälligt vakant i registret.` : ''}` : 'Levande tjänstgörandelista saknas.'}`,
         isLive ? liveAge(live.riksdag) : 'Officiellt riksdagsval',isLive ? time(live.riksdag.fetched_at) : seatElection.date,
         isLive ? [live.riksdag] : [seatElection.source],'#party-strip');
-      card.verdict = `${who}: ${value}/349 mandat · ${isLive ? date(live.riksdag.fetched_at).slice(0,10) : seatElection.year}${isLive && !fresh(live.riksdag) ? ' · äldre/ej aktuellt' : ''}`;
+      card.verdict = `${who}: ${value}/349 mandat · ${isLive ? date(live.riksdag.fetched_at).slice(0,10) : seatElection.year}${vacant ? ` · ${vacant} vakant` : ''}${isLive && !fresh(live.riksdag) ? ' · äldre/ej aktuellt' : ''}`;
       compare(card,{key:'seats',unit:'mandat',digits:0,
         rows:codes.map(party => ({party,value:count(seatValues[party]) ? seatValues[party] : null})),
         detail:'Placering efter antal mandat i samma lista. Störst mandatgrupp är inte samma sak som regeringsmakt.'});
@@ -415,16 +416,17 @@ function buildSectionInsights({state = null,context = null,evidence = null,spect
       'Avstående är inte ett nej. Partiernas storlek och uttryckliga röster måste skiljas från antaganden om samarbete.',
       `Hela riksdagen · RF 6 kap. 4 § · ${review(context.as_of)}`,'Gällande regel enligt källan',[rule.source],'#vote-title');
     if (completeSeats(seats)) {
+      const seatTotal = seatSum(seats), vacant = 349 - seatTotal;
       const totals = {yes:0,no:0,abstain:0,unset:0};
       Object.entries(seats).forEach(([code,value]) => { totals[['yes','no','abstain'].includes(ui.votes?.[code]) ? ui.votes[code] : 'unset'] += value; });
-      const anyChoice = totals.unset < 349;
+      const anyChoice = totals.unset < seatTotal;
       if (anyChoice) {
         const complete = totals.unset === 0,rejected = totals.no >= threshold;
         add('power','simulation','fact','Din beräkning · inga röstavsikter',
           complete ? `${totals.no} nej: förslaget ${rejected ? 'förkastas' : 'godkänns'} i modellen` : `${totals.no}–${totals.no + totals.unset} möjliga nej i ditt urval`,
-          complete ? `${rejected ? totals.no - threshold + 1 : threshold - totals.no} individuella byten mellan nej och icke-nej skulle ändra utfallet. Ja ${totals.yes}; avstår ${totals.abstain}.` :
-            `${totals.unset} av 349 mandat har ingen vald röst. Inget färdigt godkännande antas.`,
-          `Alla partier, oberoende av partival · enhetliga partiröster och 349 deltagare · ${liveAge(live.riksdag)}`,
+          complete ? `${rejected ? totals.no - threshold + 1 : threshold - totals.no} individuella byten mellan nej och icke-nej skulle ändra utfallet. Ja ${totals.yes}; avstår ${totals.abstain}${vacant ? `; vakant ${vacant}` : ''}.` :
+            `${totals.unset} av ${seatTotal} tjänstgörande mandat har ingen vald röst. Inget färdigt godkännande antas.`,
+          `Alla partier, oberoende av partival · enhetliga partiröster och ${seatTotal} tjänstgörande${vacant ? ` (${vacant} vakant av 349)` : ''} · ${liveAge(live.riksdag)}`,
           'Simulering med daterad mandatlista',[live.riksdag,rule.source],'#vote-result');
       } else {
         const scenario = state?.scenarios;

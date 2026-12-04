@@ -315,34 +315,90 @@ function renderLatestInfo() {
   $('latest-info').replaceChildren(pollCard,eventCard,newsCard,next);
   updateCountdown();
 }
+function selectUpcomingAgenda(items, limit = 4) {
+  const picked = [], seenDates = new Set();
+  for (const item of items) {
+    const d = item.decision_date || item.debate_date || '';
+    if (d && !seenDates.has(d)) {
+      picked.push(item); seenDates.add(d);
+      if (picked.length >= limit) return picked;
+    }
+  }
+  for (const item of items) {
+    if (picked.length >= limit) break;
+    if (!picked.includes(item)) picked.push(item);
+  }
+  return picked.sort((a,b) => (a.decision_date || a.debate_date || '').localeCompare(b.decision_date || b.debate_date || '') || a.code.localeCompare(b.code));
+}
 function updateCountdown() {
   const host = $('next-event-card');
   if (!host) return;
   const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
   const next = formationEvents().filter(e => e.scheduled && !e.plan_needs_review && (e.date.length === 10 ? e.date >= today : Date.parse(e.date) > Date.now())).sort((a,b) => a.date.localeCompare(b.date))[0];
-  const eventId = next ? updateEventId(next) : 'none';
+  const agendaSource = state?.sources?.chamber_agenda;
+  const upcoming = (agendaSource?.data?.upcoming || []).filter(item => (item.decision_date || item.debate_date || '') >= today);
+  const pickedAgenda = selectUpcomingAgenda(upcoming,4);
+  const latestProp = state?.sources?.propositions?.data?.items?.[0] || null;
+  const needsFormationReview = state?.scenarios?.proposal_status === 'newer_vote_requires_verification';
+  const eventId = next ? updateEventId(next)
+    : `agenda:${needsFormationReview ? 'review' : 'ok'}:${pickedAgenda.map(r => r.id).join(',')}:${latestProp?.id || ''}`;
   const minutes = next ? Math.max(0,Math.ceil((Date.parse(next.date) - Date.now()) / 60000)) : 0;
   const days = Math.floor(minutes / 1440),hours = Math.floor(minutes % 1440 / 60);
   const text = next?.date.length === 10 ? 'Klockslag ej verifierat; ingen minutnedräkning.' : `${days} ${days === 1 ? 'dag' : 'dagar'} ${hours} ${hours === 1 ? 'timme' : 'timmar'} ${minutes % 60} ${minutes % 60 === 1 ? 'minut' : 'minuter'} kvar`;
   if (host.dataset.eventId === eventId) { const value = host.querySelector('.countdown-value');if(value)value.textContent = text;return; }
   const focus = host.contains(document.activeElement) ? captureDataFocus() : null;
-  const heading = el('h4','Nästa verifierade plan');heading.id = 'next-event-heading';heading.tabIndex = -1;
+  const headingText = next ? 'Nästa verifierade plan' : pickedAgenda.length ? 'Kommande beslut i kammaren' : 'Nästa verifierade plan';
+  const heading = el('h4',headingText);heading.id = 'next-event-heading';heading.tabIndex = -1;
   host.replaceChildren(heading);host.dataset.eventId = eventId;
   if (next) {
     host.append(el('p',next.title),el('p',next.date.length === 10 ? next.date : stamp(next.date)),el('strong',text,'countdown-value'),sourceChip(next.source),el('p','Aviserad plan, inte garanti eller verifierat genomförande.','meta'));
   } else {
-    host.append(el('p','Inget kommande daterat steg verifierat. Ett passerat datum bekräftar inte ett utfall.','meta'));
+    if (needsFormationReview || !pickedAgenda.length) {
+      host.append(el('p','Inget kommande daterat steg verifierat. Ett passerat datum bekräftar inte ett utfall.','meta'));
+    }
+    if (pickedAgenda.length) {
+      const list = el('ul',undefined,'latest-agenda');
+      pickedAgenda.forEach((item,idx) => {
+        const li = el('li');
+        const dateVal = item.decision_date || item.debate_date || '';
+        const metaSpan = el('span',`${dateVal}${item.committee ? ' · ' + item.committee : ''}`,'latest-event-date');
+        const link = safeLink(item.title,item.url,'latest-agenda-link');
+        if (link instanceof Node) {
+          link.dataset.focusKey = `next:agenda:${idx}`;
+          const codeTag = el('span',` (${item.code})`,'meta');
+          li.append(metaSpan,el('span',' · ','sr-only'),link,codeTag);
+        } else {
+          li.append(metaSpan,el('span',item.title,'latest-event-title'));
+        }
+        list.append(li);
+      });
+      host.append(list);
+      const totalUp = agendaSource?.data?.upcoming_count || upcoming.length;
+      host.append(el('p',`${totalUp} planerade kammarbeslut under riksmötet ${agendaSource?.data?.riksmote || '2026/27'}. Planerat beslutsdatum kan ändras av riksdagen.`,'meta latest-agenda-note'));
+    }
     const snap = el('div',undefined,'latest-live-snapshot');
-    const bits = [];
-    if (context?.cabinet?.ministers?.length) {
-      bits.push(`${context.cabinet.name}: ${context.cabinet.ministers.length} statsråd (${context.cabinet.coalition_parties.join(', ')})`);
+    if (latestProp) {
+      const propLine = el('p',undefined,'latest-prop-line');
+      propLine.append(el('strong','Senaste proposition/skrivelse: '),document.createTextNode(`${latestProp.date || ''} · ${latestProp.code}${latestProp.department ? ` (${latestProp.department})` : ''} — `));
+      const pLink = safeLink(latestProp.title,latestProp.url);
+      if (pLink instanceof Node) pLink.dataset.focusKey = 'next:latest-prop';
+      propLine.append(pLink);
+      snap.append(propLine);
+    } else {
+      const bits = [];
+      if (context?.cabinet?.ministers?.length) {
+        const cab = context.cabinet;
+        const statusSuffix = cab.status === 'serving' && cab.announced_at ? `, tillträdd ${cab.announced_at}` : '';
+        bits.push(`${cab.name}: ${cab.ministers.length} statsråd (${cab.coalition_parties.join(', ')}${statusSuffix})`);
+      }
+      const voteData = state?.sources?.votes?.data;
+      if (voteData?.covered_votes) {
+        bits.push(`Riksmötet ${voteData.riksmote || ''}: ${voteData.covered_votes} registrerade omröstningar`);
+      }
+      if (bits.length) snap.append(el('p',bits.join(' · ')));
     }
-    const voteData = state?.sources?.votes?.data;
-    if (voteData?.covered_votes) {
-      bits.push(`Riksmötet ${voteData.riksmote || ''}: ${voteData.covered_votes} registrerade omröstningar`);
-    }
-    if (bits.length) snap.append(el('p',bits.join(' · ')));
     const links = el('div',undefined,'latest-card-footer');
+    if (pickedAgenda.length && agendaSource) links.append(updateAge(agendaSource));
     const cLink = el('a','Utforska Regeringen & ministrar →','history-link'); cLink.href = '#cabinet'; cLink.dataset.focusKey = 'next:cabinet-link';
     const kLink = el('a','Sök riksdagsdokument →','history-link'); kLink.href = '#knowledge'; kLink.dataset.focusKey = 'next:knowledge-link';
     links.append(cLink,kLink);
@@ -456,11 +512,11 @@ function renderDissent(item, lead = null) {
   return block;
 }
 function verifiedIndependentRoster(data) {
-  const members = data?.members,listed = data?.independent_members;
-  if (data?.total !== 349 || !Array.isArray(members) || members.length !== 349 || !Array.isArray(listed) ||
+  const members = data?.members,listed = data?.independent_members,total = data?.total;
+  if (!Number.isInteger(total) || total < 335 || total > 349 || !Array.isArray(members) || members.length !== total || !Array.isArray(listed) ||
       members.some(member => typeof member?.id !== 'string' || !/^\d{1,20}$/.test(member.id) ||
         typeof member.name !== 'string' || !member.name.trim() || typeof member.party !== 'string' || !member.party.trim()) ||
-      new Set(members.map(member => member.id)).size !== 349) return null;
+      new Set(members.map(member => member.id)).size !== total) return null;
   const independent = members.filter(member => member.party === '-');
   if (listed.length !== independent.length || new Set(listed.map(member => member?.id)).size !== listed.length ||
       listed.some(member => !independent.some(row => row.id === member?.id && row.name === member.name && member.party === '-'))) return null;
@@ -1592,12 +1648,25 @@ function cabinetMinisterRow(minister, dept, model, isOpen) {
   return details;
 }
 
+function cabinetDeptProposals(dept) {
+  const items = state?.sources?.propositions?.data?.items;
+  if (!Array.isArray(items) || !items.length || !dept?.name) return [];
+  const norm = searchText(dept.name);
+  const aliases = new Set([norm]);
+  if (dept.code === 'LI' || norm.includes('landsbygds')) {
+    aliases.add(searchText('Landsbygds- och infrastrukturdepartementet'));
+    aliases.add(searchText('Jordbruks-, landsbygds- och infrastrukturdepartementet'));
+  }
+  return items.filter(item => item?.department && aliases.has(searchText(item.department)));
+}
+
 function renderCabinet() {
   const overview = $('cabinet-overview'), host = $('cabinet-departments'), tableHost = $('cabinet-table');
   const sourcesHost = $('cabinet-sources'), status = $('cabinet-status');
   if (!overview || !host) return;
   const focus = $('cabinet')?.contains(document.activeElement) ? captureDataFocus() : null;
-  const open = new Set([...host.querySelectorAll('details[open]')].map(node => node.dataset.minister));
+  const open = new Set([...host.querySelectorAll('details[data-minister][open]')].map(node => node.dataset.minister));
+  const openDocs = new Set([...host.querySelectorAll('details.cabinet-dept-docs[open]')].map(node => node.dataset.deptDocs));
   const model = cabinetModel();
   const deptSelect = $('cabinet-department'), roleSelect = $('cabinet-role'), searchInput = $('cabinet-search'), resetBtn = $('cabinet-reset');
 
@@ -1619,6 +1688,10 @@ function renderCabinet() {
     deptSelect.replaceChildren(...deptChoices.map(([v,label]) => { const o = el('option',label); o.value = v; return o; }));
     deptSelect.dataset.options = deptSig;
     deptSelect.value = deptChoices.some(([v]) => v === prev) ? prev : 'all';
+  }
+  if (typeof pendingUrlFilters === 'object' && pendingUrlFilters.dept && deptChoices.length > 1) {
+    if (deptChoices.some(([v]) => v === pendingUrlFilters.dept)) deptSelect.value = pendingUrlFilters.dept;
+    pendingUrlFilters.dept = null;
   }
 
   // Macro KPIs + 25-unit proportional bar + scoped party buttons + epistemic boundary
@@ -1721,6 +1794,33 @@ function renderCabinet() {
       const list = el('div',undefined,'cabinet-dept-list');
       dept.shown.forEach(m => list.append(cabinetMinisterRow(m,dept,model,open.has(m.slug))));
       block.append(list);
+      const deptDocs = cabinetDeptProposals(dept);
+      if (deptDocs.length) {
+        const docsDetails = el('details',undefined,'cabinet-dept-docs');
+        docsDetails.dataset.deptDocs = dept.code;
+        docsDetails.dataset.focusKey = `cabinet:dept-docs:${dept.code}`;
+        docsDetails.open = openDocs.has(dept.code);
+        const docsSum = el('summary');
+        docsSum.dataset.focusKey = `cabinet:dept-docs:${dept.code}:summary`;
+        docsSum.append(el('span','Propositioner & skrivelser'),el('span',' · ','sr-only'),el('span',`${state?.sources?.propositions?.data?.riksmote || '2026/27'} (${deptDocs.length})`,'cabinet-dept-docs-count'));
+        docsDetails.append(docsSum);
+        const ul = el('ul',undefined,'cabinet-docs-list');
+        deptDocs.slice(0,6).forEach(doc => {
+          const li = el('li');
+          li.append(el('span',doc.date || '–','cabinet-doc-date'),el('span',' · ','sr-only'),el('span',doc.code,'cabinet-doc-code'),el('span',' — ','sr-only'));
+          const link = safeLink(doc.title,doc.url,'cabinet-doc-link');
+          if (link instanceof Node) link.dataset.focusKey = `cabinet:dept-docs:${dept.code}:${doc.id}`;
+          li.append(link);
+          ul.append(li);
+        });
+        docsDetails.append(ul,el('p','Inlämnat av regeringen via departementet under riksmötet 2026/27 (inkl. förslag före regeringsskiftet 4 dec).','meta'));
+        if (deptDocs.length > 6) {
+          const more = el('a',`Visa fler i Data & källor (${deptDocs.length} totalt) →`,'history-link');
+          more.href = '#knowledge'; more.dataset.focusKey = `cabinet:dept-docs:${dept.code}:more`;
+          docsDetails.append(more);
+        }
+        block.append(docsDetails);
+      }
       host.append(block);
     });
     const suffix = nonCoalition.length ? ` · ${nonCoalition.join(', ')} har 0 statsråd` : '';
@@ -1753,6 +1853,7 @@ function renderCabinet() {
   // Sources & limits disclosure
   if (model.curated?.verified_at) sourcesHost.append(curatedAge(model.curated.verified_at));
   if (model.source) sourcesHost.append(sourceBox(model.source,'cabinet-ministers'));
+  if (state?.sources?.propositions) sourcesHost.append(sourceBox(state.sources.propositions,'cabinet-propositions'));
   if (model.curated?.limits) sourcesHost.append(el('p',model.curated.limits,'notice'));
   const srcRow = el('div',undefined,'cabinet-sources-row');
   if (model.curated?.source?.url) {
@@ -1770,6 +1871,7 @@ function renderCabinet() {
   srcRow.append(portal);
   sourcesHost.append(srcRow);
 
+  if (typeof syncUrlState === 'function') syncUrlState();
   queueSiteSearch();
   if (focus) restoreDataFocus({...focus,fallbackId:'cabinet-title'});
 }
@@ -1799,4 +1901,233 @@ if ($('cabinet-reset')) {
   });
 }
 renderCabinet();
+
+let mpExpanded = false;
+function mpDissentIndex() {
+  const counts = new Map();
+  const partiesObj = state?.sources?.votes?.data?.parties;
+  if (partiesObj && typeof partiesObj === 'object') {
+    Object.values(partiesObj).forEach(p => {
+      (p?.pm_votes || []).forEach(v => {
+        (v?.deviants || []).forEach(d => {
+          if (d?.id) counts.set(d.id,(counts.get(d.id) || 0) + 1);
+        });
+      });
+    });
+  }
+  return counts;
+}
+function mpRoleLabel(status) {
+  if (!status || status === 'Tjänstgörande riksdagsledamot') return '';
+  if (/statsrådsersättare/i.test(status)) return 'Statsrådsersättare';
+  if (/talmansersättare/i.test(status)) return 'Talmansersättare';
+  if (/vice talman/i.test(status)) return status.replace(/\s*\(.*?\)\s*/g,'').trim();
+  if (/ersättare/i.test(status)) return 'Ersättare';
+  return status;
+}
+function renderMpDirectory() {
+  const host = $('mp-list'), statusEl = $('mp-status'), barHost = $('mp-constituency-bar'), moreHost = $('mp-more');
+  const constSelect = $('mp-constituency'), commSelect = $('mp-committee'), searchInput = $('mp-search'), resetBtn = $('mp-reset');
+  if (!host || !constSelect || !commSelect || !searchInput) return;
+  const focus = $('mp-directory')?.contains(document.activeElement) ? captureDataFocus() : null;
+  const members = state?.sources?.riksdag?.data?.members;
+  host.replaceChildren(); barHost.replaceChildren(); moreHost.replaceChildren();
+  if (!Array.isArray(members) || !members.length) {
+    [constSelect,commSelect,searchInput].forEach(n => { n.disabled = true; });
+    if (resetBtn) resetBtn.disabled = true;
+    host.append(el('p','Tjänstgörande riksdagsledamöter har inte hämtats ännu.','empty'));
+    setLive(statusEl,'Ledamotslistan saknas.');
+    if (focus) restoreDataFocus({...focus,fallbackId:'mp-directory-title'});
+    return;
+  }
+  [constSelect,commSelect,searchInput].forEach(n => { n.disabled = false; });
+
+  // Populate constituency and committee selectors without resetting current values.
+  const constCounts = new Map(), commMap = new Map();
+  members.forEach(m => {
+    if (m.constituency) constCounts.set(m.constituency,(constCounts.get(m.constituency) || 0) + 1);
+    (m.committees || []).forEach(c => {
+      if (!c?.code) return;
+      const cur = commMap.get(c.code) || {code:c.code,name:c.name || c.code,count:0};
+      cur.count += 1;
+      commMap.set(c.code,cur);
+    });
+  });
+  const constChoices = [['all',constCounts.size ? `Alla ${constCounts.size} valkretsar` : 'Alla valkretsar'],
+    ...[...constCounts.entries()].sort((a,b) => a[0].localeCompare(b[0],'sv')).map(([name,n]) => [name,`${name} (${n})`])];
+  const constSig = JSON.stringify(constChoices);
+  if (constSelect.dataset.options !== constSig) {
+    const prev = constSelect.value;
+    constSelect.replaceChildren(...constChoices.map(([v,label]) => { const o = el('option',label); o.value = v; return o; }));
+    constSelect.dataset.options = constSig;
+    constSelect.value = constChoices.some(([v]) => v === prev) ? prev : 'all';
+  }
+  const commChoices = [['all',commMap.size ? `Alla ${commMap.size} utskott / organ` : 'Alla utskott'],
+    ...[...commMap.values()].sort((a,b) => a.name.localeCompare(b.name,'sv')).map(c => [c.code,`${c.name} · ${c.code} (${c.count})`])];
+  const commSig = JSON.stringify(commChoices);
+  if (commSelect.dataset.options !== commSig) {
+    const prev = commSelect.value;
+    commSelect.replaceChildren(...commChoices.map(([v,label]) => { const o = el('option',label); o.value = v; return o; }));
+    commSelect.dataset.options = commSig;
+    commSelect.value = commChoices.some(([v]) => v === prev) ? prev : 'all';
+  }
+  constSelect.disabled = constCounts.size === 0;
+  commSelect.disabled = commMap.size === 0;
+  if (typeof pendingUrlFilters === 'object') {
+    if (pendingUrlFilters.valkrets && constCounts.size) {
+      if (constChoices.some(([v]) => v === pendingUrlFilters.valkrets)) constSelect.value = pendingUrlFilters.valkrets;
+      pendingUrlFilters.valkrets = null;
+    }
+    if (pendingUrlFilters.utskott && commMap.size) {
+      if (commChoices.some(([v]) => v === pendingUrlFilters.utskott)) commSelect.value = pendingUrlFilters.utskott;
+      pendingUrlFilters.utskott = null;
+    }
+  }
+
+  const selectedParties = selectedPartyCodes();
+  const cVal = constSelect.value, kVal = commSelect.value, query = searchInput.value.trim();
+  const words = searchText(query).split(/\s+/).filter(Boolean);
+  const filtered = cVal !== 'all' || kVal !== 'all' || words.length > 0 || selectedParties.length > 0;
+  if (resetBtn) resetBtn.disabled = cVal === 'all' && kVal === 'all' && !query;
+
+  // When a specific constituency is selected, render a 1-square-per-seat party strip for that constituency.
+  if (cVal !== 'all') {
+    const inConst = members.filter(m => m.constituency === cVal);
+    if (inConst.length) {
+      const partyOrder = [...parties(),'-'];
+      const segs = partyOrder
+        .map(code => ({code:code === '-' ? null : code,short:code === '-' ? 'Partilös' : code,label:code === '-' ? 'Partilös' : brand(code).name,n:inConst.filter(m => m.party === code).length}))
+        .filter(s => s.n > 0);
+      barHost.append(unitStrip(segs,inConst.length,{label:`${cVal}: ${inConst.length} tjänstgörande mandat (1 ruta = 1 ledamot)`,legend:true,groupGap:true,key:`mp|const|${cVal}`}));
+    }
+  }
+
+  const matches = members.filter(m => {
+    if (selectedParties.length && !selectedParties.includes(m.party)) return false;
+    if (cVal !== 'all' && m.constituency !== cVal) return false;
+    if (kVal !== 'all' && !(m.committees || []).some(c => c.code === kVal)) return false;
+    if (words.length) {
+      const hay = searchText([
+        m.name,m.party,m.party === '-' ? 'partilös vilde' : brand(m.party).name,
+        m.constituency || '',m.status || '',
+        ...(m.committees || []).flatMap(c => [c.code,c.name,c.role])
+      ].join(' '));
+      if (!words.every(w => hay.includes(w))) return false;
+    }
+    return true;
+  }).sort((a,b) => (a.constituency || '').localeCompare(b.constituency || '','sv') || a.name.localeCompare(b.name,'sv'));
+
+  if (!matches.length) {
+    host.append(el('p','Inga tjänstgörande riksdagsledamöter matchar aktuella filter.','empty'));
+    setLive(statusEl,'0 ledamöter matchar urvalet.');
+    if (focus) restoreDataFocus({...focus,fallbackId:'mp-directory-title'});
+    return;
+  }
+
+  const dissentById = mpDissentIndex();
+  const limit = mpExpanded ? matches.length : (filtered ? 48 : 12);
+  const shown = matches.slice(0,limit);
+  shown.forEach(m => {
+    const card = el('article',undefined,'mp-card');
+    card.dataset.mpId = m.id;
+    const isParty = CODES.includes(m.party);
+    const b = isParty ? brand(m.party) : null;
+    if (b) card.style.setProperty('--party-line',b.line);
+    const head = el('div',undefined,'mp-card-head');
+    const badge = isParty ? mark(m.party,false) : el('span',m.party === '-' ? 'Partilös' : m.party,'party-mark');
+    if (b) badge.style.setProperty('--party-line',b.line);
+    head.append(badge,el('span',`${isParty ? b.name : 'Partilös'}: `,'sr-only'));
+    const profileUrl = /^\d{1,20}$/.test(String(m.id || ''))
+      ? `https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_${m.id}/` : null;
+    const nameNode = profileUrl ? safeLink(m.name,profileUrl,'mp-card-name') : el('strong',m.name,'mp-card-name');
+    if (nameNode instanceof Node && profileUrl) nameNode.dataset.focusKey = `mp:card:${m.id}`;
+    head.append(nameNode);
+    const roleTag = mpRoleLabel(m.status);
+    if (roleTag) head.append(el('span',roleTag,'evidence-badge'));
+    card.append(head);
+
+    const metaBits = [];
+    if (m.constituency) metaBits.push(m.constituency);
+    if (m.born_year) metaBits.push(`f. ${m.born_year}`);
+    if (metaBits.length) card.append(el('p',metaBits.join(' · '),'meta mp-card-meta'));
+
+    if (m.committees?.length) {
+      const ul = el('ul',undefined,'mp-committees');
+      m.committees.forEach(c => {
+        const li = el('li');
+        const isChair = /ordförande/i.test(c.role || '');
+        li.className = isChair ? 'is-chair' : '';
+        li.textContent = `${c.role} · ${c.name} (${c.code})`;
+        ul.append(li);
+      });
+      card.append(ul);
+    }
+
+    const dissentCount = dissentById.get(m.id) || 0;
+    if (dissentCount > 0) {
+      const dNote = el('p',undefined,'meta mp-dissent-note');
+      dNote.append(el('a',`${dissentCount} registrerad röstavvikelse i statsministerprövning →`,'history-link'));
+      dNote.firstChild.href = '#wildcards';
+      dNote.firstChild.dataset.focusKey = `mp:dissent:${m.id}`;
+      card.append(dNote);
+    }
+    host.append(card);
+  });
+
+  if (matches.length > limit || (mpExpanded && matches.length > (filtered ? 48 : 12))) {
+    const btn = el('button',mpExpanded ? 'Visa färre ledamöter' : `Visa alla ${matches.length} ledamöter`);
+    btn.type = 'button';
+    btn.dataset.focusKey = 'mp:toggle-all';
+    btn.addEventListener('click',() => { mpExpanded = !mpExpanded; renderMpDirectory(); });
+    moreHost.append(btn);
+  }
+  const constNote = cVal !== 'all' ? ` i ${cVal}` : '';
+  const commNote = kVal !== 'all' ? ` · ${kVal}` : '';
+  setLive(statusEl,`Visar ${shown.length} av ${matches.length} matchande ledamöter${constNote}${commNote} (${members.length} tjänstgörande totalt).`);
+  if (typeof syncUrlState === 'function') syncUrlState();
+  queueSiteSearch();
+  if (focus) restoreDataFocus({...focus,fallbackId:'mp-directory-title'});
+}
+
+['constituency','committee'].forEach(key => {
+  const select = $('mp-' + key);
+  if (!select) return;
+  select.title = 'Dubbelklick, Backsteg/Delete eller långtryck för att återställa';
+  select.addEventListener('change',() => { mpExpanded = false; renderMpDirectory(); });
+  resettable(select,null,() => { select.value = 'all'; mpExpanded = false; renderMpDirectory(); });
+});
+if ($('mp-search')) {
+  $('mp-search').addEventListener('input',() => { mpExpanded = false; renderMpDirectory(); });
+  $('mp-search').addEventListener('keydown',event => {
+    if (event.key === 'Escape' && $('mp-search').value) {
+      event.preventDefault(); event.stopPropagation();
+      $('mp-search').value = ''; mpExpanded = false; renderMpDirectory();
+    }
+  });
+}
+if ($('mp-reset')) {
+  $('mp-reset').addEventListener('click',() => {
+    $('mp-search').value = '';
+    $('mp-constituency').value = 'all';
+    $('mp-committee').value = 'all';
+    mpExpanded = false;
+    renderMpDirectory();
+  });
+}
+if ($('cabinet-share')) {
+  $('cabinet-share').addEventListener('click',() => {
+    if (typeof copyShareLink === 'function') copyShareLink('#cabinet',$('cabinet-share'),$('cabinet-status'));
+  });
+}
+if ($('mp-share')) {
+  $('mp-share').addEventListener('click',() => {
+    if (typeof copyShareLink === 'function') copyShareLink('#mp-directory-title',$('mp-share'),$('mp-status'));
+  });
+}
+if ($('copy-view-link')) {
+  $('copy-view-link').addEventListener('click',() => {
+    if (typeof copyShareLink === 'function') copyShareLink(null,$('copy-view-link'),$('selection-status'));
+  });
+}
+renderMpDirectory();
 

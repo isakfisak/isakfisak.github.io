@@ -268,13 +268,19 @@ function applyAnalysisHash() {
 
 $('analysis-topic').addEventListener('change',() => {
   analysisUI.topic = $('analysis-topic').value;analysisUI.stage = 'all';renderAnalysis();
-  history.replaceState(null,'',`#analys-${analysisUI.topic}`);updateCurrentSection();
+  history.replaceState(null,'',`${location.search}#analys-${analysisUI.topic}`);updateCurrentSection();
 });
 function resetAnalysis() {
   analysisUI.topic = null;analysisUI.stage = 'all';renderAnalysis();
-  if(analysisUI.topic) {history.replaceState(null,'',`#analys-${analysisUI.topic}`);updateCurrentSection();}
+  if(analysisUI.topic) {history.replaceState(null,'',`${location.search}#analys-${analysisUI.topic}`);updateCurrentSection();}
 }
 $('analysis-reset').addEventListener('click',resetAnalysis);
+if($('analysis-share')) {
+  $('analysis-share').addEventListener('click',() => {
+    const hash = analysisUI.topic ? `#analys-${analysisUI.topic}` : '#comparison-summary';
+    if(typeof copyShareLink === 'function') copyShareLink(hash,$('analysis-share'),$('analysis-status'));
+  });
+}
 resettable($('analysis-topic'),null,resetAnalysis);
 $('analysis-body').addEventListener('click',event => {
   const button = event.target.closest('button');

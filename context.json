@@ -34,16 +34,16 @@
     {"date":"2026-09-13","year":2026,"shares":{"S":28.02,"M":19.85,"SD":17.48,"V":8.40,"C":7.03,"KD":6.17,"MP":6.12,"L":5.34},"seats":{"S":99,"M":70,"SD":62,"V":30,"C":25,"KD":22,"MP":22,"L":19},"source":{"url":"https://www.val.se/valresultat-och-statistik/riksdags--region--och-kommunval/valresultat-2026","date":"2026-11-25"}}
   ],
   "government": {
-    "status":"completed",
-    "title":"Kristersson godkändes den 30 november – regeringsskiftet planeras till 4 december",
-    "text":"Riksdagen godkände talmannens förslag att utse Ulf Kristersson till statsminister. Per den 1 december är den nya regeringen inte tillträdd. Enligt det gemensamma schemat ska Kristersson den 4 december kl. 09.00 avge regeringsförklaringen och anmäla övriga statsråd. Det formella regeringsskiftet är planerat till skifteskonseljen kl. 11.30 samma dag.",
+    "status":"serving",
+    "title":"Regeringen Kristersson II tillträdde den 4 december",
+    "text":"Ulf Kristersson (M) avgav regeringsförklaringen och anmälde 25 statsråd (11 M, 5 C, 5 KD, 4 L) den 4 december 2026. Efter skifteskonseljen samma dag tillträdde regeringen Kristersson II som minoritetsregering; samtliga 25 statsrådsuppdrag finns registrerade i riksdagens öppna personregister från 2026-12-04.",
     "candidate":"Ulf Kristersson",
     "proposed_parties":["M","C","KD","L"],
     "confirmed_rejected_proposals":2,
     "next_attempt_number":null,
-    "verified_at":"2026-12-01",
-    "caretaker":{"parties":["M","KD","L"],"text":"Riksdagen uppger att Kristersson fortsätter som statsminister i övergångsregeringen med företrädare för M, KD och L tills en ny regering tillträder vid skifteskonselj.","source":{"url":"https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/","date":"2026-11-30"}},
-    "source":{"url":"https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/dec/1/information-och-schema-for-regeringsskiftet-den-4_cmsc538e611-0652-4b9f-b075-fc31a7184fd4sv/","date":"2026-12-01"},
+    "verified_at":"2026-12-04",
+    "caretaker":{"parties":["M","KD","L"],"text":"Före skifteskonseljen den 4 december 2026 satt Kristersson kvar som statsminister i en övergångsregering med företrädare för M, KD och L.","source":{"url":"https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/","date":"2026-11-30"}},
+    "source":{"url":"https://www.regeringen.se/pressmeddelanden/2026/12/sveriges-nya-regering/","date":"2026-12-04"},
     "count_source":{"url":"https://data.riksdagen.se/dokumentlista/?sok=statsminister&rm=2026%2F27&doktyp=votering&utformat=json","date":null}
   },
   "rules": {
@@ -76,8 +76,8 @@
     {"date":"2026-11-27","kind":"speaker","title":"Andra bordläggningen av Kristerssonförslaget","text":"Förslaget föredras och bordläggs åter enligt kammarprotokoll 2026/27:24, § 1. Kammaren har ännu inte röstat om det.","candidate":"Ulf Kristersson","totals":null,"party_votes":null,"source":{"url":"https://www.riksdagen.se/sv/dokument-och-lagar/dokument/protokoll/protokoll-20262724-fredagen-den-27-november_he0924/","date":"2026-11-27"},"scheduled":false},
     {"date":"2026-11-30","kind":"vote","title":"Kristersson godkändes som statsminister","text":"Talmannens förslag godkändes: 127 ja, 158 nej, 63 avstår och 1 frånvarande. Kristersson fortsätter som statsminister i övergångsregeringen tills en ny regering tillträder vid skifteskonselj.","candidate":"Ulf Kristersson","document_id":"he191130-1","vote_id":"7FB43D2B-8153-4CCF-A955-C34FE9CC5AFC","vote_source":{"url":"https://www.riksdagen.se/sv/dokument-och-lagar/dokument/omrostning/omrostning-provning-av-talmannens-forslag-till_he191130-1/","date":"2026-11-30"},"totals":{"yes":127,"no":158,"abstain":63,"absent":1},"party_votes":{"S":{"yes":0,"no":99,"abstain":0,"absent":0},"M":{"yes":70,"no":0,"abstain":0,"absent":0},"SD":{"yes":0,"no":0,"abstain":61,"absent":1},"V":{"yes":0,"no":30,"abstain":0,"absent":0},"C":{"yes":16,"no":7,"abstain":2,"absent":0},"KD":{"yes":22,"no":0,"abstain":0,"absent":0},"MP":{"yes":0,"no":22,"abstain":0,"absent":0},"L":{"yes":19,"no":0,"abstain":0,"absent":0}},"source":{"url":"https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/","date":"2026-11-30"},"scheduled":false},
     {"date":"2026-12-01","kind":"announcement","title":"Tidpunkterna för regeringsförklaringen och skifteskonseljen meddelas","text":"Kungl. Hovstaterna, riksdagen och Regeringskansliet meddelar schemat för den 4 december. Beskedet gäller planeringen, inte att en ny regering har tillträtt.","candidate":null,"totals":null,"party_votes":null,"source":{"url":"https://www.regeringen.se/pressmeddelanden/2026/12/information-och-schema-for-regeringsskiftet-den-4-december/","date":"2026-12-01"},"verified_at":"2026-12-01","scheduled":false},
-    {"date":"2026-12-04T09:00:00+01:00","kind":"government","title":"Regeringsförklaring och anmälan av statsråd","text":"Kristersson ska avge regeringsförklaringen i kammaren och anmäla vilka övriga statsråd som ska ingå i regeringen.","candidate":null,"totals":null,"party_votes":null,"source":{"url":"https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/dec/1/information-och-schema-for-regeringsskiftet-den-4_cmsc538e611-0652-4b9f-b075-fc31a7184fd4sv/","date":"2026-12-01"},"scheduled":true},
-    {"date":"2026-12-04T11:30:00+01:00","kind":"government","title":"Skifteskonselj på Kungliga slottet","text":"Det formella regeringsskiftet är planerat till en konselj med kungen som ordförande. Talmannen ska överlämna statsministerförordnandet till Kristersson.","candidate":null,"totals":null,"party_votes":null,"source":{"url":"https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/dec/1/information-och-schema-for-regeringsskiftet-den-4_cmsc538e611-0652-4b9f-b075-fc31a7184fd4sv/","date":"2026-12-01"},"scheduled":true}
+    {"date":"2026-12-04T09:00:00+01:00","kind":"government","title":"Regeringsförklaring och anmälan av statsråd","text":"Statsminister Ulf Kristersson avgav regeringsförklaringen i kammaren och anmälde de 25 statsråden i Regeringen Kristersson II (11 M, 5 C, 5 KD, 4 L).","candidate":"Ulf Kristersson","totals":null,"party_votes":null,"source":{"url":"https://www.regeringen.se/pressmeddelanden/2026/12/sveriges-nya-regering/","date":"2026-12-04"},"verified_at":"2026-12-04","scheduled":false},
+    {"date":"2026-12-04T11:30:00+01:00","kind":"government","title":"Skifteskonselj på Kungliga slottet — Kristersson II tillträder","text":"Det formella regeringsskiftet hölls vid skifteskonselj med kungen som ordförande. Samtliga 25 nya statsrådsuppdrag registrerades i riksdagens öppna personregister från 2026-12-04.","candidate":"Ulf Kristersson","totals":null,"party_votes":null,"source":{"url":"https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/dec/4/information-och-schema-for-regeringsskiftet-den-4_cmsc538e611-0652-4b9f-b075-fc31a7184fd4sv/","date":"2026-12-04"},"verified_at":"2026-12-04","scheduled":false}
   ],
   "party_statuses": [
     {"party":"V","leader":{"name":"Nooshi Dadgostar","elected_on":"2020-10-31","source":{"url":"https://www.vansterpartiet.se/nyheter/nooshi-dadgostar-valdes-till-ny-partiledare/","date":"2020-10-31"},"verified_at":"2026-11-27"},"leadership":{"status":"confirmed","evidence_level":2,"text":"Partiledarrollen verifierad. Inget verifierat besked om avgång eller utmaning registrerat; kartläggningen är inte fullständig.","source":{"url":"https://www.vansterpartiet.se/nooshi-dadgostar/","date":null},"verified_at":"2026-11-27"},"dissent":[]},
@@ -123,7 +123,7 @@
     "coalition_parties": ["M", "C", "KD", "L"],
     "announced_at": "2026-12-04",
     "sworn_in_at": "2026-12-04T11:30:00+01:00",
-    "status": "announced",
+    "status": "serving",
     "verified_at": "2026-12-04",
     "source": {
       "name": "Regeringskansliet · Sveriges nya regering",
@@ -156,10 +156,10 @@
       {"id": "0899112324519", "name": "Elisabeth Svantesson", "party": "M", "title": "Finansminister", "department": "Fi", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
       {"id": "0493288854424", "name": "Niklas Wykman", "party": "M", "title": "Finansmarknadsminister", "department": "Fi", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
       {"id": "0642224351118", "name": "Pål Jonson", "party": "M", "title": "Försvarsminister", "department": "Fö", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
-      {"id": null, "name": "Tobias Karlström", "party": "KD", "title": "Minister för civilt försvar", "department": "Fö", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0136596552922", "name": "Tobias Karlström", "party": "KD", "title": "Minister för civilt försvar", "department": "Fö", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
       {"id": "0168348837024", "name": "Peter Kullgren", "party": "KD", "title": "Jord- och skogsbruksminister", "department": "LI", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
       {"id": "0647668663722", "name": "Parisa Liljestrand", "party": "M", "title": "Infrastruktur- och bostadsminister", "department": "LI", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
-      {"id": null, "name": "Hanna Wagenius", "party": "C", "title": "Landsbygdsminister", "department": "LI", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
+      {"id": "0378961686325", "name": "Hanna Wagenius", "party": "C", "title": "Landsbygdsminister", "department": "LI", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
       {"id": "0897334717419", "name": "Gunnar Strömmer", "party": "M", "title": "Justitieminister", "department": "Ju", "is_pm": false, "is_deputy_pm": false, "is_dept_head": true},
       {"id": "0910272619521", "name": "Benjamin Dousa", "party": "M", "title": "Migrationsminister", "department": "Ju", "is_pm": false, "is_deputy_pm": false, "is_dept_head": false},
       {"id": "0602744999917", "name": "Elisabeth Thand Ringqvist", "party": "C", "title": "Näringsminister och vice statsminister", "department": "KN", "is_pm": false, "is_deputy_pm": true, "is_dept_head": true},

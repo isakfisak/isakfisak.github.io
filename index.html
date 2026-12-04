@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-04T18:02:09.665749+00:00">
+<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-04T18:10:25.090084+00:00">
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://www.socialdemokraterna.se https://www.mp.se https://www.sd.se; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; connect-src &#x27;self&#x27;">
   <meta name="referrer" content="no-referrer">
@@ -8,6 +8,23 @@
   <meta name="color-scheme" content="light dark">
   <title>Maktkvitto · svensk politik — mandat, opinion och förändring</title>
   <meta name="application-name" content="Maktkvitto">
+  <meta name="description" content="Öppet underlag för medborgare om svensk politik: regering och statsråd, riksdagens 349 mandat, opinion över tid, omröstningar, partifinansiering och primärkällor.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://maktkvitto.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:site_name" content="Maktkvitto">
+  <meta property="og:title" content="Maktkvitto · Öppet underlag för medborgare">
+  <meta property="og:description" content="Svensk politik med primärkällor: regering och statsråd, riksdagens 349 mandat, opinion över tid, voteringar och partifinansiering — utan påhittade betyg.">
+  <meta property="og:url" content="https://maktkvitto.pages.dev/">
+  <meta property="og:image" content="https://maktkvitto.pages.dev/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Maktkvitto — Öppet underlag för medborgare om Sveriges riksdag, regering och opinion.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maktkvitto · Öppet underlag för medborgare">
+  <meta name="twitter:description" content="Svensk politik med primärkällor: regering och statsråd, riksdagens 349 mandat, opinion över tid, voteringar och partifinansiering.">
+  <meta name="twitter:image" content="https://maktkvitto.pages.dev/assets/og-card.png">
   <script src="theme.js"></script>
   <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/IBMPlexSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -82,7 +99,7 @@
       <p id="visit-status" role="status" class="meta">Besökshistorik lagras bara i din webbläsare.</p>
       <h3 id="latest-title" tabindex="-1">Senaste nytt i underlaget</h3><div id="latest-info" class="latest-grid"></div>
       </div></div>
-      <div class="subheading"><h3 id="conclusions-title" tabindex="-1">Slutsatser som underlaget stöder</h3><span class="meta">Observationer — inte prognoser</span></div>
+      <div class="subheading"><h3 id="conclusions-title" tabindex="-1">Slutsatser som underlaget stöder</h3><span class="meta">Observationer — inte prognoser</span><button id="copy-view-link" type="button" title="Kopiera delningslänk med aktuella filter">Kopiera kvitto-länk</button></div>
       <div id="conclusions" class="conclusion-grid"><p class="empty">Regelbaserade slutsatser läses…</p></div>
       <div id="previous-conclusions"></div>
     </section>
@@ -96,6 +113,7 @@
         <label for="cabinet-role">Roll och riksdagsstatus<select id="cabinet-role" aria-describedby="cabinet-select-help" data-focus-key="cabinet:role"><option value="all">Alla statsråd</option><option value="lead">Statsminister &amp; departementschefer</option><option value="consultative">Övriga statsråd</option><option value="mp">Riksdagsledamöter (tjänstlediga / i kammaren)</option><option value="non-mp">Ej riksdagsledamöter</option></select></label>
         <span id="cabinet-select-help" class="sr-only">Dubbelklick, Backsteg, Delete eller långtryck återställer filtret.</span>
         <button id="cabinet-reset" type="button" data-focus-key="cabinet:reset" disabled>Återställ filter</button>
+        <button id="cabinet-share" type="button" data-focus-key="cabinet:share" title="Kopiera länk med valt parti och departement">Kopiera länk</button>
       </div>
       <p id="cabinet-status" class="meta" role="status" aria-live="polite"></p>
       <div id="cabinet-departments" class="comparison-grid cabinet-departments"></div>
@@ -174,7 +192,7 @@
     </section>
     <section id="policy-research" aria-labelledby="research-title"></section>
     <section id="power" aria-labelledby="power-title">
-      <header class="section-heading"><div class="eyebrow">Primärkällor / mandatmatematik</div><h2 id="power-title">Vägen till nästa regering</h2><p class="section-lead">Följ regeringsbildningen och pröva hur riksdagens mandat påverkar en statsministeromröstning.</p></header>
+      <header class="section-heading"><div class="eyebrow">Primärkällor / mandatmatematik</div><h2 id="power-title">Maktskiftet &amp; mandatmatematik</h2><p class="section-lead">Följ regeringsbildningen 2026 och pröva hur riksdagens 349 mandat påverkar en statsminister- eller misstroendeomröstning.</p></header>
       <div class="two-col power-grid">
         <div><h3>Daterade händelser</h3><ol id="timeline" class="timeline"></ol></div>
         <div id="parliament"><figure aria-labelledby="seats-title"><h3 id="seats-title">Riksdagens 349 platser</h3><div id="seat-chart" class="chart"></div><figcaption class="meta">Schematisk halvcirkel, inte fysisk sittordning. Partier i samma ordning som senaste observerade CHES vänster–höger.</figcaption></figure>
@@ -191,7 +209,25 @@
           <div id="vote-controls" class="vote-controls"></div><p class="meta">Reglagen följer partifiltret, men beräkningen omfattar alltid alla 349 mandat. Välj Alla för övriga röster. Partier antas rösta enhetligt. Dubbelklick, Backsteg/Delete eller långtryck återställer ett reglage till ”Ej valt”.</p><div class="controls"><button id="load-declared-votes" type="button" disabled>Läs in källbelagda besked</button><button id="reset-votes" type="button">Återställ alla röster</button></div><output id="vote-result" aria-live="polite"></output>
           <div id="wildcard-scenarios"></div>
           <details><summary>Visa som tabell · mandat</summary><div id="seat-table"></div></details>
+          <p class="meta"><a href="#mp-directory-title" class="history-link">Sök din valkrets och dina riksdagsledamöter →</a></p>
         </div>
+      </div>
+      <div id="mp-directory" class="mp-directory">
+        <h3 id="mp-directory-title" tabindex="-1">Min valkrets &amp; riksdagsledamöter</h3>
+        <p class="meta">Hitta tjänstgörande riksdagsledamöter i din valkrets eller per utskott, med länk till personposten hos Sveriges riksdag. Följer sidans partifilter.</p>
+        <div id="mp-controls" class="knowledge-controls mp-controls">
+          <label for="mp-constituency">Valkrets<select id="mp-constituency" aria-describedby="mp-select-help" data-focus-key="mp:constituency"><option value="all">Alla valkretsar</option></select></label>
+          <label for="mp-committee">Utskott / organ<select id="mp-committee" aria-describedby="mp-select-help" data-focus-key="mp:committee"><option value="all">Alla utskott</option></select></label>
+          <label for="mp-search">Sök ledamot<input id="mp-search" type="search" placeholder="Namn, valkrets, utskott…" autocomplete="off" aria-describedby="mp-search-help" data-focus-key="mp:search"></label>
+          <span id="mp-select-help" class="sr-only">Dubbelklick, Backsteg, Delete eller långtryck återställer filtret.</span>
+          <span id="mp-search-help" class="sr-only">Söker i namn, valkrets, parti, uppdrag och utskott. Tryck Escape för att tömma sökningen.</span>
+          <button id="mp-reset" type="button" data-focus-key="mp:reset" disabled>Återställ filter</button>
+          <button id="mp-share" type="button" data-focus-key="mp:share" title="Kopiera länk till din valkrets och utskottsurval">Kopiera länk</button>
+        </div>
+        <p id="mp-status" class="meta" role="status" aria-live="polite"></p>
+        <div id="mp-constituency-bar"></div>
+        <div id="mp-list" class="mp-grid"></div>
+        <div id="mp-more" class="controls"></div>
       </div>
     </section>
     <section id="wildcards" aria-labelledby="wildcards-title">
@@ -446,7 +482,7 @@
         <div class="analysis-entry"><h3 id="analysis-title" tabindex="-1">Pröva en sakfråga</h3><a class="history-link" href="#category-title">Jämför partier →</a></div>
         <div class="knowledge-controls">
           <label for="analysis-topic">Välj fråga<select id="analysis-topic" aria-controls="analysis-body" title="Återställ med dubbelklick, Backsteg/Delete eller långtryck" disabled></select></label>
-          <div class="controls"><button id="analysis-reset" type="button" disabled>Återställ frågan</button><button id="analysis-export" type="button" title="Hämta vald fråga med premisser, källor och metod" disabled>Hämta JSON</button></div>
+          <div class="controls"><button id="analysis-reset" type="button" disabled>Återställ frågan</button><button id="analysis-share" type="button" title="Kopiera direktlänk till denna analysfråga">Kopiera länk</button><button id="analysis-export" type="button" title="Hämta vald fråga med premisser, källor och metod" disabled>Hämta JSON</button></div>
         </div>
         <p id="analysis-status" class="meta" role="status" aria-atomic="true">Det källbundna analysunderlaget laddas…</p>
         <div id="analysis-body"></div>
