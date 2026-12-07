@@ -9121,12 +9121,12 @@
                         {
           "party": "C",
           "name": "Elisabeth Thand Ringqvist",
-          "role": "Partiledare",
+          "role": "Partiledare; näringsminister och vice statsminister (Regeringen Kristersson II)",
           "monthly_sek": 161000,
           "basis": "exact_total",
           "party_extra_sek": null,
           "as_of": "2026-06-02",
-          "note": "Tidigare juniuppgift från Morgon-Tidningen; den nyare septemberuppgiften visas separat. Partiledarvalet verifieras av Centerpartiets officiella källa.",
+          "note": "Tidigare juni- och septemberuppgifter avser tiden före tillträdet som näringsminister och vice statsminister 2026-12-04 (därefter gäller statsrådsarvode enligt roles.minister; eventuellt nytt partitillägg är inte verifierat).",
           "sources": [
             {
               "name": "Morgon-Tidningen: Så mycket tjänar partiledarna",
@@ -9166,12 +9166,12 @@
                         {
           "party": "KD",
           "name": "Ebba Busch",
-          "role": "Partiledare; energi- och näringsminister samt vice statsminister i övergångsregeringen",
+          "role": "Partiledare; utrikesminister (Regeringen Kristersson II)",
           "monthly_sek": 166500,
           "basis": "office_rate",
           "party_extra_sek": null,
-          "as_of": "2026-11-03",
-          "note": "Grundarvode enligt roles.minister. Utnämningen till energi- och näringsminister dateras 2022-10-18; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
+          "as_of": "2026-12-04",
+          "note": "Grundarvode enligt roles.minister. Var energi- och näringsminister samt vice statsminister 2022–2026 och tillträdde som utrikesminister 2026-12-04; ersättning efter Aftonbladets rapportdatum 2026-09-12 är inte verifierad.",
           "reported_total": {
             "monthly_sek": 193200,
             "office_monthly_sek": 161000,
@@ -9226,12 +9226,12 @@
                         {
           "party": "L",
           "name": "Simona Mohamsson",
-          "role": "Partiledare; utbildnings- och integrationsminister i övergångsregeringen",
+          "role": "Partiledare; utbildningsminister (Regeringen Kristersson II)",
           "monthly_sek": 166500,
           "basis": "office_rate",
           "party_extra_sek": null,
-          "as_of": "2026-10-29",
-          "note": "Grundarvode enligt roles.minister. Ministerutnämningen dateras 2025-06-28; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
+          "as_of": "2026-12-04",
+          "note": "Grundarvode enligt roles.minister. Utnämndes till utbildnings- och integrationsminister 2025-06-28 och tillträdde som utbildningsminister i Regeringen Kristersson II 2026-12-04; ersättning efter Aftonbladets rapportdatum 2026-09-12 är inte verifierad.",
           "reported_total": {
             "monthly_sek": 176700,
             "office_monthly_sek": 161000,
@@ -9280,12 +9280,12 @@
                         {
           "party": "M",
           "name": "Ulf Kristersson",
-          "role": "Partiledare; statsminister i övergångsregeringen",
+          "role": "Partiledare; statsminister (Regeringen Kristersson II)",
           "monthly_sek": 211000,
           "basis": "office_rate",
           "party_extra_sek": null,
-          "as_of": "2026-11-26",
-          "note": "Grundarvode enligt roles.prime_minister. Tillträdde 2022-10-18; ersättning efter Aftonbladets rapportdatum är inte verifierad.",
+          "as_of": "2026-12-04",
+          "note": "Grundarvode enligt roles.prime_minister. Tillträdde 2022-10-18 och fortsatte som statsminister i Regeringen Kristersson II 2026-12-04; ersättning efter Aftonbladets rapportdatum 2026-09-12 är inte verifierad.",
           "reported_total": {
             "monthly_sek": 204000,
             "office_monthly_sek": 204000,

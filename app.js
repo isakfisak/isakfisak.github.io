@@ -1156,7 +1156,7 @@ function renderOverview() {
     }
     if (gov.scheduled_vote) body.append(el('p', `Planerad prövning: ${stamp(gov.scheduled_vote)}. Planerad betyder inte genomförd.`, 'meta'));
     body.append(sourceChip(gov.source));
-    if(typeof curatedAge === 'function')body.append(curatedAge(governmentCheckedAt));
+    if(typeof curatedAge === 'function')body.append(curatedAge(governmentCheckedAt, 7));
     if (gov.caretaker) body.append(el('p',gov.caretaker.text,'meta'),sourceChip(gov.caretaker.source,'Övergångsregeringens bakgrund'));
     const voteData = state?.sources?.votes?.data;
     const discoveryWarning = voteData?.reviewed_candidate_only_gap ? null : voteData?.pm_discovery?.warning;

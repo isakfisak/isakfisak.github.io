@@ -57,8 +57,8 @@ function buildSectionInsights({state = null,context = null,evidence = null,spect
     if (!connected) flags.push('lokalt källsvar ej verifierat');
     return `Hämtat ${time(source?.fetched_at)} svensk tid${flags.length ? ' · ' + flags.join(' · ') : ''}`;
   };
-  const review = value => `Granskat ${date(value)}${!pastDay(value) ? ' · giltig granskningsdag saknas' :
-    number(now) && now - Date.parse(value) >= 7 * 86400000 ? ' · äldre granskning, inte verifierat nuläge' : ''}${!connected ? ' · tidigare lokalt underlag' : ''}`;
+  const review = (value, maxDays = 30) => `Granskat ${date(value)}${!pastDay(value) ? ' · giltig granskningsdag saknas' :
+    number(now) && now - Date.parse(value) >= maxDays * 86400000 ? ' · äldre granskning, inte verifierat nuläge' : ''}${!connected ? ' · tidigare lokalt underlag' : ''}`;
   const add = (section,key,kind,label,value,detail,scopeText,period,refs = [],href = '',verdict = '') => {
     // A source chip needs metadata, not another copy of a whole live dataset.
     const citations = sources(refs).map(source => ({name:source.name,url:source.url,date:source.date ?? null}));
@@ -437,7 +437,7 @@ function buildSectionInsights({state = null,context = null,evidence = null,spect
           scenario.candidate === context?.declared_stances?.candidate && pastDay(context?.declared_stances?.as_of)) {
           add('power','scenarios','fact','Källbelagda besked och okända röster',`${scenario.min_no}–${scenario.max_no} möjliga nej`,
             `${scenario.passing} av ${scenario.combinations} enumererade kombinationer godkänner; ${scenario.rejecting} förkastar. Kombinationer är inte sannolikheter. Kandidat: ${scenario.candidate || 'ej verifierad'}.`,
-            `Alla partier · enhetliga partiröster · ${review(context?.declared_stances?.as_of)} · ${liveAge(live.riksdag)}`,
+            `Alla partier · enhetliga partiröster · ${review(context?.declared_stances?.as_of, 7)} · ${liveAge(live.riksdag)}`,
             context?.declared_stances?.as_of,[rule.source],'#wildcard-scenarios');
         } else limit('power','scenario-gap','Inget aktuellt källscenario kan beläggas','Välj egna röster i räknaren. Ett regeringsförslag eller gammalt röstbesked är inte ett aktuellt stödbevis.','#vote-title',context?.declared_stances?.as_of,'Alla partier');
       }

@@ -44,11 +44,11 @@ function updateAge(source) {
   const stale = elapsed < 0 || elapsed > (source.max_age_seconds || 1800) * 1000;
   return el('p', `${source.name} · hämtad ${stamp(source.fetched_at)} · ${age} min gammalt${source.error ? ' · källfel, äldre data' : ''}${stale ? ' · inaktuellt källsvar' : ''}${!updatesConnected ? ' · lokalt underlag kunde inte kontrolleras' : ''}`, `freshness${source.error || stale || !updatesConnected ? ' error' : ''}`);
 }
-function curatedAge(date) {
+function curatedAge(date, maxDays = 30) {
   const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
   const days = (Date.parse(today) - Date.parse(date)) / 86400000;
   if (!Number.isInteger(days) || days < 0) return el('p','Giltigt datum för manuell källgranskning saknas. Uppgifterna är inte aktuellhetsverifierade.','freshness error');
-  return el('p',`Manuellt kontrollerat ${date} · ${days} kalenderdagar sedan granskningen${days >= 7 ? ' · inaktuellt aktualläge, behöver ny källkontroll' : ''}${!updatesConnected ? ' · lokalt underlag kunde inte kontrolleras' : ''}. Historiska dokument ändras inte av detta.`,`freshness${days >= 7 || !updatesConnected ? ' error' : ''}`);
+  return el('p',`Manuellt kontrollerat ${date} · ${days} kalenderdagar sedan granskningen${days >= maxDays ? ' · inaktuellt aktualläge, behöver ny källkontroll' : ''}${!updatesConnected ? ' · lokalt underlag kunde inte kontrolleras' : ''}. Historiska dokument ändras inte av detta.`,`freshness${days >= maxDays || !updatesConnected ? ' error' : ''}`);
 }
 function isFreshUpdate(source) {
   return !!source?.data && !source.error && Number.isFinite(Date.parse(source.fetched_at)) &&
