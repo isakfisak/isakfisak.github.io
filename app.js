@@ -20,6 +20,9 @@ const pendingUrlFilters = (() => {
     dept: (params.get('dept') || '').trim() || null,
     valkrets: (params.get('valkrets') || '').trim() || null,
     utskott: (params.get('utskott') || '').trim() || null,
+    lofte_utfall: (params.get('lofte_utfall') || '').trim() || null,
+    lofte_mekanism: (params.get('lofte_mekanism') || '').trim() || null,
+    lofte_period: (params.get('lofte_period') || '').trim() || null,
   };
 })();
 let urlStateReady = false;
@@ -33,6 +36,12 @@ function buildShareUrl(hashOverride = null) {
   if (valkrets && valkrets !== 'all') params.set('valkrets', valkrets); else if (!pendingUrlFilters.valkrets) params.delete('valkrets');
   const utskott = $('mp-committee')?.value;
   if (utskott && utskott !== 'all') params.set('utskott', utskott); else if (!pendingUrlFilters.utskott) params.delete('utskott');
+  const pStatus = $('promises-status')?.value;
+  if (pStatus && pStatus !== 'all') params.set('lofte_utfall', pStatus); else if (!pendingUrlFilters.lofte_utfall) params.delete('lofte_utfall');
+  const pMech = $('promises-mechanism')?.value;
+  if (pMech && pMech !== 'all') params.set('lofte_mekanism', pMech); else if (!pendingUrlFilters.lofte_mekanism) params.delete('lofte_mekanism');
+  const pCycle = $('promises-cycle')?.value;
+  if (pCycle && pCycle !== 'all') params.set('lofte_period', pCycle); else if (!pendingUrlFilters.lofte_period) params.delete('lofte_period');
   const qs = params.toString();
   const hash = hashOverride !== null ? hashOverride : location.hash;
   return `${location.pathname}${qs ? '?' + qs : ''}${hash || ''}`;
@@ -934,6 +943,7 @@ function applySelection() {
   insightsDeferred = true;
   try {
     if(typeof updatePartyPolicyView === 'function')updatePartyPolicyView();
+    if(typeof renderPromises === 'function')renderPromises();
     if(typeof renderIntegrity === 'function')renderIntegrity();
     if(typeof renderAuthorities === 'function')renderAuthorities();
     if(typeof renderCabinet === 'function')renderCabinet();
@@ -2441,6 +2451,7 @@ const navigationIcons = {
   spectrum:'M3 6h18 M3 12h18 M3 18h18 M8 3v6 M16 9v6 M11 15v6',
   opinion:'M3 3v18h18 M5 16l5-6 4 3 6-8',
   'party-policy':'M5 3h14v18H5z M8 7h8 M8 12h8 M8 17h5',
+  promises:'M9 5h11 M9 12h11 M9 19h11 M3.5 5l1.5 1.5L7.5 4 M3.5 10.5l3 3 M6.5 10.5l-3 3 M3.5 19h4',
   history:'M3 12a9 9 0 1 0 3-6 M3 3v5h5 M12 7v5l3 2',
   knowledge:'M3 3h7v18H3z M14 3h7v18h-7z M6 7h1 M17 7h1 M6 12h1 M17 12h1',
   'policy-research':'M9 3h6 M10 3v6L4 19v2h16v-2L14 9V3 M7 15h10',
@@ -2629,6 +2640,7 @@ function captureDataFocus() {
           : active?.closest('#cabinet') ? 'cabinet-title'
     : active?.closest('#mp-directory') ? 'mp-directory-title'
           : active?.closest('#policy-research') ? 'research-title'
+            : active?.closest('#promises') ? 'promises-title'
             : active?.closest('#history') ? 'history-title'
             : active?.closest('#knowledge') ? 'knowledge-title'
             : active?.closest('#party-policy') ? 'party-policy-title'

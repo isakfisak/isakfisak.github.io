@@ -13958,5 +13958,704 @@
       "verified_at": "2026-11-27",
       "verification": "primary_page_metadata"
     }
+  },
+  "promises": {
+    "schema_version": 1,
+    "reviewed_at": "2026-12-10",
+    "method": "Avsnittet skiljer mellan tre underlag: (1) granskad statsvetenskaplig forskning om vallöftesuppfyllelse i Sverige och elva andra länder (Thomson, Royed, Naurin m.fl., AJPS 2017; Göteborgs universitet), (2) dokumenterade mekanismer för när och hur vallöften hålls, kompromissas bort eller vänds i sin motsats, samt (3) ett kurerat, balanserat fallregister med konkreta exempel för samtliga åtta riksdagspartier från mandatperioderna 2014–2026. Fallregistret är ett redaktionellt urval — inte en fullständig inventering av alla vallöften och inte ett samlat trovärdighets- eller hederlighetsbetyg. Regeringen Kristersson II (M, C, KD, L) tillträdde 4 december 2026; löften från valet 2026 kan därför inte utvärderas ännu.",
+    "research_findings": [
+      {
+        "id": "sweden-single-party",
+        "label": "Enpartiregeringar i Sverige (S 1994, 1998, 2002)",
+        "value": 87,
+        "denominator": "112 av 129 testbara löften helt eller delvis infriade",
+        "note": "Även enpartiregeringar i minoritet infriar en hög andel av sina prövbara vallöften i valmanifesten.",
+        "source": {
+          "name": "Thomson, Royed, Naurin m.fl. · AJPS (2017)",
+          "url": "https://pure.strath.ac.uk/ws/portalfiles/portal/63411753/Thomson_etal_AJPS_2016_The_fulfillment_of_parties_election_pledges.pdf",
+          "date": "2017-07-03",
+          "supports": "18 743 vallöften i 54 valkampanjer i 12 länder; svenska enpartiminoritetsregeringar 87 % (112/129)."
+        }
+      },
+      {
+        "id": "sweden-coalition",
+        "label": "Majoritetskoalition i Sverige (Alliansen 2006)",
+        "value": 68,
+        "denominator": "92 av 135 testbara löften helt eller delvis infriade",
+        "note": "Koalitionsregeringar ger lägre uppfyllelsegrad per parti eftersom maktdelning kräver förhandlade avvägningar.",
+        "source": {
+          "name": "Thomson, Royed, Naurin m.fl. · AJPS (2017)",
+          "url": "https://pure.strath.ac.uk/ws/portalfiles/portal/63411753/Thomson_etal_AJPS_2016_The_fulfillment_of_parties_election_pledges.pdf",
+          "date": "2017-07-03",
+          "supports": "Svensk fyrpartikoalition 68 % (92/135); maktdelning och statsministerpost styr uppfyllelsen."
+        }
+      },
+      {
+        "id": "voter-perception",
+        "label": "Medborgare som tror att partier oftast håller vallöften",
+        "value": 14,
+        "denominator": "SOM-institutet · Göteborgs universitet",
+        "note": "Löftesparadoxen (Elin Naurin): väljare underskattar kraftigt hur ofta testbara vallöften faktiskt genomförs, samtidigt som uppmärksammade löftesbrott och samarbetsvändningar väger tungt i förtroendet.",
+        "source": {
+          "name": "SOM-institutet / Elin Naurin · refererat i Vetenskap för alla",
+          "url": "https://vetenskapforalla.se/samhallsvetenskap/14-procent-tror-pa-valloften-forskningen-sager-80",
+          "date": "2026-08-22",
+          "supports": "14 % instämmer i att partier oftast håller sina vallöften jämfört med 75–90 % i svenska regeringsstudier."
+        }
+      }
+    ],
+    "research_sources": [
+      {
+        "name": "Thomson, Royed, Naurin m.fl. · AJPS sammanfattning (2017)",
+        "url": "https://ajps.org/2017/06/07/the-fulfillment-of-parties-election-pledges-a-comparative-study-on-the-impact-of-power-sharing/",
+        "date": "2017-06-07",
+        "supports": "Jämförande analys av 12 parlamentariska demokratier: enpartiregeringar, koalitioner och opposition."
+      },
+      {
+        "name": "Elin Naurin · Göteborgs universitet (GU Play)",
+        "url": "https://play.gu.se/media/Forskare+f%C3%B6rklarar+om+vall%C3%B6ften/0_l4z3sxhh/170328",
+        "date": null,
+        "supports": "Fem undersökta svenska regeringar (tre S-regeringar och två alliansregeringar) ligger på 75–90 % infriade löften."
+      },
+      {
+        "name": "Göteborgs universitet · Faktablad om specifika och vaga vallöften (1991–2014)",
+        "url": "https://www.gu.se/sites/default/files/2020-03/1720598_faktablad_1_cb_20190304.pdf",
+        "date": "2019-03-04",
+        "supports": "Antalet vallöften i svenska valmanifest har ökat kraftigt sedan 1991; vaga löften växer något snabbare än specifika."
+      },
+      {
+        "name": "Sverigefakta · Tidöavtalet 2022–2026 (extern spårning)",
+        "url": "https://sverigefakta.com/tidoavtalet",
+        "date": "2026-11-30",
+        "supports": "Extern spårning av Tidöavtalets åtaganden per sakområde; Maktkvitto övertar inte dess totalpoäng."
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "coalition-compromise",
+        "title": "Koalitions- och avtalskompromisser",
+        "when": "Vid regeringsbildning och budgetförhandlingar direkt efter valet",
+        "how": "När inget parti har egen majoritet byter partier sakfrågor eller kliver över förvalsgränser i skriftliga avtal (Januariavtalet 2019, Tidöavtalet 2022). Forskningen visar att juniora koalitionspartier oftare får släppa egna löften än statsministerpartiet."
+      },
+      {
+        "id": "external-shock",
+        "title": "Yttre chock och nytt omvärldsläge",
+        "when": "Mitt i mandatperioden vid akuta kriser",
+        "how": "Plötsliga säkerhets- eller samhällskriser (som Rysslands invasion av Ukraina 2022 eller flyktingsituationen 2015) får partier att snabbt riva upp mångåriga vallöften och kongressbeslut och genomföra motsatt politik."
+      },
+      {
+        "id": "delayed-modified",
+        "title": "Prislöften, tidsdatum och omkonstruktion",
+        "when": "Under det första regeringsåret efter skarpa kampanjutfästelser",
+        "how": "Vallöften om exakta startdatum eller slutpriser (el, diesel, bensin) krockar ofta med myndighetsutredningar, EU-rätt, världsmarknadspriser eller budgetutrymme — vilket ger uppskjutna datum eller ändrad modell."
+      },
+      {
+        "id": "minority-opposition",
+        "title": "Opposition eller minoritet utan riksdagsmajoritet",
+        "when": "När ett parti driver förslag som saknar 175 mandat bakom sig",
+        "how": "Ett parti kan lägga skarpa propositioner eller motioner exakt enligt valmanifestet och ändå förlora omröstningen. Ett ej genomfört vallöfte betyder då saknad majoritet — inte att partiet själv bytt ståndpunkt."
+      },
+      {
+        "id": "enforced-red-line",
+        "title": "Upprätthållen röd linje trots maktförlust",
+        "when": "När samarbetsparter eller motståndare passerar en uttalad stoppgräns",
+        "how": "Partier håller ibland en avgörande kampanjgräns även till priset av regeringskris eller förlorade ministerposter — genom misstroendeförklaring eller utträde ur regeringen."
+      }
+    ],
+    "cases": [
+      {
+        "id": "v-marknadshyror-2021",
+        "party": "V",
+        "cycle": "2018–2022",
+        "area": "bostad",
+        "status": "kept",
+        "mechanism": "enforced-red-line",
+        "title": "Röd linje mot marknadshyror fällde regeringen Löfven II",
+        "promised": "Inför och efter valet 2018 satte Vänsterpartiet fri hyressättning i nyproduktion (marknadshyror) som en uttrycklig röd linje för att inte väcka misstroende mot Stefan Löfven.",
+        "outcome": "När regeringens utredning presenterade förslag om fri hyressättning i nyproduktion i juni 2021 röstade samtliga 27 V-ledamöter ja till misstroendeförklaringen den 21 juni 2021 (totalt 181 ja). Regeringen föll och förslaget drogs tillbaka.",
+        "party_explanation": "V hänvisade till att partiet i förväg klargjort att marknadshyror var en absolut gräns för att passivt tolerera regeringen.",
+        "limit": "Visar en upprätthållen stoppgräns i en enskild fråga; inte ett helhetsbetyg på partiets övriga vallöften.",
+        "sources": [
+          {
+            "name": "Riksdagen · Omröstning 2020/21:0621-1 (misstroende mot Löfven)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/omrostning/omrostning-provning-av-yrkande-om_h8190621-1/",
+            "date": "2021-06-21",
+            "supports": "Registrerad votering: 181 ja (inkl. V 27 ja), 109 nej, 51 avstår."
+          },
+          {
+            "name": "SVT · Statsminister Stefan Löfven har röstats ner",
+            "url": "https://www.svt.se/nyheter/inrikes/statminister-stefan-lofven-har-rostats-ner",
+            "date": "2021-06-21",
+            "supports": "Redogör för hyreskonflikten som utlöste misstroendet."
+          }
+        ]
+      },
+      {
+        "id": "v-vinstforbud-2018",
+        "party": "V",
+        "cycle": "2014–2018",
+        "area": "valfard",
+        "status": "unfulfilled",
+        "mechanism": "minority-opposition",
+        "title": "Vinstbegränsning i välfärden föll i riksdagen",
+        "promised": "Stopp för vinstuttag i skattefinansierad välfärd var Vänsterpartiets mest profilerade vallöfte 2014 och villkor i budgetsamarbetet med regeringen Löfven I.",
+        "outcome": "Propositionen om vinstbegränsning lades fram våren 2018 efter utredning, men riksdagen avslog förslaget den 7 juni 2018 (bet. 2017/18:FiU44) eftersom borgerliga partier och SD hade majoritet.",
+        "party_explanation": "V pekade på att partiet drivit fram en skarp proposition men saknade riksdagsmajoritet för att få igenom den.",
+        "limit": "Exemplet illustrerar skillnaden mellan ett brutet löfte och ett ej infriat löfte på grund av bristande riksdagsmajoritet.",
+        "sources": [
+          {
+            "name": "Riksdagen · Bet. 2017/18:FiU44 (avslag på vinstreglering)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/tillstand-att-ta-emot-offentlig-finansiering-inom_h501fiu44/",
+            "date": "2018-06-07",
+            "supports": "Riksdagens beslut om avslag på propositionen om vinstreglering i välfärden."
+          }
+        ],
+        "landmark_ref": "fiu44-2018-p1"
+      },
+      {
+        "id": "mp-vattenfall-brunkol-2016",
+        "party": "MP",
+        "cycle": "2014–2018",
+        "area": "klimat",
+        "status": "opposite",
+        "mechanism": "coalition-compromise",
+        "title": "Godkände försäljning av Vattenfalls brunkol trots vallöfte om avveckling",
+        "promised": "Inför valet 2014 lovade Miljöpartiet att det statliga bolaget Vattenfalls tyska brunkolsverksamhet skulle behållas i statlig ägo och avvecklas så att kolet stannade i marken.",
+        "outcome": "Den 2 juli 2016 meddelade regeringen Löfven I (S och MP) att den ställde sig bakom Vattenfalls försäljning av brunkolsverksamheten till den tjeckiska energikoncernen EPH.",
+        "party_explanation": "Regeringen (inklusive MP-statsråden) framhöll att en fortsatt avveckling i statlig regi skulle medföra mycket stora ekonomiska förluster för Vattenfall och att affären minskade bolagets framtida klimatrisk.",
+        "limit": "Beslutet var ett kollektivt regeringsbeslut i koalition med S; internt i MP förekom stark kritik mot försäljningen.",
+        "sources": [
+          {
+            "name": "SVT · Regeringen säger ja till försäljning av Vattenfalls brunkol",
+            "url": "https://www.svt.se/nyheter/ekonomi/besked-om-vattenfalls-brunkol-i-dag",
+            "date": "2016-07-02",
+            "supports": "Dokumenterar både MP:s vallöfte att behålla och avveckla verksamheten samt regeringens ja till försäljningen."
+          }
+        ]
+      },
+      {
+        "id": "mp-asyllag-2016",
+        "party": "MP",
+        "cycle": "2014–2018",
+        "area": "migration",
+        "status": "opposite",
+        "mechanism": "external-shock",
+        "title": "Stod bakom tillfällig asyllag trots valrörelselinje för permanenta tillstånd",
+        "promised": "Miljöpartiet gick till val 2014 på en generös asylpolitik med permanenta uppehållstillstånd som huvudregel och rätt till familjeåterförening.",
+        "outcome": "Efter flyktingsituationen hösten 2015 lade regeringen Löfven I (S+MP) fram den tillfälliga asyllagen med tidsbegränsade uppehållstillstånd och skärpta anhörigregler, antagen av riksdagen 21 juni 2016 (bet. 2015/16:SfU16). Flera MP-ledamöter röstade dock emot eller avstod i kammaren.",
+        "party_explanation": "MP-ledningen beskrev omläggningen som en smärtsam nödlösning i ett akut mottagandeläge för att ge kommuner och myndigheter andrum.",
+        "limit": "Visar hur en extern kris och regeringsansvar kan driva fram motsatt lagstiftning mot ett partis valprofil, med intern röstsplittring som följd.",
+        "sources": [
+          {
+            "name": "Riksdagen · Bet. 2015/16:SfU16 (tillfälliga begränsningar i asylrätten)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/tillfalliga-begransningar-av-mojligheten-att-fa_h301sfu16/",
+            "date": "2016-06-21",
+            "supports": "Riksdagens antagande av regeringen Löfven I:s proposition om tillfälliga uppehållstillstånd."
+          }
+        ],
+        "landmark_ref": "sfu16-2016-p1"
+      },
+      {
+        "id": "mp-klimatlag-2017",
+        "party": "MP",
+        "cycle": "2014–2018",
+        "area": "klimat",
+        "status": "kept",
+        "mechanism": "coalition-compromise",
+        "title": "Bindande klimatlag och klimatpolitiskt ramverk antogs",
+        "promised": "Inför valet 2014 var en lagstadgad klimatlag med långsiktiga utsläppsmål och oberoende uppföljning ett av Miljöpartiets kärnlöften.",
+        "outcome": "Den 15 juni 2017 antog riksdagen det klimatpolitiska ramverket och Sveriges första klimatlag (bet. 2016/17:MJU24), med målet nettonollutsläpp senast 2045 och ett Klimatpolitiskt råd.",
+        "party_explanation": "MP lyfte fram klimatlagen som ett blocköverskridande genombrott som gjorde klimatpolitiken bindande över mandatperioder.",
+        "limit": "Avser antagandet av lag och ramverk (beslut); att en klimatlag antas innebär inte i sig att utsläppsmålen nås i praktiken.",
+        "sources": [
+          {
+            "name": "Riksdagen · Bet. 2016/17:MJU24 (klimatpolitiskt ramverk)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/ett-klimatpolitiskt-ramverk-for-sverige_h401mju24/",
+            "date": "2017-06-15",
+            "supports": "Riksdagens beslut om klimatlag och klimatpolitiskt ramverk med brett parlamentariskt stöd."
+          }
+        ],
+        "landmark_ref": "mju24-2017-p1"
+      },
+      {
+        "id": "mp-budget-2021",
+        "party": "MP",
+        "cycle": "2018–2022",
+        "area": "samarbete",
+        "status": "kept",
+        "mechanism": "enforced-red-line",
+        "title": "Lämnade regeringen hellre än att regera på SD-förhandlad budget",
+        "promised": "Miljöpartiet hade uttalat som tydlig gräns att partiet inte kan sitta i en regering som styr utifrån en budget förhandlad med Sverigedemokraterna.",
+        "outcome": "När riksdagen den 24 november 2021 antog M-, KD- och SD-budgeten (sedan C lagt ned sina röster) lämnade Miljöpartiet regeringen samma dag.",
+        "party_explanation": "Språkrören Märta Stenevi och Per Bolund förklarade att MP:s uppgift inte var att genomföra en budget som SD förhandlat fram och som skär i klimatpolitiken.",
+        "limit": "Gäller en upprätthållen samarbetsgräns i ett skarpt regeringsläge; MP släppte fortsatt fram Magdalena Andersson (S) som statsminister i en enpartiregering.",
+        "sources": [
+          {
+            "name": "SVT · Miljöpartiet lämnar regeringen",
+            "url": "https://www.svt.se/nyheter/inrikes/miljopartiet-lamnar-regeringen-ny-statsministeromrostning-vantar",
+            "date": "2021-11-24",
+            "supports": "Dokumenterar MP:s utträde ur regeringen efter budgetomröstningen 24 november 2021."
+          }
+        ]
+      },
+      {
+        "id": "s-nato-2022",
+        "party": "S",
+        "cycle": "2018–2022",
+        "area": "utrikes",
+        "status": "opposite",
+        "mechanism": "external-shock",
+        "title": "Helomvändning från militär alliansfrihet till svensk Natoansökan",
+        "promised": "Socialdemokraterna gick till val 2018 (och bekräftade på partikongressen i november 2021) på fortsatt militär alliansfrihet och nej till Natomedlemskap.",
+        "outcome": "Den 15 maj 2022 beslutade S partistyrelse att verka för svensk Natoansökan efter Rysslands fullskaliga invasion av Ukraina. Den 22 mars 2023 röstade S ja till Sveriges Natomedlemskap (bet. 2022/23:UU16).",
+        "party_explanation": "S beskrev beslutet uttryckligen som ett avsteg även från kongressbeslut, motiverat av ett i grunden förändrat säkerhetspolitiskt läge och Finlands parallella vägval.",
+        "limit": "Särskilt tydligt exempel på att en yttre säkerhetspolitisk chock kan vända ett långvarigt vallöfte och partilinje inom några månader.",
+        "sources": [
+          {
+            "name": "Socialdemokraterna · Beslut om Natoansökan",
+            "url": "https://www.socialdemokraterna.se/nyheter/nyheter/2022-05-15-socialdemokraterna-vill-att-sverige-ska-ansoka-om-medlemskap-i-nato",
+            "date": "2022-05-15",
+            "supports": "Partistyrelsens officiella beslut att ändra linje från alliansfrihet till Natoansökan."
+          },
+          {
+            "name": "Riksdagen · Bet. 2022/23:UU16 (Sveriges medlemskap i Nato)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/sveriges-medlemskap-i-nato_ha01uu16/",
+            "date": "2023-03-22",
+            "supports": "Riksdagens slutliga beslut om godkännande av Sveriges Natoanslutning."
+          }
+        ],
+        "landmark_ref": "uu16-2023-p1"
+      },
+      {
+        "id": "s-varnskatt-2019",
+        "party": "S",
+        "cycle": "2018–2022",
+        "area": "ekonomi",
+        "status": "opposite",
+        "mechanism": "coalition-compromise",
+        "title": "Avskaffade värnskatten i Januariavtalet trots profil mot skattesänkningar i toppen",
+        "promised": "I valrörelsen 2018 drev Socialdemokraterna linjen att prioritera skattefinansierad välfärd framför skattesänkningar för höginkomsttagare och motsatte sig att slopa värnskatten.",
+        "outcome": "Som del av Januariavtalet med C och L lade regeringen Löfven II (S+MP) fram förslaget att avskaffa den övre skiktgränsen för statlig inkomstskatt (värnskatten) från 1 januari 2020 (Fi2019/02421; bet. 2019/20:FiU1).",
+        "party_explanation": "S försvarade kompromissen som ett nödvändigt pris i Januariavtalet för att kunna bilda en S-ledd regering och hålla SD borta från regeringsinflytande.",
+        "limit": "Visar hur ett statsministerparti i minoritet kan tvingas genomföra avtalsparters hjärtefrågor i strid med den egna valrörelsen.",
+        "sources": [
+          {
+            "name": "Finansdepartementet · Fi2019/02421 (Avskaffad värnskatt enligt Januariavtalet)",
+            "url": "https://lagen.nu/pm/Fi2019/02421",
+            "date": "2019-06-19",
+            "supports": "Promemorian anger uttryckligen att förslaget bygger på Januariavtalet mellan S, C, L och MP."
+          },
+          {
+            "name": "Riksdagen · Bet. 2019/20:FiU1 (Statens budget 2020)",
+            "url": "https://lagen.se/forarbeten/bet/2019-20-fiu1",
+            "date": "2019-11-22",
+            "supports": "Budgetbeslutet som genomförde avskaffandet av värnskatten från 2020."
+          }
+        ]
+      },
+      {
+        "id": "s-barnkonvention-2018",
+        "party": "S",
+        "cycle": "2014–2018",
+        "area": "valfard",
+        "status": "kept",
+        "mechanism": "coalition-compromise",
+        "title": "FN:s barnkonvention införlivades som svensk lag",
+        "promised": "Socialdemokraterna gick till val 2014 på att göra FN:s barnkonvention till svensk lag.",
+        "outcome": "Efter utredning och proposition antog riksdagen lagen den 13 juni 2018 (bet. 2017/18:SoU25), med ikraftträdande 1 januari 2020.",
+        "party_explanation": "Regeringen framhöll reformen som ett infriat rättighetslöfte som stärker barns ställning i myndighets- och domstolsbeslut.",
+        "limit": "Avser lagbeslutet som sådant; senare rättstillämpning och faktiska effekter för barn är en separat fråga.",
+        "sources": [
+          {
+            "name": "Riksdagen · Bet. 2017/18:SoU25 (Barnkonventionen som svensk lag)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/inkorporering-av-fns-konvention-om-barnets_h501sou25/",
+            "date": "2018-06-13",
+            "supports": "Riksdagens beslut om inkorporering av FN:s konvention om barnets rättigheter."
+          }
+        ],
+        "landmark_ref": "sou25-2018-p1"
+      },
+      {
+        "id": "c-januariavtalet-2019",
+        "party": "C",
+        "cycle": "2018–2022",
+        "area": "samarbete",
+        "status": "red_line_broken",
+        "mechanism": "coalition-compromise",
+        "title": "Släppte fram Stefan Löfven trots Alliansens valrörelselöfte om maktskifte",
+        "promised": "Centerpartiet gick till val 2018 inom Alliansen med löftet att avsätta regeringen Löfven och inte vara stödhjul åt en socialdemokratisk statsminister — samtidigt som partiet uteslöt samarbete med SD och V.",
+        "outcome": "När valet 2018 gav ett parlamentariskt läge där varken Alliansen eller de rödgröna fick egen majoritet beslutade C:s förtroenderåd den 12 januari 2019 (56–2) att släppa fram Stefan Löfven genom Januariavtalet.",
+        "party_explanation": "Annie Lööf och partiledningen angav att de två vallöftena (avsätta Löfven respektive hålla SD borta från inflytande) kolliderade i det faktiska mandatläget, och att C prioriterade att stänga ute SD och V i utbyte mot liberala reformer.",
+        "limit": "Visar hur två förvalslöften kan bli matematiskt oförenliga efter valnatten och tvinga fram ett val mellan dem.",
+        "sources": [
+          {
+            "name": "SVT · Annie Lööf: Vi rekommenderar att släppa fram Löfven",
+            "url": "https://www.svt.se/nyheter/annie-loof-vi-rekommenderar-lofven",
+            "date": "2019-01-11",
+            "supports": "Redovisar C:s rekommendation att acceptera Stefan Löfven inom Januariavtalet."
+          },
+          {
+            "name": "SVT · Grönt ljus för Lööfs ja till Stefan Löfven (56–2)",
+            "url": "https://www.svt.se/nyheter/inrikes/har-mots-centern-efter-beskedet-om-att-slappa-fram-lofven",
+            "date": "2019-01-12",
+            "supports": "Förtroenderådets beslut med röstsiffrorna 56–2."
+          }
+        ]
+      },
+      {
+        "id": "c-las-varnskatt-2022",
+        "party": "C",
+        "cycle": "2018–2022",
+        "area": "arbete",
+        "status": "kept",
+        "mechanism": "coalition-compromise",
+        "title": "Fick igenom reformerad arbetsrätt (LAS) och slopad värnskatt utanför regeringen",
+        "promised": "Centerpartiet gick till val 2018 på att modernisera turordningsreglerna i LAS och avskaffa värnskatten.",
+        "outcome": "Värnskatten avskaffades från 1 januari 2020 (bet. 2019/20:FiU1) och den ändrade arbetsrätten med nya omställningsstöd antogs den 8 juni 2022 efter uppgörelse med regeringen Andersson och arbetsmarknadens parter (bet. 2021/22:AU12).",
+        "party_explanation": "C lyfte fram reformerna som bevis på att sakpolitiska avtal kan leverera kärnlöften även utan egna ministerposter.",
+        "limit": "LAS-reformen utformades slutligen genom parternas huvudavtal och skiljde sig i detaljer från utredningens ursprungliga förslag.",
+        "sources": [
+          {
+            "name": "Riksdagen · Bet. 2021/22:AU12 (Flexibilitet, omställningsförmåga och trygghet)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/flexibilitet-omstallningsformaga-och-trygghet-pa_h901au12/",
+            "date": "2022-06-08",
+            "supports": "Riksdagens beslut om ändrad arbetsrätt och nya omställningsstöd."
+          }
+        ],
+        "landmark_ref": "au12-2022-p1"
+      },
+      {
+        "id": "l-tidoavtalet-2022",
+        "party": "L",
+        "cycle": "2022–2026",
+        "area": "samarbete",
+        "status": "red_line_broken",
+        "mechanism": "coalition-compromise",
+        "title": "Kursändring från nej till SD-samarbete till regeringsmedverkan i Tidöavtalet",
+        "promised": "Liberalerna gick till val 2018 mot att ge Sverigedemokraterna inflytande och gick in i Januariavtalet 2019; så sent som i partirådsbeslutet 28 mars 2021 (§12 punkt 12, 59–31) angavs att L inte skulle förhandla budgetar med SD.",
+        "outcome": "Efter intern linjeändring ingick Liberalerna den 14 oktober 2022 i Tidöavtalet — ett omfattande reform- och budgetsamarbete med M, KD och SD — och tog plats i regeringen Kristersson.",
+        "party_explanation": "L framhöll att det nya mandatläget 2022 krävde samverkan för att få igenom liberal skol-, energi- och ekonomisk politik samt att SD stod utanför själva regeringen.",
+        "limit": "L ändrade officiellt sin hållning före valet 2022; kursändringen gäller därför skiftet mellan mandatperioden 2018–2022 och 2022–2026.",
+        "sources": [
+          {
+            "name": "Liberalerna · Partirådsprotokoll 28 mars 2021 (PDF)",
+            "url": "https://www.liberalerna.se/wp-content/uploads/partirad-2021-protokoll.pdf",
+            "date": "2021-03-28",
+            "supports": "Antaget partirådsbeslut §12 punkt 12 (59–31, 1 avstod) om budgetsamarbete och SD."
+          },
+          {
+            "name": "Liberalerna · Överenskommelse för Sverige (Tidöavtalet)",
+            "url": "https://www.liberalerna.se/nyheter/overenskommelse-for-sverige-tidoavtalet",
+            "date": "2022-10-14",
+            "supports": "Dokumenterar L:s medverkan i Tidöavtalet med M, KD och SD."
+          }
+        ]
+      },
+      {
+        "id": "l-klimatmal-reduktionsplikt-2024",
+        "party": "L",
+        "cycle": "2022–2026",
+        "area": "klimat",
+        "status": "opposite",
+        "mechanism": "coalition-compromise",
+        "title": "Stod bakom sänkt reduktionsplikt som ökade utsläppen trots klimatprofil",
+        "promised": "Liberalerna gick till val 2022 på att leda klimatomställningen och hålla fast vid Sveriges klimatmål till 2030.",
+        "outcome": "Som regeringsparti med klimatministerposten stod L bakom beslutet den 30 november 2023 att sänka reduktionsplikten till 6 procent (bet. 2023/24:MJU5). Enligt Energimyndigheten, Naturvårdsverket och SVT:s genomgång 2025 ökade transportutsläppen och regeringens åtgärder räckte inte för EU:s klimatmål 2030.",
+        "party_explanation": "L och klimatminister Romina Pourmokhtari hänvisade till behovet av hushållsvänliga drivmedelspriser och att utsläppen på sikt skulle minska via elektrifiering, kärnkraft och nya styrmedel.",
+        "limit": "Bedömningen gäller kortsiktig utsläppsökning och 2030-målen; L pekade på långsiktiga investeringar till 2045.",
+        "sources": [
+          {
+            "name": "Riksdagen · Bet. 2023/24:MJU5 (Sänkning av reduktionsplikten)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/sankning-av-reduktionsplikten-for-bensin-och_hb01mju5/",
+            "date": "2023-11-30",
+            "supports": "Riksdagens beslut om sänkt reduktionsplikt till sex procent från 2024."
+          },
+          {
+            "name": "SVT · Regeringen bommar klimatmålet – Tidöpartierna oense",
+            "url": "https://www.svt.se/nyheter/inrikes/regeringen-bommar-klimatmalet-tidopartierna-oense-om-atgarderna",
+            "date": "2025-09-19",
+            "supports": "Redovisar Energimyndighetens uppgifter om ökade fossila drivmedelsvolymer och missat 2030-mål."
+          },
+          {
+            "name": "Naturvårdsverket · Sveriges utsläpp och upptag av växthusgaser",
+            "url": "https://www.naturvardsverket.se/data-och-statistik/klimat/sveriges-utslapp-och-upptag-av-vaxthusgaser/",
+            "date": null,
+            "supports": "Officiell utsläppsstatistik för Sverige."
+          }
+        ],
+        "landmark_ref": "mju5-2023-p1"
+      },
+      {
+        "id": "l-varnskatt-2019",
+        "party": "L",
+        "cycle": "2018–2022",
+        "area": "ekonomi",
+        "status": "kept",
+        "mechanism": "coalition-compromise",
+        "title": "Avskaffade värnskatten genom Januariavtalet",
+        "promised": "Att slopa värnskatten (den övre skiktgränsen i statlig inkomstskatt) var ett av Liberalernas långvariga vallöften inför valet 2018.",
+        "outcome": "Genom Januariavtalet med S, C och MP avskaffades värnskatten från den 1 januari 2020 (Fi2019/02421; bet. 2019/20:FiU1).",
+        "party_explanation": "L framhöll slopandet som en central liberal reform för att göra utbildning och arbete mer lönsamt.",
+        "limit": "Visar ett konkret genomfört skattelöfte via avtal; omfattar inte övriga punkter i Januariavtalet som inte blev av.",
+        "sources": [
+          {
+            "name": "Finansdepartementet · Fi2019/02421 (Avskaffad övre skiktgräns)",
+            "url": "https://lagen.nu/pm/Fi2019/02421",
+            "date": "2019-06-19",
+            "supports": "Bekräftar lagändringen och dess koppling till Januariavtalet."
+          }
+        ]
+      },
+      {
+        "id": "m-sd-samarbete-2022",
+        "party": "M",
+        "cycle": "2022–2026",
+        "area": "samarbete",
+        "status": "red_line_broken",
+        "mechanism": "coalition-compromise",
+        "title": "Från nej till samarbete med SD 2018 till Tidöavtalet 2022",
+        "promised": "Inför valet 2018 klargjorde Ulf Kristersson (M) att en alliansregering inte skulle samarbeta med SD — en linje som blev särskilt uppmärksammad efter mötet med Förintelseöverlevaren Hédi Fried.",
+        "outcome": "Efter 2019 inledde M gradvisa samtal med SD, och efter valet 2022 slöts Tidöavtalet den 14 oktober 2022 där SD blev formellt samarbetsparti och avgörande budgetunderlag för regeringen Kristersson.",
+        "party_explanation": "Ulf Kristersson har invänt att hans besked 2018 gällde en eventuell alliansregering i dåvarande parlamentariska läge, inte ett absolut löfte att aldrig samtala med SD, och att M öppet redovisade sin ändrade samarbetslinje före valet 2022.",
+        "limit": "Före valet 2022 var M:s öppenhet för SD-samarbete redan känd för väljarna; löftesdebatten gäller främst skiftet från 2018.",
+        "sources": [
+          {
+            "name": "SVT · Kristersson (M) om beslutet att träffa Åkesson (SD) och 2018-uttalandet",
+            "url": "https://www.svt.se/nyheter/inrikes/kristersson-m-om-beslutet-bakom-att-traffa-akesson-sd",
+            "date": "2019-12-21",
+            "supports": "Återger både Hédi Frieds kritik och Kristerssons eget skriftliga bemötande."
+          },
+          {
+            "name": "SVT · Så har Ulf Kristerssons väg till makten sett ut",
+            "url": "https://www.svt.se/nyheter/inrikes/sa-har-ulf-kristerssons-vag-till-makten-sett-ut",
+            "date": "2022-10-17",
+            "supports": "Tidslinje från 2018 års regeringsbildning till Tidöavtalet i oktober 2022."
+          }
+        ]
+      },
+      {
+        "id": "m-elstod-2022",
+        "party": "M",
+        "cycle": "2022–2026",
+        "area": "energi",
+        "status": "partial",
+        "mechanism": "delayed-modified",
+        "title": "Högkostnadsskydd för el 1 november 2022 försenades och gjordes om",
+        "promised": "I valrörelsen 2022 lovade Moderaterna ett högkostnadsskydd för elpriser på plats senast den 1 november 2022 samt 5 kronor lägre bränslepris vid pump.",
+        "outcome": "Inget högkostnadsskydd trädde i kraft 1 november 2022. I stället betalades ett retroaktivt elstöd ut från februari 2023 (förordning 2022:1872), inledningsvis enbart till södra Sverige (elområde 3 och 4), och den första drivmedelsskattesänkningen 2023 blev mindre än 5 kr innan reduktionsplikten sänktes 2024.",
+        "party_explanation": "Ulf Kristersson och regeringen pekade på att Svenska kraftnäts modell och myndighetsberedning krävde annan utformning och tidplan än vad som bedömdes i valrörelsen.",
+        "limit": "Stöd betalades ut i flera omgångar under 2023 (även till norra Sverige i förordning 2023:108), men både startdatum och konstruktion avvek från vallöftet.",
+        "sources": [
+          {
+            "name": "SVT · Ulf Kristersson (M) om elprisstödet och kritiken om brutna vallöften",
+            "url": "https://www.svt.se/nyheter/inrikes/ulf-kristersson-m-om-elprisstodet",
+            "date": "2023-01-02",
+            "supports": "Dokumenterar vallöftena (1 november, 5 kr vid pump) och omläggningen till retroaktivt stöd i februari 2023."
+          },
+          {
+            "name": "Sverigefakta · Tidöavtalet (förordningar om elstöd 2022–2023)",
+            "url": "https://sverigefakta.com/tidoavtalet",
+            "date": "2026-11-30",
+            "supports": "Förtecknar de fyra elstödsförordningarna (2022:1872, 2023:66, 2023:108, 2023:233)."
+          }
+        ]
+      },
+      {
+        "id": "m-karnkraft-2023",
+        "party": "M",
+        "cycle": "2022–2026",
+        "area": "energi",
+        "status": "kept",
+        "mechanism": "coalition-compromise",
+        "title": "Avskaffade laggränser för antal och placering av kärnreaktorer",
+        "promised": "Moderaterna gick till val 2022 på att ändra energimålet till fossilfritt och ta bort lagliga hinder för fler kärnreaktorer på nya platser.",
+        "outcome": "Den 29 november 2023 antog riksdagen regeringens proposition (bet. 2023/24:NU5) som tog bort begränsningen till högst tio reaktorer och kravet på befintliga reaktorplatser.",
+        "party_explanation": "Regeringen beskrev lagändringen som första steget för ny planerbar elproduktion.",
+        "limit": "Avser den antagna lagändringen om tillåtlighet; faktisk byggnation och finansiering av nya reaktorer sträcker sig långt bortom mandatperioden.",
+        "sources": [
+          {
+            "name": "Riksdagen · Bet. 2023/24:NU5 (Ny kärnkraft i Sverige)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/ny-karnkraft-i-sverige_hb01nu5/",
+            "date": "2023-11-29",
+            "supports": "Riksdagsbeslutet som tog bort begränsningarna för antal och lokalisering av reaktorer."
+          }
+        ],
+        "landmark_ref": "nu5-2023-p1"
+      },
+      {
+        "id": "kd-elstod-bransle-2022",
+        "party": "KD",
+        "cycle": "2022–2026",
+        "area": "energi",
+        "status": "partial",
+        "mechanism": "delayed-modified",
+        "title": "Elprisstöd 1 november och 9 kr billigare diesel fick skjutas upp och ändras",
+        "promised": "I valrörelsen 2022 lovade Kristdemokraterna högkostnadsskydd för elpriser till den 1 november 2022 och kraftigt sänkta bränslepriser (upp till 9 kr billigare diesel vid pump).",
+        "outcome": "Högkostnadsskyddet ersattes av retroaktiva elstöd utbetalda 2023, och skattesänkningen på drivmedel 1 januari 2023 blev betydligt mindre än utlovat; den större sänkningen kom först 1 januari 2024 när reduktionsplikten sänktes till 6 procent (bet. 2023/24:MJU5).",
+        "party_explanation": "KD och energi- och näringsminister Ebba Busch framhöll att EU-regler, myndighetsprocesser och förhandlingar i Tidösamarbetet gjorde att lösningarna krävde etappvis genomförande.",
+        "limit": "Både elstöd och reduktionspliktssänkning genomfördes under mandatperioden, men inte på de datum och med de prissänkningar som utlovades inför valet.",
+        "sources": [
+          {
+            "name": "SVT · Elprisstödet och kritiken om brutna vallöften",
+            "url": "https://www.svt.se/nyheter/inrikes/ulf-kristersson-m-om-elprisstodet",
+            "date": "2023-01-02",
+            "supports": "Redogör för förseningen av elstödet från 1 november 2022 till februari 2023."
+          },
+          {
+            "name": "Fokus · Så gick det med vallöftena om bensinpriset",
+            "url": "https://www.fokus.se/nyheter/sa-gick-det-med-valloftena-om-bensinpriset/",
+            "date": "2022-11-01",
+            "supports": "Jämför partiernas drivmedelslöften i valrörelsen 2022 med budgetpropositionen hösten 2022."
+          },
+          {
+            "name": "Riksdagen · Bet. 2023/24:MJU5 (Sänkt reduktionsplikt)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/sankning-av-reduktionsplikten-for-bensin-och_hb01mju5/",
+            "date": "2023-11-30",
+            "supports": "Beslutet som sänkte reduktionsplikten till 6 procent från 2024."
+          }
+        ],
+        "landmark_ref": "mju5-2023-p1"
+      },
+      {
+        "id": "kd-energi-karnkraft-2023",
+        "party": "KD",
+        "cycle": "2022–2026",
+        "area": "energi",
+        "status": "kept",
+        "mechanism": "coalition-compromise",
+        "title": "Fossilfritt energimål och borttagna reaktorgränser genomfördes",
+        "promised": "Kristdemokraterna gjorde ny kärnkraft och ändrat energipolitiskt mål från 100 % förnybart till 100 % fossilfritt till en huvudfråga i valrörelsen 2022.",
+        "outcome": "Genom Tidöavtalet och riksdagsbeslutet 29 november 2023 (bet. 2023/24:NU5) ändrades inriktningen och begränsningarna för antal och lokalisering av kärnreaktorer togs bort.",
+        "party_explanation": "KD framhöll att partiet i regeringsställning genomförde den lagändring som krävs för ny kärnkraft, även om själva elproduktionen ligger längre fram i tiden.",
+        "limit": "Gäller lag- och måländring under mandatperioden 2022–2026, inte färdigställda reaktorer.",
+        "sources": [
+          {
+            "name": "Kristdemokraterna · Tidöavtalet (2022-10-14)",
+            "url": "https://kristdemokraterna.se/arkiv/nyheter/2022/2022-10-14-overenskommelse-for-sverige---tidoavtalet",
+            "date": "2022-10-14",
+            "supports": "Tidöavtalets energiöverenskommelse om fossilfri elproduktion och kärnkraft."
+          },
+          {
+            "name": "Riksdagen · Bet. 2023/24:NU5 (Ny kärnkraft i Sverige)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/ny-karnkraft-i-sverige_hb01nu5/",
+            "date": "2023-11-29",
+            "supports": "Riksdagens antagna lagändring."
+          }
+        ],
+        "landmark_ref": "nu5-2023-p1"
+      },
+      {
+        "id": "sd-diesel-2022",
+        "party": "SD",
+        "cycle": "2022–2026",
+        "area": "energi",
+        "status": "partial",
+        "mechanism": "delayed-modified",
+        "title": "Vallöfte om 10 kr billigare diesel vid pump landade långt lägre första året",
+        "promised": "Sverigedemokraterna gick till val 2022 på att sänka dieselpriset med upp till 10 kronor litern och bensinpriset med 6,50 kronor genom sänkt skatt, moms och reduktionsplikt.",
+        "outcome": "I budgeten för 2023 blev drivmedelsskattesänkningen knappt en krona per liter vid pump. Först den 1 januari 2024 sänktes reduktionsplikten till 6 procent (bet. 2023/24:MJU5), vilket gav en tydlig prissänkning på diesel men i en annan storleksordning och tidplan än 10-kronorslöftet vid tillträdet.",
+        "party_explanation": "SD pekade på att partiet i Tidöförhandlingarna drev igenom sänkningen av reduktionsplikten till EU:s miniminivå, men att statsfinanser och koalitionsförhandlingar begränsade den direkta skattesänkningen 2023.",
+        "limit": "Pumppriset påverkas samtidigt av världsmarknadspriset på råolja och kronkursen — faktorer som riksdagen inte styr.",
+        "sources": [
+          {
+            "name": "SVT · Regeringens och SD:s bränslelöfte 2022 (10 kr vs knappt 1 kr)",
+            "url": "https://www.svt.se/nyheter/lokalt/norrbotten/byborna-i-moskosel-om-regeringens-brutna-branslelofte-vilket-djavulusiskt-svek",
+            "date": "2022-11-03",
+            "supports": "Jämför vallöftet om upp till 10 kr på diesel med höstens budgetförslag på knappt en krona."
+          },
+          {
+            "name": "Fokus · Så gick det med vallöftena om bensinpriset",
+            "url": "https://www.fokus.se/nyheter/sa-gick-det-med-valloftena-om-bensinpriset/",
+            "date": "2022-11-01",
+            "supports": "Specificerar SD:s vallöfte på 10 kr diesel och 6,50 kr bensin samt skatteutrymmet."
+          },
+          {
+            "name": "Riksdagen · Bet. 2023/24:MJU5 (Sänkning av reduktionsplikten)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/sankning-av-reduktionsplikten-for-bensin-och_hb01mju5/",
+            "date": "2023-11-30",
+            "supports": "Beslutet som sänkte reduktionsplikten från 2024."
+          }
+        ],
+        "landmark_ref": "mju5-2023-p1"
+      },
+      {
+        "id": "sd-akassa-2024",
+        "party": "SD",
+        "cycle": "2022–2026",
+        "area": "arbete",
+        "status": "opposite",
+        "mechanism": "coalition-compromise",
+        "title": "Stödde nedtrappad a-kassa efter 100 dagar trots valrörelselinje att inte sänka den",
+        "promised": "Inför valet 2022 gick Sverigedemokraterna till val på att inte sänka a-kassan och att behålla de tillfälliga pandemihöjningarna, även om ekonomisk-politiske talespersonen Oscar Sjöstedt i slutet av valrörelsen öppnade för samtal med M.",
+        "outcome": "Den 18 juni 2024 antog riksdagen regeringens och SD:s reform om inkomstbaserad a-kassa (bet. 2023/24:AU9), som höjde taket från 33 000 till 34 000 kr men införde en brantare nedtrappning med 10 procentenheter efter 100 dagar och ytterligare 5 procentenheter efter 200 dagar.",
+        "party_explanation": "Tidöpartierna (inklusive SD) argumenterade för att fler med svagare arbetsmarknadsanknytning kvalificerar sig genom inkomstvillkoret, att taket höjdes och att nedtrappningen ökar drivkrafterna till arbete.",
+        "limit": "Reformen innehåller både en takhöjning/breddad kvalificering och en tydlig sänkning för långtidsarbetslösa efter 100 dagar.",
+        "sources": [
+          {
+            "name": "Omni · SD går till val på att inte sänka a-kassan men öppnar för samtal med M",
+            "url": "https://omni.se/sd-oppnar-for-samtal-med-m-om-sankt-a-kassa/a/Po6wPp",
+            "date": "2022-08-28",
+            "supports": "Dokumenterar SD:s vallinje mot sänkt a-kassa i valrörelsen 2022."
+          },
+          {
+            "name": "Publikt · Regeringen och SD föreslår sänkt a-kassa för långtidsarbetslösa",
+            "url": "https://www.publikt.se/nyhet/regeringen-foreslar-sankt-kassa-langtidsarbetslosa-25970",
+            "date": "2024-02-14",
+            "supports": "Redogör för nedtrappningen efter 100 och 200 dagar samt det höjda taket."
+          },
+          {
+            "name": "Riksdagen · Bet. 2023/24:AU9 (Inkomstbaserad arbetslöshetsförsäkring)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/en-arbetsloshetsforsakring-baserad-pa-inkomster_hb01au9/",
+            "date": "2024-06-18",
+            "supports": "Riksdagens antagna beslut om ny arbetslöshetsförsäkring."
+          }
+        ],
+        "landmark_ref": "au9-2024-p1"
+      },
+      {
+        "id": "sd-nato-2022",
+        "party": "SD",
+        "cycle": "2018–2022",
+        "area": "utrikes",
+        "status": "opposite",
+        "mechanism": "external-shock",
+        "title": "Svängde från motstånd mot Natomedlemskap till ja i kammaren",
+        "promised": "Sverigedemokraterna var i valrörelsen 2018 motståndare till svenskt Natomedlemskap och ställde sig 2020 bakom en Natooption snarare än ansökan.",
+        "outcome": "Efter Rysslands fullskaliga invasion av Ukraina våren 2022 ändrade SD linje till att stödja svenskt Natomedlemskap och röstade ja i riksdagen den 22 mars 2023 (bet. 2022/23:UU16).",
+        "party_explanation": "Aron Emilsson (SD) beskrev i kammardebatten den 22 mars 2023 omläggningen som en anpassning till det kraftigt försämrade säkerhetsläget och Finlands beslut att söka medlemskap.",
+        "limit": "Samma yttre säkerhetschock ledde till parallella helomvändningar i både S och SD.",
+        "sources": [
+          {
+            "name": "Riksdagen · Bet. 2022/23:UU16 (Sveriges medlemskap i Nato)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/sveriges-medlemskap-i-nato_ha01uu16/",
+            "date": "2023-03-22",
+            "supports": "Innehåller riksdagsbeslutet och Aron Emilssons (SD) kammaranföranden om partiets linjeändring."
+          }
+        ],
+        "landmark_ref": "uu16-2023-p1"
+      },
+      {
+        "id": "sd-sakerhetszoner-2024",
+        "party": "SD",
+        "cycle": "2022–2026",
+        "area": "trygghet",
+        "status": "kept",
+        "mechanism": "coalition-compromise",
+        "title": "Säkerhetszoner infördes i lag genom Tidöavtalet",
+        "promised": "Införandet av visitations- eller säkerhetszoner mot gängkriminalitet var ett centralt rättspolitiskt vallöfte från Sverigedemokraterna i valrörelsen 2022.",
+        "outcome": "Den 10 april 2024 antog riksdagen lagen som ger Polismyndigheten möjlighet att införa tidsbegränsade säkerhetszoner (bet. 2023/24:JuU13), med ikraftträdande 25 april 2024.",
+        "party_explanation": "SD och Tidöpartierna framhöll lagändringen som ett konkret infriat kriminalpolitiskt löfte i Tidöavtalet.",
+        "limit": "Avser antagen lagstiftning; effekter på skjutningar, brottslighet och rättssäkerhet utvärderas separat.",
+        "sources": [
+          {
+            "name": "Riksdagen · Bet. 2023/24:JuU13 (Säkerhetszoner)",
+            "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/sakerhetszoner_hb01juu13/",
+            "date": "2024-04-10",
+            "supports": "Riksdagens beslut om att ge polisen befogenhet att införa säkerhetszoner."
+          }
+        ],
+        "landmark_ref": "juu13-2024-p1"
+      }
+    ]
   }
 }

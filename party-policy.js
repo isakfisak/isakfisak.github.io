@@ -1,6 +1,7 @@
 'use strict';
 
 renderResearchOverview = inPartyScope('policy-research', renderResearchOverview);
+renderPromises = inPartyScope('promises', renderPromises);
 renderPolicyAgenda = inPartyScope('party-policy', renderPolicyAgenda);
 updatePolicyDossierControls = inPartyScope('party-policy', updatePolicyDossierControls);
 updatePartyPolicyView = inPartyScope('party-policy', updatePartyPolicyView);
@@ -2029,7 +2030,329 @@ $('voter-dimension').title = 'Dubbelklick, Backsteg/Delete eller långtryck åte
 function resetVoterDimension() { $('voter-dimension').value = 'income';renderPartyEconomy(); }
 $('voter-dimension-reset').addEventListener('click',resetVoterDimension);
 resettable($('voter-dimension'),$('voter-dimension-reset'),resetVoterDimension);
+const promiseStatuses = {
+  kept:{label:'Genomfört / hållet',tone:'positive'},
+  partial:{label:'Delvis / försenat / ändrad form',tone:'contested'},
+  unfulfilled:{label:'Ej infriat',tone:'context'},
+  opposite:{label:'Motsatt handling / helomvändning',tone:'negative'},
+  red_line_broken:{label:'Bruten samarbetslinje',tone:'negative'}
+};
+const promiseAreas = {
+  ekonomi:'Ekonomi',arbete:'Arbete',valfard:'Välfärd',utbildning:'Utbildning',bostad:'Bostad',
+  migration:'Migration',trygghet:'Trygghet',klimat:'Klimat',energi:'Energi',
+  utrikes:'Utrikes och försvar',samarbete:'Regerings- & samarbetslinje'
+};
+function promisesPackError(pack) {
+  if(!pack)return 'Underlaget om vallöften och kursändringar saknas i denna hämtning.';
+  const text = value => typeof value === 'string' && value.trim().length > 0;
+  const slug = value => text(value) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+  if(pack.schema_version !== 1 || !evidenceDayValid(pack.reviewed_at) || pack.reviewed_at > new Date().toISOString().slice(0,10) ||
+    !text(pack.method) || !Array.isArray(pack.research_findings) || !pack.research_findings.length ||
+    !Array.isArray(pack.mechanisms) || !pack.mechanisms.length || !Array.isArray(pack.cases) || !pack.cases.length ||
+    !economicSourcesValid(pack.research_sources))
+    return 'Underlaget för vallöften har ogiltig version, datum, metod eller källstruktur.';
+  const findingIds = new Set();
+  for(const row of pack.research_findings) {
+    if(!row || !slug(row.id) || findingIds.has(row.id) || !text(row.label) || !text(row.denominator) || !text(row.note) ||
+      !finite(row.value) || row.value < 0 || row.value > 100 || !economicSourcesValid([row.source]) ||
+      (row.source.date && row.source.date > pack.reviewed_at))
+      return 'En forskningsuppgift om vallöften saknar giltigt värde, nämnare eller källunderlag.';
+    findingIds.add(row.id);
+  }
+  const mechIds = new Set();
+  for(const m of pack.mechanisms) {
+    if(!m || !slug(m.id) || mechIds.has(m.id) || !text(m.title) || !text(m.when) || !text(m.how))
+      return 'En mekanismbeskrivning för vallöften saknar giltig struktur.';
+    mechIds.add(m.id);
+  }
+  const caseIds = new Set();
+  const landmarkIds = new Set((policyPack().landmark_votes || []).map(v => v.id));
+  for(const item of pack.cases) {
+    if(!item || !slug(item.id) || caseIds.has(item.id) || !CODES.includes(item.party) ||
+      !Object.hasOwn(promiseStatuses,item.status) || !mechIds.has(item.mechanism) ||
+      !Object.hasOwn(promiseAreas,item.area) ||
+      (item.landmark_ref !== undefined && (!slug(item.landmark_ref) || (landmarkIds.size > 0 && !landmarkIds.has(item.landmark_ref)))) ||
+      !['cycle','title','promised','outcome','party_explanation','limit'].every(key => text(item[key])) ||
+      !economicSourcesValid(item.sources) ||
+      item.sources.some(source => source.date && source.date > pack.reviewed_at))
+      return 'En fallpost i löftesregistret saknar giltigt parti, utfall, förklaring eller källunderlag.';
+    caseIds.add(item.id);
+  }
+  return '';
+}
+function renderPromises() {
+  const section = $('promises');
+  if(!section)return;
+  const pack = evidence?.promises,error = promisesPackError(pack);
+  const researchHost = $('promises-research'),mechHost = $('promises-mechanisms'),
+    overviewHost = $('promises-party-overview'),casesHost = $('promises-cases'),
+    methodBody = $('promises-method-body'),statusText = $('promises-status-text');
+  const statusSelect = $('promises-status'),mechSelect = $('promises-mechanism'),
+    cycleSelect = $('promises-cycle'),searchInput = $('promises-search'),
+    resetBtn = $('promises-reset'),shareBtn = $('promises-share');
+  const focus = section.contains(document.activeElement) ? captureDataFocus() : null;
+  const open = new Set([...section.querySelectorAll('details[open]')].map(node => node.dataset.focusKey));
+  if(error) {
+    researchHost.replaceChildren(el('p',error,'error'));
+    mechHost.replaceChildren();overviewHost.replaceChildren();casesHost.replaceChildren();methodBody.replaceChildren();
+    statusText.textContent = 'Fallregistret kan inte visas utan giltigt, källbundet underlag.';
+    [statusSelect,mechSelect,cycleSelect,searchInput,resetBtn,shareBtn].forEach(ctrl => { if(ctrl)ctrl.disabled = true; });
+    if(typeof renderSectionInsights === 'function')renderSectionInsights();
+    if(focus)restoreDataFocus(focus);
+    return;
+  }
+  [statusSelect,mechSelect,cycleSelect,searchInput,shareBtn].forEach(ctrl => { if(ctrl)ctrl.disabled = false; });
+  const mechWanted = ['all',...pack.mechanisms.map(m => m.id)].join('|');
+  if([...mechSelect.options].map(o => o.value).join('|') !== mechWanted) {
+    const prev = mechSelect.value;
+    mechSelect.replaceChildren(Object.assign(el('option','Alla mekanismer'),{value:'all'}),
+      ...pack.mechanisms.map(m => Object.assign(el('option',m.title),{value:m.id})));
+    if(pack.mechanisms.some(m => m.id === prev))mechSelect.value = prev;
+  }
+  if(typeof pendingUrlFilters === 'object' && pendingUrlFilters) {
+    if(pendingUrlFilters.lofte_utfall && Object.hasOwn(promiseStatuses,pendingUrlFilters.lofte_utfall)) {
+      statusSelect.value = pendingUrlFilters.lofte_utfall;
+    }
+    if(pendingUrlFilters.lofte_mekanism && pack.mechanisms.some(m => m.id === pendingUrlFilters.lofte_mekanism)) {
+      mechSelect.value = pendingUrlFilters.lofte_mekanism;
+    }
+    if(pendingUrlFilters.lofte_period && [...cycleSelect.options].some(o => o.value === pendingUrlFilters.lofte_period)) {
+      cycleSelect.value = pendingUrlFilters.lofte_period;
+    }
+    pendingUrlFilters.lofte_utfall = pendingUrlFilters.lofte_mekanism = pendingUrlFilters.lofte_period = null;
+  }
+  const activeStatus = statusSelect.value || 'all',
+    activeMech = mechSelect.value || 'all',
+    activeCycle = cycleSelect.value || 'all',
+    query = searchText(searchInput.value || '').trim();
+  const hasFilter = activeStatus !== 'all' || activeMech !== 'all' || activeCycle !== 'all' || !!query;
+  resetBtn.disabled = !hasFilter;
+
+  const visibleParties = parties().filter(c => CODES.includes(c) && isPartyVisible(c));
+  const partyCasesAll = pack.cases.filter(c => isPartyVisible(c.party));
+
+  // 1. Empirical research block + 2026–2030 live watchlist
+  const coalition = context?.cabinet?.coalition_parties || [];
+  const props2026 = state?.sources?.propositions?.data?.items || [];
+  const watchDetails = el('details',undefined,'promises-watchlist');
+  watchDetails.id = 'promises-watchlist';watchDetails.dataset.focusKey = 'promises:watchlist';
+  watchDetails.open = open.has(watchDetails.dataset.focusKey);
+  const watchSummary = el('summary',`Att följa 2026–2030 · vad partierna gick till val på (${selectionLabel()})`);
+  watchSummary.dataset.focusKey = 'promises:watchlist:summary';
+  watchDetails.append(watchSummary,el('p',`Regeringen ${context?.cabinet?.name || 'Kristersson II'} (${coalition.join(', ') || 'M, C, KD, L'}) tillträdde ${context?.cabinet?.announced_at || '2026-12-04'}. Nedan visas partiernas granskade 2026-förslag som jämförelsepunkt inför mandatperioden${props2026.length ? ` · ${props2026.length} registrerade propositioner i riksmötet 2026/27` : ''}.`,'meta'));
+  const watchGrid = el('div',undefined,'promises-watchlist-grid');
+  visibleParties.forEach(code => {
+    const proposals = policyParty(code)?.proposals || [];
+    const role = coalition.includes(code) ? 'Regeringsparti · Kristersson II' : 'Opposition';
+    const card = el('article',undefined,'info-card promise-watch-card');
+    card.style.setProperty('--party-line',brand(code).line);
+    const head = el('div',undefined,'promise-watch-head');
+    head.append(mark(code,false),el('strong',brand(code).name),el('span',role,'evidence-badge'));
+    const list = el('ul',undefined,'promise-watch-list');
+    proposals.slice(0,4).forEach((prop,idx) => {
+      const li = el('li');
+      const link = safeLink(prop.title,prop.source?.url);
+      link.dataset.focusKey = `promises:watch:${code}:${idx}`;
+      li.append(link,el('span',` · ${promiseAreas[prop.area] || prop.area}`,'meta'));
+      list.append(li);
+    });
+    if(!proposals.length)list.append(el('li','Inga granskade 2026-förslag i urvalet.','meta'));
+    card.append(head,list);
+    watchGrid.append(card);
+  });
+  watchDetails.append(watchGrid,(() => {
+    const p = el('p',undefined,'meta');
+    p.append(Object.assign(el('a','Se regeringens propositioner per departement →','history-link'),{href:'#cabinet'}),
+      document.createTextNode(' · '),
+      Object.assign(el('a','Sök i Riksdagens dokumentarkiv →','history-link'),{href:'#documents-title'}));
+    return p;
+  })());
+
+  researchHost.replaceChildren(
+    el('h3','Håller partier sina vallöften? · vad forskningen visar'),
+    el('p','Svensk och internationell statsvetenskap (Thomson, Royed, Naurin m.fl., AJPS 2017; Göteborgs universitet) skiljer tydligt mellan uppmätt löftesuppfyllelse i valmanifest och väljarnas upplevelse — den så kallade löftesparadoxen.','meta'),
+    dotScale(pack.research_findings.map(row => ({
+      key:row.id,label:row.label,value:row.value,note:`${row.denominator}. ${row.note}`
+    })),{min:0,max:100,ticks:[0,25,50,75,100],unit:'%',digits:0,key:'promises:research',label:'Andel i procent · skilda undersökningar och nämnare (inte en gemensam trend)'}),
+    toneCallout('context',{
+      title:'Mandatperioden 2026–2030 har just inletts',
+      body:'Regeringen Kristersson II (M, C, KD, L) tillträdde 4 december 2026. Löften från valet 2026 kan därför inte utvärderas ännu — fallregistret nedan bygger på avslutade mandatperioder 2014–2026, och bevakningslistan samlar 2026-förslagen som startpunkt.'
+    }),
+    watchDetails
+  );
+
+  // 2. Mechanisms block (when & how promises are kept, compromised, or reversed)
+  mechHost.replaceChildren(
+    el('h3','När och hur hålls, ändras eller vänds vallöften?'),
+    el('p','Klicka på en mekanism för att filtrera fallregistret nedan. Samma parti kan hålla vissa vallöften och bryta eller vända andra beroende på regeringsform, koalitionskrav och yttre kriser.','meta')
+  );
+  const mechGrid = el('div',undefined,'promises-mechanisms-grid');
+  pack.mechanisms.forEach(m => {
+    const count = partyCasesAll.filter(c => c.mechanism === m.id).length;
+    const isActive = activeMech === m.id;
+    const card = el('article',undefined,`info-card promise-mechanism${isActive ? ' is-active' : ''}`);
+    const btn = el('button',isActive ? `Visar: ${count} fall · klicka för alla` : `Filtrera mekanism · ${count} fall`,'promise-mech-btn');
+    btn.type = 'button';btn.setAttribute('aria-pressed',String(isActive));
+    btn.dataset.focusKey = `promises:mech:${m.id}`;
+    btn.addEventListener('click',() => {
+      mechSelect.value = mechSelect.value === m.id ? 'all' : m.id;
+      syncUrlState();renderPromises();
+    });
+    card.append(el('h4',m.title),el('p',`När: ${m.when}`,'meta'),el('p',m.how),btn);
+    mechGrid.append(card);
+  });
+  const matrixDetails = el('details',undefined,'promises-matrix');
+  matrixDetails.id = 'promises-matrix';matrixDetails.dataset.focusKey = 'promises:matrix';
+  matrixDetails.open = open.has(matrixDetails.dataset.focusKey);
+  const matrixSummary = el('summary',`Översikt · utfall per mekanism i urvalet (${selectionLabel()})`);
+  matrixSummary.dataset.focusKey = 'promises:matrix:summary';
+  const statusKeys = Object.keys(promiseStatuses);
+  const matrixRows = pack.mechanisms.map(m => {
+    const own = partyCasesAll.filter(c => c.mechanism === m.id);
+    return [m.title,...statusKeys.map(k => String(own.filter(c => c.status === k).length)),String(own.length)];
+  });
+  matrixDetails.append(matrixSummary,
+    table('Kurerat urval · antal fall per mekanism och utfall (inte totalräkning)',
+      ['Mekanism',...statusKeys.map(k => promiseStatuses[k].label),'Totalt'],matrixRows));
+  mechHost.append(mechGrid,matrixDetails);
+
+  // 3. Party overview strip with discrete unitStrip breakdown per party
+  overviewHost.replaceChildren();
+  const strip = el('div',undefined,'promises-party-strip');
+  visibleParties.forEach(code => {
+    const own = pack.cases.filter(c => c.party === code);
+    const kept = own.filter(c => c.status === 'kept').length;
+    const partial = own.filter(c => c.status === 'partial' || c.status === 'unfulfilled').length;
+    const reversed = own.filter(c => c.status === 'opposite' || c.status === 'red_line_broken').length;
+    const changed = partial + reversed;
+    const keptText = `${kept} ${kept === 1 ? 'hållet' : 'hållna'}`;
+    const changedText = `${changed} ${changed === 1 ? 'brutet/ändrat' : 'brutna/ändrade'}`;
+    const pill = el('div',undefined,'promise-party-pill');
+    const b = partyButton(code,`${brand(code).name} · ${own.length} granskade fall: ${keptText}, ${changedText}`);
+    b.dataset.focusKey = `promises:party:${code}`;
+    const meta = el('div',undefined,'promise-party-meta');
+    meta.append(
+      el('span',`${code}: ${keptText} · ${changedText}`,'meta'),
+      unitStrip([
+        {n:kept,code,style:'solid',label:'Hållet'},
+        {n:partial,code,style:'hollow',label:'Delvis / ej infriat'},
+        {n:reversed,code,style:'dashed',label:'Motsatt / bruten linje'}
+      ],Math.max(1,own.length),{legend:false,key:`promises:units:${code}`})
+    );
+    pill.append(b,meta);
+    strip.append(pill);
+  });
+  overviewHost.append(
+    el('p',`Kurerat urval (${partyCasesAll.length} fall i partivalet · ${selectionLabel()}). Fylld ruta: hållet · tom ram: delvis/ej infriat · streckad: motsatt handling/bruten linje. Antalen visar bara vilka fall som finns i registret — inte ett partis totala löftesgrad.`,'meta'),
+    strip
+  );
+
+  // 4. Filter & render cases with linked Riksdag roll-call vote receipts
+  const mechMap = new Map(pack.mechanisms.map(m => [m.id,m]));
+  const landmarkMap = new Map((policyPack().landmark_votes || []).map(v => [v.id,v]));
+  const words = query ? query.split(/\s+/).filter(Boolean) : [];
+  const filtered = partyCasesAll.filter(item => {
+    if(activeStatus !== 'all' && item.status !== activeStatus)return false;
+    if(activeMech !== 'all' && item.mechanism !== activeMech)return false;
+    if(activeCycle !== 'all' && item.cycle !== activeCycle)return false;
+    if(words.length) {
+      const hay = searchText([item.title,item.promised,item.outcome,item.party_explanation,item.limit,
+        brand(item.party).name,item.party,promiseAreas[item.area],promiseStatuses[item.status].label,
+        mechMap.get(item.mechanism)?.title || ''].join(' '));
+      if(!words.every(w => hay.includes(w)))return false;
+    }
+    return true;
+  });
+  setLive(statusText,`Visar ${filtered.length} av ${partyCasesAll.length} källbelagda fall (${selectionLabel()}) · granskat ${pack.reviewed_at}. Inte en fullständig inventering.`);
+  casesHost.replaceChildren();
+  if(!filtered.length) {
+    casesHost.append(el('p','Inga fall i urvalet matchar nuvarande filter. Prova att återställa filtren eller välja fler partier.','empty'));
+  } else {
+    filtered.forEach(item => {
+      const st = promiseStatuses[item.status],mech = mechMap.get(item.mechanism);
+      const card = el('article',undefined,'info-card promise-card');
+      card.dataset.promiseId = item.id;card.dataset.promiseStatus = item.status;card.dataset.party = item.party;
+      card.style.setProperty('--party-line',brand(item.party).line);
+      const head = el('div',undefined,'promise-card-head');
+      const pBtn = partyButton(item.party,`${brand(item.party).name} · filtrera avsnittet till ${item.party}`);
+      pBtn.dataset.focusKey = `promises:card-party:${item.id}`;
+      head.append(pBtn,el('span',`${brand(item.party).name} · ${item.cycle} · ${promiseAreas[item.area]}`,'meta'),toneLabel(st.tone,st.label));
+      const dl = el('dl',undefined,'promise-dl');
+      [
+        ['Vad partiet lovade / drev',item.promised],
+        ['Vad som hände därefter',item.outcome],
+        ['Partiets egen förklaring',item.party_explanation]
+      ].forEach(([label,value]) => dl.append(el('dt',label),el('dd',value)));
+      let voteBox = null;
+      const lref = item.landmark_ref ? landmarkMap.get(item.landmark_ref) : null;
+      if(lref) {
+        const rec = landmarkRecord(lref),partyVote = rec?.data?.parties?.[item.party];
+        voteBox = el('div',undefined,'promise-vote-receipt');
+        voteBox.dataset.landmarkRef = lref.id;
+        const heading = el('span',`Kopplad riksdagsvotering · ${lref.rm} ${lref.bet} p.${lref.punkt} (${lref.date})`,'promise-vote-label');
+        voteBox.append(heading);
+        if(partyVote) {
+          voteBox.append(el('p',`${item.party}: ${landmarkStance(partyVote)}`,'meta'),
+            safeLink('Riksdagens exakta röstrader ↗',rec.url,'source-chip'));
+        } else {
+          voteBox.append(el('p',`${lref.title} · exakta röstrader visas när riksdagens voteringslista är inläst.`,'meta'),
+            safeLink('Betänkande hos riksdagen ↗',lref.source?.url,'source-chip'));
+        }
+      }
+      const details = el('details'),summary = el('summary','Källor, mekanism och avgränsning');
+      details.dataset.focusKey = `promises:case:${item.id}`;summary.dataset.focusKey = `promises:case:${item.id}:summary`;
+      details.open = open.has(details.dataset.focusKey);
+      details.append(summary,
+        el('p',`Mekanism: ${mech?.title || item.mechanism} (${mech?.when || ''})`,'meta'),
+        el('p',item.limit,'notice'));
+      economicSources(details,item.sources,`promises:${item.id}`);
+      card.append(head,el('h4',item.title),dl);
+      if(voteBox)card.append(voteBox);
+      card.append(details);
+      casesHost.append(card);
+    });
+  }
+
+  // 5. Method & external sources disclosure
+  const methodEl = $('promises-method');
+  if(methodEl)methodEl.open = open.has(methodEl.dataset.focusKey);
+  methodBody.replaceChildren(
+    curatedAge(pack.reviewed_at),
+    el('p',pack.method),
+    el('h4','Forskning och externa granskningar'),
+    (() => { const wrap = el('div');economicSources(wrap,pack.research_sources,'promises:research');return wrap; })(),
+    (() => {
+      const p = el('p',undefined,'meta');
+      p.append(document.createTextNode('Vill du granska en viss proposition, motion eller röstning direkt? '),
+        Object.assign(el('a','Öppna Riksdagens dokumentarkiv i Kunskapsbanken →','history-link'),{href:'#documents-title'}));
+      return p;
+    })()
+  );
+  if(typeof renderSectionInsights === 'function')renderSectionInsights();
+  if(focus)restoreDataFocus(focus);
+}
+
+const onPromiseFilter = () => { syncUrlState();renderPromises(); };
+$('promises-status')?.addEventListener('change',onPromiseFilter);
+$('promises-mechanism')?.addEventListener('change',onPromiseFilter);
+$('promises-cycle')?.addEventListener('change',onPromiseFilter);
+if($('promises-status'))resettable($('promises-status'),null,() => { $('promises-status').value = 'all';onPromiseFilter(); });
+if($('promises-mechanism'))resettable($('promises-mechanism'),null,() => { $('promises-mechanism').value = 'all';onPromiseFilter(); });
+if($('promises-cycle'))resettable($('promises-cycle'),null,() => { $('promises-cycle').value = 'all';onPromiseFilter(); });
+$('promises-search')?.addEventListener('input',renderPromises);
+$('promises-search')?.addEventListener('keydown',event => {
+  if(event.key !== 'Escape' || !$('promises-search').value)return;
+  event.preventDefault();event.stopPropagation();$('promises-search').value = '';renderPromises();
+});
+$('promises-reset')?.addEventListener('click',() => {
+  $('promises-status').value = 'all';$('promises-mechanism').value = 'all';
+  $('promises-cycle').value = 'all';$('promises-search').value = '';
+  syncUrlState();renderPromises();$('promises-status').focus();
+});
+$('promises-share')?.addEventListener('click',() => copyShareLink('#promises',$('promises-share'),$('promises-status-text')));
+
 renderPartyPolicies();
+renderPromises();
 applyPolicyHash();
 renderPartyEconomy();
 renderPartyHistory();

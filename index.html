@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-10T09:38:51.901346+00:00">
+<html lang="sv" data-hosting="snapshot" data-published-at="2026-12-11T00:17:36.094594+00:00">
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://www.socialdemokraterna.se https://www.mp.se https://www.sd.se; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; connect-src &#x27;self&#x27;">
   <meta name="referrer" content="no-referrer">
@@ -67,7 +67,7 @@
         <p class="sidebar-scope">Gäller hela sidan. Partiknappar inne i ett avsnitt filtrerar bara det avsnittet. Aktivera jämförelse för att välja flera.</p>
       </details>
     </div>
-    <div class="shell nav-inner" id="section-links"><a href="#overview">Läget</a><a href="#cabinet">Regeringen</a><a href="#opinion">Opinion</a><a href="#voters">Vilka röstar?</a><a href="#spectrum">Spektrum</a><a href="#party-policy">Partierna</a><a href="#policy-research">Forskning & förslag</a><a href="#power">Maktskiftet</a><a href="#wildcards">Jokrar</a><a href="#talman">Talmannen</a><a href="#history">Historik & ledarskap</a><a href="#economy">Pengar & påverkan</a><a href="#integrity">Korruption & ansvar</a><a href="#news">Nyhetsbild</a><a href="#comparison-summary">Analys & slutsatser</a><a href="#knowledge">Data & källor</a><a href="#method">Metod</a></div>
+    <div class="shell nav-inner" id="section-links"><a href="#overview">Läget</a><a href="#cabinet">Regeringen</a><a href="#opinion">Opinion</a><a href="#voters">Vilka röstar?</a><a href="#spectrum">Spektrum</a><a href="#party-policy">Partierna</a><a href="#promises">Vallöften &amp; kursändringar</a><a href="#policy-research">Forskning & förslag</a><a href="#power">Maktskiftet</a><a href="#wildcards">Jokrar</a><a href="#talman">Talmannen</a><a href="#history">Historik & ledarskap</a><a href="#economy">Pengar & påverkan</a><a href="#integrity">Korruption & ansvar</a><a href="#news">Nyhetsbild</a><a href="#comparison-summary">Analys & slutsatser</a><a href="#knowledge">Data & källor</a><a href="#method">Metod</a></div>
     <div id="site-search-results" hidden><p id="site-search-status" role="status"></p><ol id="site-search-list" aria-label="Sökträffar"></ol></div>
     <div class="shell nav-tools">
       <details id="section-contents"><summary><span class="contents-caption">Innehåll</span><span id="current-section">Läget</span></summary><div id="contents-links"></div></details>
@@ -189,6 +189,28 @@
         <p><strong>Utskott.</strong> Riksdagen har 15 utskott med olika ämnesområden. Propositioner och motioner hamnar alltid först i ett utskott, som tar ställning innan hela riksdagen beslutar. Utskottets förslag till beslut heter <em>betänkande</em>. <a href="https://www.riksdagen.se/sv/teckensprak/sa-fungerar-riksdagen/sa-arbetar-utskotten/" target="_blank" rel="noopener noreferrer">Riksdagen: så arbetar utskotten</a></p>
         <p><strong>Votering.</strong> Ett ärende avgörs med acklamation (muntligt ja-rop) eller, om en ledamot begär det, genom omröstning — votering. Bara voteringar ger en registrerad röst per ledamot; partiernas röster och röstavvikelser i Maktkvitto bygger därför på voteringar. <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/riksdagsordning-2014801_sfs-2014-801/" target="_blank" rel="noopener noreferrer">Riksdagsordningen 4 kap. 8 §</a></p>
       </details>
+    </section>
+    <section id="promises" aria-labelledby="promises-title">
+      <header class="section-heading"><div class="eyebrow">Vallöften / infriande / helomvändningar</div><h2 id="promises-title" tabindex="-1">Vallöften &amp; kursändringar</h2><p class="section-lead">Om, när och hur partier håller, kompromissar bort eller gör motsatsen till sina vallöften — forskning och källbelagt fallregister.</p></header>
+      <div id="promises-research"></div>
+      <div id="promises-mechanisms"></div>
+      <div id="promises-register">
+        <h3 id="promises-register-title" tabindex="-1">Granskat fallregister · alla åtta partier</h3>
+        <div id="promises-party-overview"></div>
+        <div id="promises-controls" class="knowledge-controls">
+          <label for="promises-status">Utfall<select id="promises-status" aria-describedby="promises-select-help" data-focus-key="promises:status"><option value="all">Alla utfall</option><option value="kept">Genomfört / hållet</option><option value="partial">Delvis / försenat / ändrad form</option><option value="unfulfilled">Ej infriat</option><option value="opposite">Motsatt handling / helomvändning</option><option value="red_line_broken">Bruten samarbetslinje</option></select></label>
+          <label for="promises-mechanism">Mekanism<select id="promises-mechanism" aria-describedby="promises-select-help" data-focus-key="promises:mechanism"><option value="all">Alla mekanismer</option></select></label>
+          <label for="promises-cycle">Mandatperiod<select id="promises-cycle" aria-describedby="promises-select-help" data-focus-key="promises:cycle"><option value="all">Alla mandatperioder</option><option value="2022–2026">2022–2026</option><option value="2018–2022">2018–2022</option><option value="2014–2018">2014–2018</option></select></label>
+          <label for="promises-search">Sök vallöfte eller sakfråga<input id="promises-search" type="search" placeholder="Nato, värnskatt, elstöd, diesel…" autocomplete="off" aria-describedby="promises-search-help" data-focus-key="promises:search"></label>
+          <span id="promises-select-help" class="sr-only">Dubbelklick, Backsteg, Delete eller långtryck återställer filtret.</span>
+          <span id="promises-search-help" class="sr-only">Söker i rubrik, vallöfte, utfall och partiets förklaring. Tryck Escape för att tömma sökningen.</span>
+          <button id="promises-reset" type="button" data-focus-key="promises:reset" disabled>Återställ filter</button>
+          <button id="promises-share" type="button" data-focus-key="promises:share" title="Kopiera länk med valt utfall, mekanism och mandatperiod">Kopiera länk</button>
+        </div>
+        <p id="promises-status-text" class="meta" role="status" aria-live="polite"></p>
+        <div id="promises-cases" class="promises-grid"></div>
+      </div>
+      <details id="promises-method" data-focus-key="promises:method"><summary data-focus-key="promises:method:summary">Metod, källor och gränser · inget samlat löftesbetyg</summary><div id="promises-method-body"></div></details>
     </section>
     <section id="policy-research" aria-labelledby="research-title"></section>
     <section id="power" aria-labelledby="power-title">

@@ -6,7 +6,7 @@
  * A collapsed native disclosure keeps the first chart close to its heading.
  */
 function buildSectionInsights({state = null,context = null,evidence = null,spectrum = null,ui = {},filters = {},errors = {},connected = true,now = null} = {}) {
-  const result = Object.fromEntries(['overview','spectrum','opinion','party-policy','history','policy-research','integrity','economy','voters','power','cabinet','wildcards','talman','news','method'].map(id => [id,[]]));
+  const result = Object.fromEntries(['overview','spectrum','opinion','party-policy','promises','history','policy-research','integrity','economy','voters','power','cabinet','wildcards','talman','news','method'].map(id => [id,[]]));
   const list = value => Array.isArray(value) ? value : [];
   const text = value => typeof value === 'string' ? value : '';
   const number = value => typeof value === 'number' && Number.isFinite(value);
@@ -582,8 +582,38 @@ function buildSectionInsights({state = null,context = null,evidence = null,spect
     `${datedCurated.filter(([,value]) => value === datedCurated[0][1]).map(([label]) => label).join(', ')}. ${datedCurated.length} av ${curated.length} manuella paket har giltigt granskningsdatum. Historiska studiers årtal ändras inte av en ny kontroll.`,
     'Alla paket · insamlingsknappen söker inte nya bokslut, ansvarsärenden eller effektstudier',review(datedCurated[0][1]),[],'#source-list');
 
+  const promises = evidence?.promises;
+  if (promises && Array.isArray(promises.cases) && promises.cases.length) {
+    const visibleCases = promises.cases.filter(c => visible(c.party));
+    const single = list(promises.research_findings).find(r => r.id === 'sweden-single-party');
+    const coal = list(promises.research_findings).find(r => r.id === 'sweden-coalition');
+    const voter = list(promises.research_findings).find(r => r.id === 'voter-perception');
+    if (single && coal && voter) {
+      add('promises','research','fact','Uppmätt uppfyllelse vs väljartro',
+        `${single.value} % enpartiregering · ${coal.value} % koalition · ${voter.value} % väljartro`,
+        'Svenska regeringar infriar flertalet testbara vallöften, men koalitioner kräver kompromisser och endast en liten andel väljare tror att löften oftast hålls (löftesparadoxen).',
+        'Statsvetenskaplig forskning (AJPS 2017 & SOM-institutet) · partival filtrerar inte forskningen',
+        '1994–2006 / SOM',[single.source,voter.source],'#promises-research',
+        `${single.value} % enparti · ${coal.value} % koalition · ${voter.value} % tror på löften`);
+    }
+    const kept = visibleCases.filter(c => c.status === 'kept').length;
+    const reversed = visibleCases.filter(c => c.status === 'opposite' || c.status === 'red_line_broken').length;
+    const other = visibleCases.length - kept - reversed;
+    const partySet = new Set(visibleCases.map(c => c.party));
+    if (visibleCases.length) {
+      add('promises','register','fact','Kurerat fallregister (inte totalräkning)',
+        `${visibleCases.length} källbelagda fall · ${partySet.size} ${partySet.size === 1 ? 'parti' : 'partier'}`,
+        `${kept} genomförda/hållna, ${reversed} motsatta handlingar eller brutna samarbetslinjer och ${other} delvisa/ej infriade i urvalet. Antalet visar kurerade exempel, inte ett partis sammanlagda löftesgrad.`,
+        `${scope} · avslutade mandatperioder 2014–2026 · ${review(promises.reviewed_at)}`,'2014–2026',[],'#promises-register-title',
+        `${visibleCases.length} granskade fall · ${kept} hållna · ${reversed} helomvändningar/linjebrott`);
+    }
+    limit('promises','term-2026','Valet 2026 kan inte utvärderas ännu',
+      'Regeringen Kristersson II (M, C, KD, L) tillträdde 4 december 2026; löftesuppfyllelse för 2026–2030 saknar ännu utfall.',
+      '#promises-method',promises.reviewed_at,scope);
+  }
+
   // Explicit empty states are also two cards; missing data never becomes a zero.
-  const anchors = {overview:'overview-source',spectrum:'spectrum-source',opinion:'poll-source','party-policy':'policy-dossier',history:'history-method',
+  const anchors = {overview:'overview-source',spectrum:'spectrum-source',opinion:'poll-source','party-policy':'policy-dossier',promises:'promises-title',history:'history-method',
     'policy-research':'research-title',integrity:'integrity-coverage',economy:'economy-wealth',voters:'voter-economics',power:'timeline',wildcards:'cohesion-age',
     talman:'talman-identity',news:'news-data',method:'source-list'};
   Object.entries(result).forEach(([section,cards]) => {
@@ -636,6 +666,7 @@ function renderSectionInsights() {
       economy:check(typeof accountPackError === 'function' ? accountPackError : null,inputEvidence?.economy),
       pay:check(typeof partyPayPackError === 'function' ? partyPayPackError : null,inputEvidence?.economy?.pay),
       research:check(typeof researchPackError === 'function' ? researchPackError : null,inputEvidence?.research),
+      promises:check(typeof promisesPackError === 'function' ? promisesPackError : null,inputEvidence?.promises),
       voters:check(typeof voterPackError === 'function' ? voterPackError : null,dimension === 'income' ? inputEvidence?.voters : inputEvidence?.voter_demographics?.[dimension])
     }
   };
